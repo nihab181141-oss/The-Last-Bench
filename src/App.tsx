@@ -35,13 +35,15 @@ const VALID_ROUTES: AppRoute[] = [
   'admin',
 ];
 
-function parseHashRoute(): AppRoute {
+function parseRouteFromLocation(): AppRoute {
   const hash = window.location.hash.replace('#', '').trim() as AppRoute;
-  return VALID_ROUTES.includes(hash) ? hash : 'home';
+  if (VALID_ROUTES.includes(hash)) return hash;
+  const pathRoute = window.location.pathname.replace(/^\/+|\/+$/g, '') as AppRoute;
+  return VALID_ROUTES.includes(pathRoute) ? pathRoute : 'home';
 }
 
 function TheLastBenchApp() {
-  const [route, setRoute] = useState<AppRoute>(parseHashRoute);
+  const [route, setRoute] = useState<AppRoute>(parseRouteFromLocation);
   const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
   const [products, setProducts] = useState<Product[]>(DEFAULT_PRODUCTS);
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -75,7 +77,7 @@ function TheLastBenchApp() {
   }, [loadStorefront]);
 
   useEffect(() => {
-    const onHashChange = () => setRoute(parseHashRoute());
+    const onHashChange = () => setRoute(parseRouteFromLocation());
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
