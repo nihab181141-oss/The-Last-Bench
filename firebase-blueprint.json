@@ -1,0 +1,501 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and role metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["customer", "ambassador", "admin"] },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Privileged admin access marker keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Publicly browsable school merchandise product catalog item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "category": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "basePriceBdt": { "type": "number" },
+        "moq": { "type": "number" },
+        "stockCount": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "sizes": { "type": "array" },
+        "colors": { "type": "array" },
+        "bulkTiers": { "type": "array" },
+        "customizationFields": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "category", "description", "basePriceBdt", "moq", "stockCount", "imageUrl", "sizes", "colors", "bulkTiers", "customizationFields", "featured", "published", "createdAt", "updatedAt"]
+    },
+    "ProductCost": {
+      "title": "ProductCost",
+      "description": "Admin-only unit economics and manufacturing cost ledger per product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "manufacturingCostBdt": { "type": "number" },
+        "packagingCostBdt": { "type": "number" },
+        "deliveryCostBdt": { "type": "number" },
+        "designCostBdt": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "manufacturingCostBdt", "packagingCostBdt", "deliveryCostBdt", "designCostBdt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Merchandise product category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 400 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "description", "sortOrder", "active", "updatedAt"]
+    },
+    "School": {
+      "title": "School",
+      "description": "Registered educational institution record without private PII.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 160 },
+        "district": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "institutionType": { "type": "string", "enum": ["School", "College", "University", "Club"] },
+        "partnerStatus": { "type": "string", "enum": ["prospect", "active", "inactive"] },
+        "assignedAmbassadorId": { "type": "string", "maxLength": 128 },
+        "totalOrders": { "type": "number" },
+        "totalRevenueBdt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "district", "city", "institutionType", "partnerStatus", "totalOrders", "totalRevenueBdt", "createdAt", "updatedAt"]
+    },
+    "SchoolInquiry": {
+      "title": "SchoolInquiry",
+      "description": "Partnership inquiry submitted by a school representative.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "location": { "type": "string", "maxLength": 160 },
+        "contactName": { "type": "string", "maxLength": 120 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactPhone": { "type": "string", "maxLength": 32 },
+        "roleTitle": { "type": "string", "maxLength": 80 },
+        "estimatedStudents": { "type": "number" },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "reviewing", "partnered", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "schoolName", "location", "contactName", "contactEmail", "contactPhone", "roleTitle", "estimatedStudents", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Ambassador": {
+      "title": "Ambassador",
+      "description": "School Ambassador profile, referral code, and verified commission totals.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ambassadorCode": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "referralCode": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "classBatch": { "type": "string", "maxLength": 80 },
+        "motivation": { "type": "string", "maxLength": 1000 },
+        "tier": { "type": "string", "enum": ["Starter", "Active", "Top Performer"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "suspended", "rejected"] },
+        "commissionRate": { "type": "number" },
+        "verifiedSalesBdt": { "type": "number" },
+        "commissionBalanceBdt": { "type": "number" },
+        "paidCommissionBdt": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "ambassadorCode", "referralCode", "fullName", "email", "phone", "schoolName", "classBatch", "tier", "status", "commissionRate", "verifiedSalesBdt", "commissionBalanceBdt", "paidCommissionBdt", "createdAt", "updatedAt"]
+    },
+    "AmbassadorLeaderboardEntry": {
+      "title": "AmbassadorLeaderboardEntry",
+      "description": "Non-PII ambassador leaderboard record maintained by admins.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "tier": { "type": "string", "enum": ["Starter", "Active", "Top Performer"] },
+        "verifiedSalesBdt": { "type": "number" },
+        "verifiedOrdersCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "schoolName", "tier", "verifiedSalesBdt", "verifiedOrdersCount", "updatedAt"]
+    },
+    "Quotation": {
+      "title": "Quotation",
+      "description": "Bulk order quotation and custom design specification request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "schoolLocation": { "type": "string", "maxLength": 160 },
+        "contactName": { "type": "string", "maxLength": 120 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "contactPhone": { "type": "string", "maxLength": 32 },
+        "productCategory": { "type": "string", "maxLength": 80 },
+        "estimatedQuantity": { "type": "number" },
+        "preferredDesign": { "type": "string", "maxLength": 400 },
+        "sizeDistribution": { "type": "string", "maxLength": 400 },
+        "customizationSummary": { "type": "string", "maxLength": 1200 },
+        "artworkFileName": { "type": "string", "maxLength": 200 },
+        "expectedDeliveryDate": { "type": "string", "maxLength": 40 },
+        "referralCode": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 1500 },
+        "quotedAmountBdt": { "type": "number" },
+        "status": { "type": "string", "enum": ["new", "quoted", "approved", "converted", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "referenceCode", "userId", "schoolName", "schoolLocation", "contactName", "contactEmail", "contactPhone", "productCategory", "estimatedQuantity", "preferredDesign", "sizeDistribution", "customizationSummary", "expectedDeliveryDate", "quotedAmountBdt", "status", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Merchandise order with 9-stage production lifecycle and payment breakdown.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "trackingKey": { "type": "string", "maxLength": 80, "pattern": "^[A-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "customerPhone": { "type": "string", "maxLength": 32 },
+        "shippingAddress": { "type": "string", "maxLength": 400 },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "productSummary": { "type": "string", "maxLength": 400 },
+        "category": { "type": "string", "maxLength": 80 },
+        "quantity": { "type": "number" },
+        "sizeBreakdown": { "type": "string", "maxLength": 300 },
+        "customizationDetails": { "type": "string", "maxLength": 1200 },
+        "subtotalBdt": { "type": "number" },
+        "discountBdt": { "type": "number" },
+        "deliveryChargeBdt": { "type": "number" },
+        "totalBdt": { "type": "number" },
+        "eligibleNetBdt": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "paymentMethod": { "type": "string", "enum": ["bkash_ready", "nagad_ready", "bank_transfer", "cod"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "partial", "paid", "refunded"] },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "New Inquiry",
+            "Quotation",
+            "Design Approval",
+            "Order Confirmation",
+            "Production",
+            "Quality Check",
+            "Packaging",
+            "Dispatch",
+            "Delivered",
+            "Cancelled"
+          ]
+        },
+        "deliveryStatus": { "type": "string", "enum": ["pending", "packed", "dispatched", "delivered"] },
+        "assignedAmbassadorId": { "type": "string", "maxLength": 128 },
+        "referralCode": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "referenceCode", "trackingKey", "userId", "customerName", "customerEmail", "customerPhone", "shippingAddress", "schoolName", "productSummary", "category", "quantity", "sizeBreakdown", "customizationDetails", "subtotalBdt", "discountBdt", "deliveryChargeBdt", "totalBdt", "eligibleNetBdt", "paymentMethod", "paymentStatus", "stage", "deliveryStatus", "createdAt", "updatedAt"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Publicly queryable (by exact trackingKey only) non-PII order status snapshot.",
+      "type": "object",
+      "properties": {
+        "trackingKey": { "type": "string", "maxLength": 80, "pattern": "^[A-Z0-9_\\-]+$" },
+        "referenceCode": { "type": "string", "maxLength": 40 },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "productSummary": { "type": "string", "maxLength": 400 },
+        "quantity": { "type": "number" },
+        "stage": { "type": "string", "maxLength": 60 },
+        "paymentStatus": { "type": "string", "maxLength": 40 },
+        "deliveryStatus": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingKey", "referenceCode", "schoolName", "productSummary", "quantity", "stage", "paymentStatus", "deliveryStatus", "updatedAt"]
+    },
+    "Referral": {
+      "title": "Referral",
+      "description": "Lead or bulk order referral submitted by a verified school ambassador.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ambassadorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ambassadorName": { "type": "string", "maxLength": 120 },
+        "referralCode": { "type": "string", "maxLength": 40 },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "contactName": { "type": "string", "maxLength": 120 },
+        "contactPhone": { "type": "string", "maxLength": 32 },
+        "productCategory": { "type": "string", "maxLength": 80 },
+        "estimatedQuantity": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "linkedOrderId": { "type": "string", "maxLength": 128 },
+        "orderValueBdt": { "type": "number" },
+        "status": { "type": "string", "enum": ["submitted", "contacted", "verified_sale", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ambassadorId", "ambassadorName", "referralCode", "schoolName", "contactName", "contactPhone", "productCategory", "estimatedQuantity", "orderValueBdt", "status", "createdAt", "updatedAt"]
+    },
+    "Commission": {
+      "title": "Commission",
+      "description": "Admin-verified commission payout record tied to collected non-refunded sales.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ambassadorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderReference": { "type": "string", "maxLength": 40 },
+        "eligibleAmountBdt": { "type": "number" },
+        "ratePercent": { "type": "number" },
+        "commissionAmountBdt": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending_verification", "approved", "paid", "voided"] },
+        "paymentReference": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ambassadorId", "orderId", "orderReference", "eligibleAmountBdt", "ratePercent", "commissionAmountBdt", "status", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promo code and institutional discount coupon.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "value": { "type": "number" },
+        "minOrderBdt": { "type": "number" },
+        "active": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountType", "value", "minOrderBdt", "active", "description", "updatedAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Seasonal or event-based merchandise campaign.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "season": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 500 },
+        "discountNote": { "type": "string", "maxLength": 120 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "season", "description", "active", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official announcement broadcast to ambassadors.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 1500 },
+        "priority": { "type": "string", "enum": ["normal", "important"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "body", "priority", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer testimonial moderated by admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "roleSchool": { "type": "string", "maxLength": 160 },
+        "rating": { "type": "number" },
+        "quote": { "type": "string", "maxLength": 600 },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorName", "roleSchool", "rating", "quote", "published", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Admin-only operational and production cost record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["Manufacturing", "Packaging", "Delivery", "Marketing", "Operations"] },
+        "amountBdt": { "type": "number" },
+        "recordedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "amountBdt", "recordedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "General contact form submission.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "subject": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "replied", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "phone", "subject", "message", "status", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public CMS content and commercial activation settings.",
+      "type": "object",
+      "properties": {
+        "announcementText": { "type": "string", "maxLength": 160 },
+        "announcementEnabled": { "type": "boolean" },
+        "heroHeadline": { "type": "string", "maxLength": 160 },
+        "heroSubheadline": { "type": "string", "maxLength": 400 },
+        "whatsappNumber": { "type": "string", "maxLength": 32 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "starterCommissionRate": { "type": "number" },
+        "activeCommissionRate": { "type": "number" },
+        "topPerformerCommissionRate": { "type": "number" },
+        "personalizationFeeBdt": { "type": "number" },
+        "customDesignFeeBdt": { "type": "number" },
+        "preLaunchMode": { "type": "boolean" },
+        "enableDirectCheckout": { "type": "boolean" },
+        "enableAmbassadorApplications": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["announcementText", "announcementEnabled", "heroHeadline", "heroSubheadline", "whatsappNumber", "contactEmail", "starterCommissionRate", "activeCommissionRate", "topPerformerCommissionRate", "personalizationFeeBdt", "customDesignFeeBdt", "preLaunchMode", "enableDirectCheckout", "enableAmbassadorApplications", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Admin role grant markers."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly visible merchandise products."
+    },
+    "/productCosts/{productId}": {
+      "schema": { "$ref": "#/entities/ProductCost" },
+      "description": "Admin-only product cost breakdown."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories."
+    },
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "Institutional school directory."
+    },
+    "/schoolInquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/SchoolInquiry" },
+      "description": "School partnership applications."
+    },
+    "/ambassadors/{ambassadorId}": {
+      "schema": { "$ref": "#/entities/Ambassador" },
+      "description": "School Ambassador profiles and balances."
+    },
+    "/ambassadorLeaderboard/{ambassadorId}": {
+      "schema": { "$ref": "#/entities/AmbassadorLeaderboardEntry" },
+      "description": "Non-PII ambassador leaderboard entries."
+    },
+    "/quotations/{quotationId}": {
+      "schema": { "$ref": "#/entities/Quotation" },
+      "description": "Bulk order quotation requests."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Orders across the 9-stage lifecycle."
+    },
+    "/orderTrackings/{trackingKey}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Non-PII order status lookup by reference and pin."
+    },
+    "/referrals/{referralId}": {
+      "schema": { "$ref": "#/entities/Referral" },
+      "description": "Ambassador-submitted bulk leads."
+    },
+    "/commissions/{commissionId}": {
+      "schema": { "$ref": "#/entities/Commission" },
+      "description": "Admin-verified ambassador commission records."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount coupons."
+    },
+    "/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Seasonal and event campaigns."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Ambassador announcements."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Moderated customer testimonials."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Admin operational expense records."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form inquiries."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "CMS configuration and commercial feature toggles."
+    }
+  }
+}

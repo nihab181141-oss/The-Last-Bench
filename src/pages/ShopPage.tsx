@@ -1,0 +1,255 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
+import { ResilientImage } from '../components/ResilientImage';
+import { Campaign, Product, PRODUCT_CATEGORIES } from '../types/domain';
+
+interface ShopPageProps {
+  products: Product[];
+  campaigns: Campaign[];
+  initialCategory?: string;
+  onSelectProduct: (product: Product) => void;
+  onGoToCustomOrder: () => void;
+}
+
+const SWATCH_COLORS: Record<string, string> = {
+  'Forest Green': '#123D32',
+  'Forest Green / Cream': '#123D32',
+  'Forest / Gold': '#123D32',
+  'Cream / Forest': '#EFE9D1',
+  'Vintage Cream': '#EFE9D1',
+  'Bone Cream': '#EFE9D1',
+  'Ink Black': '#141414',
+  'Ink Black / Bone': '#141414',
+  'Ink Black / Tan': '#141414',
+  'Ink Black / Brass': '#141414',
+  'Washed Black': '#2B2B2B',
+  'Black / Tan': '#141414',
+  'Vintage Tan': '#D6B99A',
+  'Vintage Tan / Black': '#D6B99A',
+  'Forest Green / Gold': '#123D32',
+};
+
+export const ShopPage: React.FC<ShopPageProps> = ({
+  products,
+  campaigns,
+  initialCategory = 'All',
+  onSelectProduct,
+  onGoToCustomOrder,
+}) => {
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    setSelectedCategory(initialCategory || 'All');
+  }, [initialCategory]);
+
+  const filtered = useMemo(() => {
+    return products.filter((p) => {
+      const matchesCat = selectedCategory === 'All' || p.category === selectedCategory;
+      const q = searchQuery.trim().toLowerCase();
+      const matchesSearch =
+        !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q);
+      return matchesCat && matchesSearch;
+    });
+  }, [products, selectedCategory, searchQuery]);
+
+  return (
+    <div className="pt-8 sm:pt-10 space-y-8">
+      <div className="border-b border-[#111111]/20 pb-7 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="space-y-2">
+          <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+            STOREFRONT CATALOG
+          </span>
+          <h1
+            className="font-display uppercase text-[#111111] leading-[0.92]"
+            style={{ fontSize: 'clamp(2.4rem, 5vw, 4.2rem)' }}
+          >
+            THE CLASSICS NEVER LEAVE.
+          </h1>
+          <p className="text-sm text-[#111111]/75 max-w-2xl">
+            Configure single orders or unlock automatic bulk tier savings for graduating batches,
+            clubs, and school events.
+          </p>
+        </div>
+
+        <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+          <div className="relative flex-1 lg:w-64">
+            <Search
+              className="w-4 h-4 text-[#777777] absolute left-4 top-1/2 -translate-y-1/2"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              placeholder="Search hoodies, varsity, tees..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-11 pr-4 py-2.5 text-sm rounded-full bg-white border border-[#111111]/20 focus:border-[#123D32] focus:outline-none"
+            />
+          </div>
+          <button
+            type="button"
+            onClick={onGoToCustomOrder}
+            className="px-6 py-2.5 rounded-full font-heading text-xs uppercase tracking-[0.14em] bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            BULK QUOTE →
+          </button>
+        </div>
+      </div>
+
+      {/* Active Campaigns */}
+      {campaigns.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {campaigns.map((camp) => (
+            <div
+              key={camp.id}
+              className="ink-texture text-[#F2EEDB] rounded-3xl p-6 sm:p-8 flex items-center justify-between gap-4 shadow-sm"
+            >
+              <div>
+                <div className="font-heading text-xs uppercase tracking-[0.16em] text-[#D6B99A]">
+                  {camp.season}
+                </div>
+                <div className="font-display uppercase text-2xl mt-1">{camp.title}</div>
+                <p className="text-xs text-[#F2EEDB]/75 mt-1">{camp.description}</p>
+              </div>
+              {camp.discountNote && (
+                <div className="font-heading text-xs uppercase px-4 py-1.5 rounded-full border border-[#F2EEDB]/40 shrink-0">
+                  {camp.discountNote}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Rounded Category Filter Tabs */}
+      <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
+        <button
+          type="button"
+          onClick={() => setSelectedCategory('All')}
+          className={`px-5 py-2.5 rounded-full font-heading text-xs uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+            selectedCategory === 'All'
+              ? 'bg-[#111111] text-[#F2EEDB] shadow-xs'
+              : 'bg-[#FAF7EC] text-[#111111]/80 border border-[#111111]/15 hover:border-[#111111]'
+          }`}
+        >
+          ALL ({products.length})
+        </button>
+        {PRODUCT_CATEGORIES.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            onClick={() => setSelectedCategory(cat)}
+            className={`px-5 py-2.5 rounded-full font-heading text-xs uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+              selectedCategory === cat
+                ? 'bg-[#111111] text-[#F2EEDB] shadow-xs'
+                : 'bg-[#FAF7EC] text-[#111111]/80 border border-[#111111]/15 hover:border-[#111111]'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      {/* Rounded Product Cards Grid */}
+      {filtered.length === 0 ? (
+        <div className="p-16 text-center rounded-3xl border border-[#111111]/15 bg-[#FAF7EC]">
+          <p className="font-display uppercase text-2xl text-[#111111]">
+            NO MATCHING MERCHANDISE FOUND.
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedCategory('All');
+              setSearchQuery('');
+            }}
+            className="mt-4 px-6 py-3 rounded-full bg-[#111111] text-[#F2EEDB] font-heading text-xs uppercase tracking-wider cursor-pointer"
+          >
+            RESET FILTERS
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          {filtered.map((product) => {
+            const maxDiscount = product.bulkTiers.reduce(
+              (max, t) => Math.max(max, t.discountPercent),
+              0,
+            );
+            return (
+              <article
+                key={product.id}
+                className="group rounded-3xl bg-[#FAF7EC] border border-[#111111]/12 p-4 sm:p-5 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
+              >
+                <div>
+                  <div
+                    onClick={() => onSelectProduct(product)}
+                    className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#E7E1CC] cursor-pointer"
+                  >
+                    <ResilientImage
+                      src={product.imageUrl}
+                      alt={product.name}
+                      className="w-full h-full object-cover vintage-photo group-hover:scale-[1.04] transition-transform duration-500"
+                    />
+                    {maxDiscount > 0 && (
+                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#123D32] text-[#F2EEDB] font-heading text-[10px] uppercase tracking-wider">
+                        Up to {maxDiscount}% Off Bulk
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="pt-4 px-1 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-heading text-[11px] uppercase tracking-[0.14em] text-[#777777]">
+                        {product.category}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {product.colors.slice(0, 3).map((c) => (
+                          <span
+                            key={c}
+                            title={c}
+                            className="w-3 h-3 rounded-full border border-[#111111]/25"
+                            style={{ backgroundColor: SWATCH_COLORS[c] || '#123D32' }}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex items-baseline justify-between gap-3">
+                      <button
+                        type="button"
+                        onClick={() => onSelectProduct(product)}
+                        className="text-left font-heading text-lg uppercase font-semibold text-[#111111] group-hover:text-[#123D32] transition-colors cursor-pointer"
+                      >
+                        {product.name}
+                      </button>
+                      <span className="font-mono text-sm font-bold text-[#111111] tabular-nums shrink-0">
+                        ৳{product.basePriceBdt.toLocaleString()}
+                      </span>
+                    </div>
+
+                    <p className="text-xs text-[#111111]/70 line-clamp-2 leading-relaxed">
+                      {product.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-4 mt-4 px-1 border-t border-[#111111]/10 flex items-center justify-between gap-3">
+                  <span className="font-mono text-[11px] text-[#777777]">MOQ {product.moq} PCS</span>
+                  <button
+                    type="button"
+                    onClick={() => onSelectProduct(product)}
+                    className="px-5 py-2 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.12em] transition-colors cursor-pointer"
+                  >
+                    CUSTOMIZE &amp; BUY
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
