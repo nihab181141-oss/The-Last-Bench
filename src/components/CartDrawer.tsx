@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Minus, Plus, Trash2, X } from 'lucide-react';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { submitOrder, validateCoupon } from '../services/firestoreService';
@@ -44,6 +44,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     trackingPin: string;
     totalBdt: number;
   } | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
 
   if (!open) return null;
 
@@ -231,7 +240,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       <ResilientImage
                         src={item.imageUrl}
                         alt={item.productName}
-                        className="w-full h-full object-cover vintage-photo"
+                        className="w-full h-full object-cover"
                       />
                     </div>
                     <div className="flex-1 min-w-0">

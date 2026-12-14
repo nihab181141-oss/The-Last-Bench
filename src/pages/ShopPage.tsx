@@ -6,6 +6,7 @@ import { Campaign, Product, PRODUCT_CATEGORIES } from '../types/domain';
 
 interface ShopPageProps {
   products: Product[];
+  loadingCatalog?: boolean;
   campaigns: Campaign[];
   initialCategory?: string;
   onSelectProduct: (product: Product) => void;
@@ -32,6 +33,7 @@ const SWATCH_COLORS: Record<string, string> = {
 
 export const ShopPage: React.FC<ShopPageProps> = ({
   products,
+  loadingCatalog = false,
   campaigns,
   initialCategory = 'All',
   onSelectProduct,
@@ -58,45 +60,47 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   }, [products, selectedCategory, searchQuery]);
 
   return (
-    <div className="pt-8 sm:pt-10 space-y-8">
-      <div className="border-b border-[#111111]/20 pb-7 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <div className="pt-6 sm:pt-10 space-y-7 sm:space-y-8">
+      <div className="border-b border-[#111111]/20 pb-6 sm:pb-7 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2.5">
-            <TlbStackedCrestSvg className="w-10 h-10 shrink-0 text-[#123D32]" />
+            <TlbStackedCrestSvg className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 text-[#123D32]" />
             <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
               THE LAST BENCH · STOREFRONT CATALOG
             </span>
           </div>
           <h1
-            className="font-display uppercase text-[#111111] leading-[0.92]"
-            style={{ fontSize: 'clamp(2.4rem, 5vw, 4.2rem)' }}
+            className="font-display uppercase text-[#111111] leading-[0.92] text-balance"
+            style={{ fontSize: 'clamp(2.2rem, 5vw, 4.2rem)' }}
           >
             THE CLASSICS NEVER LEAVE.
           </h1>
           <p className="text-sm text-[#111111]/75 max-w-2xl">
-            Configure single orders or unlock automatic bulk tier savings for graduating batches,
-            clubs, and school events.
+            Configure single orders or unlock bulk tier savings for graduating batches, clubs, and
+            school events.
           </p>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
-          <div className="relative flex-1 lg:w-64">
-            <Search
-              className="w-4 h-4 text-[#777777] absolute left-4 top-1/2 -translate-y-1/2"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              placeholder="Search hoodies, varsity, tees..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-4 py-2.5 text-sm rounded-full bg-white border border-[#111111]/20 focus:border-[#123D32] focus:outline-none"
-            />
-          </div>
+          {products.length > 0 && (
+            <div className="relative flex-1 lg:w-64">
+              <Search
+                className="w-4 h-4 text-[#777777] absolute left-4 top-1/2 -translate-y-1/2"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                placeholder="Search products..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full min-h-[44px] pl-11 pr-4 py-2.5 text-sm rounded-full bg-white border border-[#111111]/20 focus:border-[#123D32] focus:outline-none"
+              />
+            </div>
+          )}
           <button
             type="button"
             onClick={onGoToCustomOrder}
-            className="px-6 py-2.5 rounded-full font-heading text-xs uppercase tracking-[0.14em] bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] transition-colors cursor-pointer whitespace-nowrap"
+            className="min-h-[44px] px-6 py-2.5 rounded-full font-heading text-xs uppercase tracking-[0.14em] bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] transition-colors cursor-pointer whitespace-nowrap"
           >
             BULK QUOTE →
           </button>
@@ -128,38 +132,66 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         </div>
       )}
 
-      {/* Rounded Category Filter Tabs */}
-      <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
-        <button
-          type="button"
-          onClick={() => setSelectedCategory('All')}
-          className={`px-5 py-2.5 rounded-full font-heading text-xs uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-all cursor-pointer ${
-            selectedCategory === 'All'
-              ? 'bg-[#111111] text-[#F2EEDB] shadow-xs'
-              : 'bg-[#FAF7EC] text-[#111111]/80 border border-[#111111]/15 hover:border-[#111111]'
-          }`}
-        >
-          ALL ({products.length})
-        </button>
-        {PRODUCT_CATEGORIES.map((cat) => (
+      {/* Category Filter Tabs (Shown when real products exist) */}
+      {products.length > 0 && (
+        <div className="flex items-center gap-2 overflow-x-auto pb-1.5 -mx-1 px-1">
           <button
-            key={cat}
             type="button"
-            onClick={() => setSelectedCategory(cat)}
-            className={`px-5 py-2.5 rounded-full font-heading text-xs uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-all cursor-pointer ${
-              selectedCategory === cat
+            onClick={() => setSelectedCategory('All')}
+            className={`min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-heading text-xs uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+              selectedCategory === 'All'
                 ? 'bg-[#111111] text-[#F2EEDB] shadow-xs'
                 : 'bg-[#FAF7EC] text-[#111111]/80 border border-[#111111]/15 hover:border-[#111111]'
             }`}
           >
-            {cat}
+            ALL ({products.length})
           </button>
-        ))}
-      </div>
+          {PRODUCT_CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-heading text-xs uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+                selectedCategory === cat
+                  ? 'bg-[#111111] text-[#F2EEDB] shadow-xs'
+                  : 'bg-[#FAF7EC] text-[#111111]/80 border border-[#111111]/15 hover:border-[#111111]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      )}
 
-      {/* Rounded Product Cards Grid */}
-      {filtered.length === 0 ? (
-        <div className="p-16 text-center rounded-3xl border border-[#111111]/15 bg-[#FAF7EC]">
+      {/* Storefront Content: Loading / Empty State / Real Product Cards */}
+      {loadingCatalog ? (
+        <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-8 text-sm text-[#777777]">
+          Loading storefront catalog...
+        </div>
+      ) : products.length === 0 ? (
+        <div className="rounded-3xl border border-[#111111]/15 bg-[#FAF7EC] p-8 sm:p-12 text-center space-y-4 shadow-xs">
+          <div className="font-heading text-xs uppercase tracking-[0.16em] text-[#123D32]">
+            LIVE STOREFRONT CATALOG
+          </div>
+          <h2 className="font-display uppercase text-2xl sm:text-3xl text-[#111111]">
+            NO PRODUCTS PUBLISHED YET.
+          </h2>
+          <p className="text-sm text-[#111111]/75 max-w-lg mx-auto leading-relaxed">
+            Storefront products uploaded by our administrators will appear here automatically. Need
+            custom batch apparel now? Request a tailored studio quote.
+          </p>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={onGoToCustomOrder}
+              className="min-h-[48px] px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap"
+            >
+              START CUSTOM BATCH QUOTE →
+            </button>
+          </div>
+        </div>
+      ) : filtered.length === 0 ? (
+        <div className="p-10 sm:p-16 text-center rounded-3xl border border-[#111111]/15 bg-[#FAF7EC]">
           <p className="font-display uppercase text-2xl text-[#111111]">
             NO MATCHING MERCHANDISE FOUND.
           </p>
@@ -169,13 +201,13 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               setSelectedCategory('All');
               setSearchQuery('');
             }}
-            className="mt-4 px-6 py-3 rounded-full bg-[#111111] text-[#F2EEDB] font-heading text-xs uppercase tracking-wider cursor-pointer"
+            className="mt-4 min-h-[44px] px-6 py-3 rounded-full bg-[#111111] text-[#F2EEDB] font-heading text-xs uppercase tracking-wider cursor-pointer"
           >
             RESET FILTERS
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
           {filtered.map((product) => {
             const maxDiscount = product.bulkTiers.reduce(
               (max, t) => Math.max(max, t.discountPercent),
@@ -194,7 +226,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                     <ResilientImage
                       src={product.imageUrl}
                       alt={product.name}
-                      className="w-full h-full object-cover vintage-photo group-hover:scale-[1.04] transition-transform duration-500"
+                      className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                     />
                     {maxDiscount > 0 && (
                       <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#123D32] text-[#F2EEDB] font-heading text-[10px] uppercase tracking-wider">
@@ -204,11 +236,11 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   </div>
 
                   <div className="pt-4 px-1 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="font-heading text-[11px] uppercase tracking-[0.14em] text-[#777777]">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-heading text-[11px] uppercase tracking-[0.14em] text-[#777777] truncate">
                         {product.category}
                       </span>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1.5 shrink-0">
                         {product.colors.slice(0, 3).map((c) => (
                           <span
                             key={c}
@@ -224,7 +256,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                       <button
                         type="button"
                         onClick={() => onSelectProduct(product)}
-                        className="text-left font-heading text-lg uppercase font-semibold text-[#111111] group-hover:text-[#123D32] transition-colors cursor-pointer"
+                        className="text-left font-heading text-base sm:text-lg uppercase font-semibold text-[#111111] group-hover:text-[#123D32] transition-colors cursor-pointer min-w-0 truncate"
                       >
                         {product.name}
                       </button>
@@ -244,7 +276,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectProduct(product)}
-                    className="px-5 py-2 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.12em] transition-colors cursor-pointer"
+                    className="min-h-[40px] px-5 py-2 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.12em] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     CUSTOMIZE &amp; BUY
                   </button>

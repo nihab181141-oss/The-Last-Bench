@@ -49,16 +49,15 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
   const [submittedRef, setSubmittedRef] = useState('');
 
   const totalSizeQty = Object.values(sizes).reduce((sum, n) => sum + (Number(n) || 0), 0);
-  const matchedProduct =
-    products.find((p) => p.category === productCategory) || products[0];
-  const baseUnit = matchedProduct?.basePriceBdt || 1200;
+  const matchedProduct = products.find((p) => p.category === productCategory) || null;
+  const baseUnit = matchedProduct?.basePriceBdt ?? null;
   const activeTier = matchedProduct
     ? [...matchedProduct.bulkTiers]
         .sort((a, b) => b.minQty - a.minQty)
         .find((t) => totalSizeQty >= t.minQty)
     : undefined;
   const estDiscount = activeTier?.discountPercent || 0;
-  const estUnitBdt = Math.round(baseUnit * (1 - estDiscount / 100));
+  const estUnitBdt = baseUnit !== null ? Math.round(baseUnit * (1 - estDiscount / 100)) : null;
 
   const toggleMethod = (method: string) => {
     setPrintMethods((prev) =>
@@ -450,43 +449,51 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
             </button>
           </form>
 
-          {/* Sticky Live Estimate Rounded Card */}
-          <aside className="lg:col-span-4 ink-texture text-[#F2EEDB] rounded-3xl p-7 sm:p-8 space-y-5 lg:sticky lg:top-14 shadow-md">
+          {/* Sticky Live Batch Summary Card */}
+          <aside className="lg:col-span-4 ink-texture text-[#F2EEDB] rounded-3xl p-6 sm:p-8 space-y-5 lg:sticky lg:top-16 shadow-md">
             <div>
               <div className="font-heading text-xs uppercase tracking-[0.16em] text-[#D6B99A]">
-                LIVE BATCH ESTIMATE
+                LIVE BATCH SUMMARY
               </div>
               <h3 className="font-display uppercase text-3xl mt-1">{productCategory}</h3>
             </div>
 
             <div className="space-y-3 text-sm border-y border-white/20 py-5">
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-3">
                 <span className="text-[#F2EEDB]/70">Allocated Quantity</span>
                 <span className="font-mono tabular-nums font-semibold">{totalSizeQty} units</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-3">
                 <span className="text-[#F2EEDB]/70">Catalog Base Rate</span>
-                <span className="font-mono tabular-nums">৳{baseUnit.toLocaleString()}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#F2EEDB]/70">Estimated Tier Discount</span>
-                <span className="font-mono tabular-nums text-[#D6B99A]">{estDiscount}%</span>
-              </div>
-              <div className="flex justify-between pt-3 border-t border-white/20 text-base font-bold">
-                <span>Est. Unit Price</span>
-                <span className="font-mono tabular-nums">৳{estUnitBdt.toLocaleString()}</span>
-              </div>
-              <div className="flex justify-between text-xs text-[#F2EEDB]/70">
-                <span>Estimated Batch Total</span>
                 <span className="font-mono tabular-nums">
-                  ৳{(estUnitBdt * totalSizeQty).toLocaleString()}
+                  {baseUnit !== null ? `৳${baseUnit.toLocaleString()}` : 'Custom Studio Quote'}
                 </span>
               </div>
+              {baseUnit !== null && (
+                <div className="flex justify-between gap-3">
+                  <span className="text-[#F2EEDB]/70">Estimated Tier Discount</span>
+                  <span className="font-mono tabular-nums text-[#D6B99A]">{estDiscount}%</span>
+                </div>
+              )}
+              <div className="flex justify-between gap-3 pt-3 border-t border-white/20 text-base font-bold">
+                <span>Est. Unit Price</span>
+                <span className="font-mono tabular-nums">
+                  {estUnitBdt !== null ? `৳${estUnitBdt.toLocaleString()}` : 'Quoted After Review'}
+                </span>
+              </div>
+              {estUnitBdt !== null && (
+                <div className="flex justify-between gap-3 text-xs text-[#F2EEDB]/70">
+                  <span>Estimated Batch Total</span>
+                  <span className="font-mono tabular-nums">
+                    ৳{(estUnitBdt * totalSizeQty).toLocaleString()}
+                  </span>
+                </div>
+              )}
             </div>
 
             <p className="text-xs text-[#F2EEDB]/75 leading-relaxed">
-              Final quotes adjust based on embroidery stitch density, chenille patches, and
-              individual personalization counts. No payment is required until your mockup is
+              Final quotes adjust based on GSM weight, embroidery stitch density, chenille patches,
+              and individual personalization counts. No payment is required until your mockup is
               approved.
             </p>
           </aside>

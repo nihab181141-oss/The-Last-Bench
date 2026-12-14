@@ -15,8 +15,6 @@ import {
 } from 'firebase/firestore';
 import {
   DEFAULT_CATEGORIES,
-  DEFAULT_PRODUCT_COSTS,
-  DEFAULT_PRODUCTS,
   DEFAULT_SITE_SETTINGS,
 } from '../data/foundingCatalog';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
@@ -564,22 +562,9 @@ export async function initializeFoundingCatalog(): Promise<void> {
         updatedAt: serverTimestamp(),
       });
     }
-    for (const prod of DEFAULT_PRODUCTS) {
-      batch.set(doc(db, 'products', prod.id), {
-        ...prod,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
-    }
-    for (const cost of DEFAULT_PRODUCT_COSTS) {
-      batch.set(doc(db, 'productCosts', cost.productId), {
-        ...cost,
-        updatedAt: serverTimestamp(),
-      });
-    }
     await batch.commit();
   } catch (error) {
-    handleFirestoreError(error, OperationType.WRITE, 'products');
+    handleFirestoreError(error, OperationType.WRITE, 'categories');
   }
 }
 

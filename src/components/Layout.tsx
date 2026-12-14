@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useFirebase } from '../contexts/FirebaseContext';
@@ -40,7 +40,15 @@ export const Layout: React.FC<LayoutProps> = ({
   const { user, isAdmin, ambassadorProfile, signInWithGoogle, signOutUser } = useFirebase();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  // Exact 5 primary nav items from DUNK-DWELL reference recreation spec
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [drawerOpen]);
+
   const primaryNav: { id: AppRoute; label: string }[] = [
     { id: 'about', label: 'ABOUT' },
     { id: 'shop', label: 'SHOP' },
@@ -65,25 +73,28 @@ export const Layout: React.FC<LayoutProps> = ({
   };
 
   return (
-    /* Thick Black Outer Website Frame — Flush at viewport edge (no cream outer layer) */
-    <div className="min-h-screen w-full border-[6px] sm:border-[10px] border-[#000000] paper-texture text-[#111111] flex flex-col">
+    /* Thick Black Outer Website Frame — Flush at viewport edge */
+    <div className="min-h-screen w-full border-[5px] sm:border-[10px] border-[#000000] paper-texture text-[#111111] flex flex-col">
       {/* Thin Cream Inset Frame Padding */}
-      <div className="flex-1 flex flex-col p-2 sm:p-3.5 md:p-4 max-w-[1440px] w-full mx-auto">
-        {/* Top Hairline Utility Strip */}
-        <div className="sticky top-0 z-40 bg-[#F2EEDB]/95 backdrop-blur-sm border-b border-[#111111]/20 mb-2.5 sm:mb-3 flex items-center justify-between gap-2 py-2 px-2 text-[11px] font-heading uppercase tracking-[0.12em]">
-          <div className="flex items-center gap-3 sm:gap-5">
+      <div className="flex-1 flex flex-col p-2 sm:p-3.5 md:p-4 max-w-[1440px] w-full mx-auto min-w-0">
+        {/* Top Slim Sticky Utility Bar */}
+        <div className="sticky top-0 z-40 bg-[#F2EEDB]/95 backdrop-blur-sm border-b border-[#111111]/20 mb-2 sm:mb-3 flex items-center justify-between gap-2 py-1.5 px-1.5 sm:px-2 text-[11px] font-heading uppercase tracking-[0.1em]">
+          <div className="flex items-center gap-3 sm:gap-5 min-w-0">
             <button
               type="button"
               onClick={() => handleNav('home')}
-              className="inline-flex items-center gap-2 font-bold text-[#111111] hover:text-[#123D32] transition-colors cursor-pointer"
+              className="min-h-[36px] inline-flex items-center gap-2 font-bold text-[#111111] hover:text-[#123D32] transition-colors cursor-pointer min-w-0"
             >
               <TlbStackedCrestSvg className="w-6 h-6 shrink-0 text-[#123D32]" />
-              <span>THE LAST BENCH · MADE FOR EVERY MEMORY</span>
+              <span className="truncate">
+                THE LAST BENCH
+                <span className="hidden sm:inline"> · MADE FOR EVERY MEMORY</span>
+              </span>
             </button>
             <button
               type="button"
               onClick={() => handleNav('schools')}
-              className={`hidden md:inline-block transition-colors cursor-pointer ${
+              className={`hidden md:inline-block whitespace-nowrap transition-colors cursor-pointer ${
                 route === 'schools'
                   ? 'text-[#123D32] font-bold underline underline-offset-4'
                   : 'text-[#111111]/75 hover:text-[#111111]'
@@ -94,7 +105,7 @@ export const Layout: React.FC<LayoutProps> = ({
             <button
               type="button"
               onClick={() => handleNav('ambassadors')}
-              className={`hidden md:inline-block transition-colors cursor-pointer ${
+              className={`hidden md:inline-block whitespace-nowrap transition-colors cursor-pointer ${
                 route === 'ambassadors'
                   ? 'text-[#123D32] font-bold underline underline-offset-4'
                   : 'text-[#111111]/75 hover:text-[#111111]'
@@ -104,11 +115,11 @@ export const Layout: React.FC<LayoutProps> = ({
             </button>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3.5">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => handleNav('track')}
-              className={`hidden sm:inline-block px-3 py-1 rounded-full transition-colors cursor-pointer ${
+              className={`hidden sm:inline-block whitespace-nowrap px-3 py-1.5 rounded-full transition-colors cursor-pointer ${
                 route === 'track'
                   ? 'bg-[#111111] text-[#F2EEDB]'
                   : 'text-[#111111]/80 hover:bg-[#111111]/8'
@@ -121,7 +132,7 @@ export const Layout: React.FC<LayoutProps> = ({
               <button
                 type="button"
                 onClick={() => handleNav('admin')}
-                className={`hidden md:inline-block px-3 py-1 rounded-full border border-[#111111]/30 transition-colors cursor-pointer ${
+                className={`hidden md:inline-block whitespace-nowrap px-3 py-1.5 rounded-full border border-[#111111]/30 transition-colors cursor-pointer ${
                   route === 'admin'
                     ? 'bg-[#111111] text-[#F2EEDB]'
                     : 'hover:bg-[#111111] hover:text-[#F2EEDB]'
@@ -135,7 +146,7 @@ export const Layout: React.FC<LayoutProps> = ({
               <button
                 type="button"
                 onClick={() => void signOutUser()}
-                className="hidden md:inline-block px-3 py-1 rounded-full text-[#111111]/80 hover:bg-[#111111]/8 transition-colors cursor-pointer"
+                className="hidden md:inline-block whitespace-nowrap px-3 py-1.5 rounded-full text-[#111111]/80 hover:bg-[#111111]/8 transition-colors cursor-pointer"
               >
                 SIGN OUT ({user.displayName?.split(' ')[0] || (ambassadorProfile ? 'AMBASSADOR' : 'USER')})
               </button>
@@ -143,7 +154,7 @@ export const Layout: React.FC<LayoutProps> = ({
               <button
                 type="button"
                 onClick={() => void signInWithGoogle()}
-                className="hidden md:inline-block px-3.5 py-1 rounded-full border border-[#111111]/25 text-[#111111] hover:bg-[#111111] hover:text-[#F2EEDB] transition-colors cursor-pointer"
+                className="hidden md:inline-block whitespace-nowrap px-3.5 py-1.5 rounded-full border border-[#111111]/25 text-[#111111] hover:bg-[#111111] hover:text-[#F2EEDB] transition-colors cursor-pointer"
               >
                 SIGN IN
               </button>
@@ -152,51 +163,47 @@ export const Layout: React.FC<LayoutProps> = ({
             <button
               type="button"
               onClick={onOpenCart}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#123D32] hover:bg-[#0D2E25] text-[#F2EEDB] font-bold tracking-wider transition-all shadow-xs cursor-pointer"
+              className="min-h-[36px] inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#123D32] hover:bg-[#0D2E25] text-[#F2EEDB] font-bold tracking-wider transition-all shadow-xs cursor-pointer whitespace-nowrap"
             >
-              <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
+              <ShoppingBag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span className="tabular-nums">BAG ({cartCount})</span>
-            </button>
-
-            {/* Standard Hamburger Icon (Opens Right-to-Left Drawer) */}
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              aria-label="Open navigation menu"
-              className="lg:hidden p-1.5 rounded-xl text-[#111111] hover:bg-[#111111] hover:text-[#F2EEDB] transition-colors cursor-pointer"
-            >
-              <Menu className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
         </div>
 
         {/* =====================================================================
-            DUNK-DWELL REFERENCE HEADER (Rounded Editorial Blocks)
+            HEADER — One-Line Masthead + Navigation
         ===================================================================== */}
         <header className="space-y-2.5">
           {/* Giant Black-Framed Masthead Block */}
-          <div className="ink-texture text-[#F2EEDB] rounded-2xl sm:rounded-3xl px-4 sm:px-9 md:px-14 py-8 sm:py-14 md:py-20 shadow-sm flex items-center justify-between gap-3 sm:gap-7">
+          <div className="ink-texture text-[#F2EEDB] rounded-2xl sm:rounded-3xl min-h-[140px] sm:min-h-[210px] md:min-h-[270px] lg:min-h-[330px] px-3.5 sm:px-7 md:px-10 lg:px-12 py-6 sm:py-9 md:py-11 lg:py-12 shadow-sm flex items-center justify-between gap-2.5 sm:gap-5 md:gap-7">
             <button
               type="button"
               onClick={() => handleNav('home')}
               className="flex-1 min-w-0 flex items-center gap-2 sm:gap-4 md:gap-6 text-left cursor-pointer group focus-visible:outline-none"
               aria-label="THE LAST BENCH Home"
             >
-              <TlbBenchLogoSvg className="shrink-0 w-10 sm:w-20 md:w-28 lg:w-36 xl:w-40 h-auto block text-[#F2EEDB] group-hover:text-[#D6B99A] transition-colors select-none" />
-              <TlbWordmarkSvg className="flex-1 min-w-0 w-full h-auto block text-[#F2EEDB] group-hover:text-[#D6B99A] transition-colors select-none" />
+              <TlbBenchLogoSvg
+                preserveAspectRatio="none"
+                className="shrink-0 h-[52px] w-[68px] sm:h-[96px] sm:w-[124px] md:h-[132px] md:w-[172px] lg:h-[176px] lg:w-[228px] xl:h-[224px] xl:w-[288px] block text-[#F2EEDB] group-hover:text-[#D6B99A] transition-colors select-none"
+              />
+              <TlbWordmarkSvg
+                preserveAspectRatio="none"
+                className="flex-1 min-w-0 w-full h-[52px] sm:h-[96px] md:h-[132px] lg:h-[176px] xl:h-[224px] block text-[#F2EEDB] group-hover:text-[#D6B99A] transition-colors select-none"
+              />
             </button>
 
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="shrink-0 w-10 h-10 sm:w-18 sm:h-18 md:w-24 md:h-24 rounded-full border-[2.5px] sm:border-[5px] border-[#F2EEDB] bg-transparent hover:bg-[#123D32] hover:border-[#123D32] flex items-center justify-center text-[#F2EEDB] transition-all cursor-pointer"
+              className="shrink-0 w-11 h-11 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 xl:w-28 xl:h-28 rounded-full border-[3px] sm:border-[5px] border-[#F2EEDB] bg-transparent hover:bg-[#123D32] hover:border-[#123D32] flex items-center justify-center text-[#F2EEDB] transition-all cursor-pointer"
             >
-              <Menu className="w-5 h-5 sm:w-9 sm:h-9 md:w-11 md:h-11" aria-hidden="true" />
+              <Menu className="w-5 h-5 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12" aria-hidden="true" />
             </button>
           </div>
 
-          {/* Compact Dark Black Navigation Bar Directly Underneath */}
+          {/* Desktop 5-Column Dark Navigation Bar */}
           <nav
             className="hidden lg:grid grid-cols-5 ink-texture text-[#F2EEDB] rounded-2xl overflow-hidden shadow-xs"
             aria-label="Primary Navigation"
@@ -206,7 +213,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => handleNav(item.id)}
-                className={`py-3 px-3 text-center font-heading text-xs sm:text-sm font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                className={`min-h-[44px] py-2.5 px-3 text-center font-heading text-xs sm:text-sm font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer ${
                   route === item.id
                     ? 'bg-[#123D32] text-[#F2EEDB]'
                     : 'text-[#F2EEDB]/90 hover:bg-[#F2EEDB] hover:text-[#111111]'
@@ -217,7 +224,7 @@ export const Layout: React.FC<LayoutProps> = ({
             ))}
           </nav>
 
-          {/* Compact Mobile Navigation Bar */}
+          {/* Compact Mobile & Tablet Quick Navigation Bar */}
           <nav
             className="lg:hidden grid grid-cols-3 ink-texture text-[#F2EEDB] rounded-2xl overflow-hidden divide-x divide-[#F2EEDB]/15"
             aria-label="Mobile Quick Navigation"
@@ -231,7 +238,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => handleNav(item.id)}
-                className={`py-2.5 px-2 text-center font-heading text-[11px] font-medium uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+                className={`min-h-[44px] py-2.5 px-2 text-center font-heading text-[11px] font-medium uppercase tracking-[0.1em] transition-colors cursor-pointer truncate ${
                   route === item.id
                     ? 'bg-[#123D32] text-[#F2EEDB]'
                     : 'text-[#F2EEDB]/90'
@@ -246,12 +253,12 @@ export const Layout: React.FC<LayoutProps> = ({
         {/* Right-to-Left Slide-Over Hamburger Drawer */}
         <AnimatePresence>
           {drawerOpen && (
-            <div className="fixed inset-0 z-50 flex justify-end">
+            <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Site navigation drawer">
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
+                transition={{ duration: 0.18 }}
                 onClick={() => setDrawerOpen(false)}
                 className="fixed inset-0 bg-black/55 backdrop-blur-xs"
               />
@@ -260,29 +267,29 @@ export const Layout: React.FC<LayoutProps> = ({
                 initial={{ x: '100%' }}
                 animate={{ x: 0 }}
                 exit={{ x: '100%' }}
-                transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-                className="relative z-10 w-80 max-w-[85vw] h-full paper-texture border-l-[6px] border-[#000000] rounded-l-3xl shadow-2xl flex flex-col justify-between overflow-hidden"
+                transition={{ type: 'spring', damping: 30, stiffness: 320 }}
+                className="relative z-10 w-80 max-w-[88vw] h-full paper-texture border-l-[6px] border-[#000000] rounded-l-3xl shadow-2xl flex flex-col justify-between overflow-hidden"
               >
                 <div className="overflow-y-auto flex-1">
-                  <div className="flex items-center justify-between px-6 py-4 ink-texture text-[#F2EEDB]">
-                    <TlbDeskLockupSvg className="w-36 h-auto text-[#F2EEDB]" />
+                  <div className="flex items-center justify-between px-5 sm:px-6 py-4 ink-texture text-[#F2EEDB]">
+                    <TlbDeskLockupSvg className="w-32 sm:w-36 h-auto text-[#F2EEDB]" />
                     <button
                       type="button"
                       onClick={() => setDrawerOpen(false)}
                       aria-label="Close navigation menu"
-                      className="p-1.5 rounded-full border border-[#F2EEDB]/35 text-[#F2EEDB] hover:bg-[#123D32] cursor-pointer"
+                      className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-[#F2EEDB]/35 text-[#F2EEDB] hover:bg-[#123D32] cursor-pointer"
                     >
                       <X className="w-5 h-5" />
                     </button>
                   </div>
 
-                  <nav className="p-4 space-y-1.5" aria-label="Mobile Navigation">
+                  <nav className="p-4 space-y-1.5" aria-label="Full Site Navigation">
                     {allNav.map((item) => (
                       <button
                         key={item.id}
                         type="button"
                         onClick={() => handleNav(item.id)}
-                        className={`w-full text-left px-4 py-3 rounded-2xl font-heading text-sm font-medium uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+                        className={`w-full min-h-[44px] text-left px-4 py-2.5 rounded-2xl font-heading text-sm font-medium uppercase tracking-[0.12em] transition-colors cursor-pointer ${
                           route === item.id
                             ? 'bg-[#123D32] text-[#F2EEDB]'
                             : 'text-[#111111] hover:bg-[#111111]/8'
@@ -294,11 +301,11 @@ export const Layout: React.FC<LayoutProps> = ({
                   </nav>
                 </div>
 
-                <div className="p-5 border-t border-[#111111]/15 space-y-2.5 bg-[#FAF7EC]">
+                <div className="p-4 sm:p-5 border-t border-[#111111]/15 space-y-2.5 bg-[#FAF7EC]">
                   <button
                     type="button"
                     onClick={() => handleNav('custom-order')}
-                    className="w-full py-3.5 px-5 rounded-full bg-[#123D32] hover:bg-[#0D2E25] text-[#F2EEDB] font-heading text-xs font-medium uppercase tracking-[0.14em] cursor-pointer"
+                    className="w-full min-h-[44px] py-3 px-5 rounded-full bg-[#123D32] hover:bg-[#0D2E25] text-[#F2EEDB] font-heading text-xs font-medium uppercase tracking-[0.14em] cursor-pointer"
                   >
                     START YOUR CUSTOM ORDER →
                   </button>
@@ -309,7 +316,7 @@ export const Layout: React.FC<LayoutProps> = ({
                         void signOutUser();
                         setDrawerOpen(false);
                       }}
-                      className="w-full py-3 px-5 rounded-full border border-[#111111]/30 text-xs font-heading uppercase tracking-[0.12em] text-[#111111] hover:bg-[#111111] hover:text-[#F2EEDB] cursor-pointer"
+                      className="w-full min-h-[44px] py-3 px-5 rounded-full border border-[#111111]/30 text-xs font-heading uppercase tracking-[0.12em] text-[#111111] hover:bg-[#111111] hover:text-[#F2EEDB] cursor-pointer"
                     >
                       SIGN OUT ({user.displayName?.split(' ')[0] || 'USER'})
                     </button>
@@ -320,7 +327,7 @@ export const Layout: React.FC<LayoutProps> = ({
                         void signInWithGoogle();
                         setDrawerOpen(false);
                       }}
-                      className="w-full py-3 px-5 rounded-full border border-[#111111]/30 text-xs font-heading uppercase tracking-[0.12em] text-[#111111] hover:bg-[#111111] hover:text-[#F2EEDB] cursor-pointer"
+                      className="w-full min-h-[44px] py-3 px-5 rounded-full border border-[#111111]/30 text-xs font-heading uppercase tracking-[0.12em] text-[#111111] hover:bg-[#111111] hover:text-[#F2EEDB] cursor-pointer"
                     >
                       SIGN IN WITH GOOGLE
                     </button>
@@ -332,21 +339,21 @@ export const Layout: React.FC<LayoutProps> = ({
         </AnimatePresence>
 
         {/* Main Editorial Content */}
-        <main className="flex-1 w-full">{children}</main>
+        <main className="flex-1 w-full min-w-0">{children}</main>
       </div>
 
       {/* Full-Width Unified Footer (No Rounded Corners, No Divider Lines) */}
-      <footer className="mt-16 sm:mt-24 w-full ink-texture text-[#F2EEDB]">
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 pt-12 sm:pt-16 pb-8 space-y-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10">
-            <div className="md:col-span-5 space-y-3">
+      <footer className="mt-14 sm:mt-20 w-full ink-texture text-[#F2EEDB]">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 md:px-14 pt-10 sm:pt-14 pb-8 space-y-10">
+          <div className="grid grid-cols-2 md:grid-cols-12 gap-8 lg:gap-10">
+            <div className="col-span-2 md:col-span-5 space-y-3">
               <button
                 type="button"
                 onClick={() => handleNav('home')}
                 aria-label="THE LAST BENCH Home"
                 className="block text-left cursor-pointer group"
               >
-                <TlbDeskLockupSvg className="w-48 sm:w-60 h-auto text-[#F2EEDB] group-hover:text-[#D6B99A] transition-colors" />
+                <TlbDeskLockupSvg className="w-44 sm:w-56 h-auto text-[#F2EEDB] group-hover:text-[#D6B99A] transition-colors" />
               </button>
               <p className="font-heading text-xs uppercase tracking-[0.18em] text-[#D6B99A]">
                 MADE FOR EVERY MEMORY.
@@ -357,11 +364,11 @@ export const Layout: React.FC<LayoutProps> = ({
               </p>
             </div>
 
-            <div className="md:col-span-2 space-y-3">
+            <div className="col-span-1 md:col-span-2 space-y-2.5">
               <h3 className="font-heading text-xs uppercase tracking-[0.16em] text-[#D6B99A]">
                 NAVIGATION
               </h3>
-              <div className="space-y-2">
+              <div className="space-y-1">
                 {[
                   { id: 'about' as AppRoute, label: 'About' },
                   { id: 'shop' as AppRoute, label: 'Shop' },
@@ -372,7 +379,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     key={link.id}
                     type="button"
                     onClick={() => handleNav(link.id)}
-                    className="block text-sm text-[#F2EEDB]/80 hover:text-white transition-colors cursor-pointer"
+                    className="block py-1 text-sm text-[#F2EEDB]/80 hover:text-white transition-colors cursor-pointer text-left"
                   >
                     {link.label}
                   </button>
@@ -380,11 +387,11 @@ export const Layout: React.FC<LayoutProps> = ({
               </div>
             </div>
 
-            <div className="md:col-span-2 space-y-3">
+            <div className="col-span-1 md:col-span-2 space-y-2.5">
               <h3 className="font-heading text-xs uppercase tracking-[0.16em] text-[#D6B99A]">
                 NETWORK
               </h3>
-              <div className="space-y-2">
+              <div className="space-y-1">
                 {[
                   { id: 'schools' as AppRoute, label: 'School Network' },
                   { id: 'ambassadors' as AppRoute, label: 'Ambassadors' },
@@ -395,7 +402,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     key={link.id}
                     type="button"
                     onClick={() => handleNav(link.id)}
-                    className="block text-sm text-[#F2EEDB]/80 hover:text-white transition-colors cursor-pointer"
+                    className="block py-1 text-sm text-[#F2EEDB]/80 hover:text-white transition-colors cursor-pointer text-left"
                   >
                     {link.label}
                   </button>
@@ -403,12 +410,12 @@ export const Layout: React.FC<LayoutProps> = ({
               </div>
             </div>
 
-            <div className="md:col-span-3 space-y-3 text-sm">
+            <div className="col-span-2 md:col-span-3 space-y-3 text-sm">
               <h3 className="font-heading text-xs uppercase tracking-[0.16em] text-[#D6B99A]">
                 STUDIO DESK
               </h3>
               <div className="space-y-1 text-[#F2EEDB]/80">
-                <p>{settings.contactEmail}</p>
+                <p className="break-all">{settings.contactEmail}</p>
                 {settings.whatsappNumber && (
                   <p className="font-mono text-xs">{settings.whatsappNumber}</p>
                 )}
@@ -417,14 +424,14 @@ export const Layout: React.FC<LayoutProps> = ({
               <button
                 type="button"
                 onClick={() => handleNav('custom-order')}
-                className="mt-2 w-full py-3 px-5 rounded-full bg-[#123D32] hover:bg-[#195243] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                className="mt-2 w-full min-h-[44px] py-3 px-5 rounded-full bg-[#123D32] hover:bg-[#195243] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"
               >
                 START YOUR CUSTOM ORDER →
               </button>
             </div>
           </div>
 
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 font-heading text-[11px] uppercase tracking-[0.14em] text-[#F2EEDB]/60">
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 font-heading text-[11px] uppercase tracking-[0.14em] text-[#F2EEDB]/60 text-center sm:text-left">
             <div className="inline-flex items-center gap-2.5">
               <TlbStackedCrestSvg className="w-6 h-6 shrink-0 text-[#D6B99A]" />
               <span>© {new Date().getFullYear()} THE LAST BENCH (TLB). ALL RIGHTS RESERVED.</span>

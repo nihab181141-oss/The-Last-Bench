@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Check, Upload, X } from 'lucide-react';
 import { CartItem, Product, SiteSettings } from '../types/domain';
 import { ResilientImage } from './ResilientImage';
@@ -39,6 +39,15 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     useState<CartItem['customization']['printMethod']>('Embroidery');
   const [artworkFileName, setArtworkFileName] = useState('');
   const [fileError, setFileError] = useState('');
+
+  useEffect(() => {
+    if (!product) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [product, onClose]);
 
   if (!product) return null;
 
@@ -95,17 +104,17 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pdp-modal-title"
     >
       <div className="rounded-3xl bg-[#FAF7EC] border border-[#111111]/20 shadow-2xl max-w-5xl w-full overflow-hidden my-auto">
         {/* Top Bar */}
-        <div className="ink-texture text-[#F2EEDB] px-6 py-4 flex items-center justify-between border-b border-[#000000]">
-          <div className="flex items-center gap-3 font-heading text-xs uppercase tracking-[0.14em]">
+        <div className="ink-texture text-[#F2EEDB] px-5 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between border-b border-[#000000]">
+          <div className="flex items-center gap-3 font-heading text-xs uppercase tracking-[0.14em] min-w-0">
             <TlbStackedCrestSvg className="w-7 h-7 shrink-0 text-[#D6B99A]" />
-            <div>
+            <div className="truncate">
               <span>{product.category}</span>
               <span className="mx-2 text-[#777777]" aria-hidden="true">
                 ·
@@ -117,7 +126,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close product details"
-            className="p-2 rounded-full border border-[#F2EEDB]/30 text-[#F2EEDB] hover:bg-[#123D32] transition-colors cursor-pointer"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full border border-[#F2EEDB]/30 text-[#F2EEDB] hover:bg-[#123D32] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -130,7 +139,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               <ResilientImage
                 src={product.imageUrl}
                 alt={product.name}
-                className="w-full h-full object-cover vintage-photo"
+                priority
+                className="w-full h-full object-cover"
               />
             </div>
 

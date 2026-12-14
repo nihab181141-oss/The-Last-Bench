@@ -2,16 +2,20 @@ import React from 'react';
 
 interface TlbWordmarkSvgProps {
   className?: string;
+  preserveAspectRatio?: string;
 }
 
-export const TlbWordmarkSvg: React.FC<TlbWordmarkSvgProps> = ({ className = 'w-full h-auto' }) => (
+export const TlbWordmarkSvg: React.FC<TlbWordmarkSvgProps> = ({
+  className = 'w-full h-auto',
+  preserveAspectRatio = 'xMinYMid meet',
+}) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 1869 262"
     fill="none"
     role="img"
     aria-label="THE LAST BENCH"
-    preserveAspectRatio="xMinYMid meet"
+    preserveAspectRatio={preserveAspectRatio}
     className={className}
   >
     <path

@@ -1,27 +1,25 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Mail, MapPin, MessageCircle } from 'lucide-react';
-import { ResilientImage } from '../components/ResilientImage';
 import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
 import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
-import { BRAND_IMAGES } from '../data/foundingCatalog';
 import { submitContactMessage } from '../services/firestoreService';
 import { SiteSettings } from '../types/domain';
 
 export const AboutPage: React.FC = () => {
   return (
-    <div className="pt-8 sm:pt-10 space-y-10">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center border-b border-[#111111]/20 pb-10">
-        <div className="lg:col-span-6 space-y-5">
-          <TlbDeskLockupSvg className="w-36 sm:w-44 h-auto text-[#123D32]" />
-          <span className="block font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
-            OUR BRAND STORY
-          </span>
-          <h1
-            className="font-display uppercase text-[#111111] leading-[0.92]"
-            style={{ fontSize: 'clamp(2.4rem, 5vw, 4.2rem)' }}
-          >
-            EVERY LAST BENCH HAS A STORY.
-          </h1>
+    <div className="pt-6 sm:pt-10 space-y-10">
+      <div className="rounded-3xl border border-[#111111]/15 bg-[#FAF7EC] p-6 sm:p-10 lg:p-12 space-y-5 shadow-xs">
+        <TlbDeskLockupSvg className="w-36 sm:w-48 h-auto text-[#123D32]" />
+        <span className="block font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+          OUR BRAND STORY
+        </span>
+        <h1
+          className="font-display uppercase text-[#111111] leading-[0.92] text-balance max-w-3xl"
+          style={{ fontSize: 'clamp(2.2rem, 5vw, 4.2rem)' }}
+        >
+          EVERY LAST BENCH HAS A STORY.
+        </h1>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
           <p className="text-sm sm:text-base text-[#111111]/80 leading-relaxed">
             The best conversations, inside jokes, shared lunches, and unforgettable friendships
             rarely happen at the front of the classroom. They happen on the last bench—long after
@@ -34,20 +32,10 @@ export const AboutPage: React.FC = () => {
             batch pricing.
           </p>
         </div>
-
-        <div className="lg:col-span-6">
-          <div className="aspect-[16/10] rounded-3xl overflow-hidden border border-[#111111]/15 bg-[#E7E1CC] shadow-sm">
-            <ResilientImage
-              src={BRAND_IMAGES.atelierCraft}
-              alt="THE LAST BENCH embroidery studio in Dhaka"
-              className="w-full h-full object-cover vintage-photo"
-            />
-          </div>
-        </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-7 space-y-2.5 shadow-sm">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-6 sm:p-7 space-y-2.5 shadow-sm">
           <span className="font-mono text-xs font-bold text-[#123D32]">01</span>
           <h2 className="font-heading uppercase text-lg text-[#111111]">
             HONEST TEXTILE STANDARDS
@@ -57,7 +45,7 @@ export const AboutPage: React.FC = () => {
             class committees know exactly what they are funding.
           </p>
         </div>
-        <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-7 space-y-2.5 shadow-sm">
+        <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-6 sm:p-7 space-y-2.5 shadow-sm">
           <span className="font-mono text-xs font-bold text-[#123D32]">02</span>
           <h2 className="font-heading uppercase text-lg text-[#111111]">
             STUDENT-LED DISTRIBUTION
@@ -67,7 +55,7 @@ export const AboutPage: React.FC = () => {
             professionally with transparent, admin-verified commission tracking.
           </p>
         </div>
-        <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-7 space-y-2.5 shadow-sm">
+        <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-6 sm:p-7 space-y-2.5 shadow-sm">
           <span className="font-mono text-xs font-bold text-[#123D32]">03</span>
           <h2 className="font-heading uppercase text-lg text-[#111111]">
             NATIONWIDE CAMPUS DELIVERY
@@ -110,18 +98,18 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
   };
 
   return (
-    <div className="pt-8 sm:pt-10">
+    <div className="pt-6 sm:pt-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-3 pb-6 border-b border-[#111111]/20">
             <div className="inline-flex items-center gap-2.5">
-              <TlbStackedCrestSvg className="w-10 h-10 shrink-0 text-[#123D32]" />
+              <TlbStackedCrestSvg className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 text-[#123D32]" />
               <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
                 THE LAST BENCH · DIRECT STUDIO DESK
               </span>
             </div>
             <h1
-              className="font-display uppercase text-[#111111] leading-[0.92]"
+              className="font-display uppercase text-[#111111] leading-[0.92] text-balance"
               style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.8rem)' }}
             >
               TALK TO OUR PRODUCTION TEAM.
@@ -137,11 +125,11 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
               <div className="w-10 h-10 rounded-2xl border border-[#111111]/15 bg-[#FAF7EC] flex items-center justify-center shrink-0">
                 <Mail className="w-4 h-4 text-[#123D32]" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="font-heading text-xs uppercase tracking-wider text-[#111111]">
                   EMAIL
                 </div>
-                <div className="text-[#111111]/80 mt-0.5">{settings.contactEmail}</div>
+                <div className="text-[#111111]/80 mt-0.5 break-all">{settings.contactEmail}</div>
               </div>
             </div>
 
@@ -183,7 +171,7 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-6 sm:p-8 shadow-sm">
+        <div className="lg:col-span-7 rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-5 sm:p-8 shadow-sm">
           {sent ? (
             <div className="space-y-4 py-6">
               <div className="flex items-center gap-2 text-[#123D32] font-heading uppercase text-lg">
@@ -196,7 +184,7 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
               <button
                 type="button"
                 onClick={() => setSent(false)}
-                className="px-6 py-3 rounded-full font-heading text-xs uppercase tracking-wider bg-[#111111] text-[#F2EEDB] cursor-pointer"
+                className="min-h-[44px] px-6 py-3 rounded-full font-heading text-xs uppercase tracking-wider bg-[#111111] text-[#F2EEDB] cursor-pointer"
               >
                 SEND ANOTHER MESSAGE →
               </button>
@@ -210,7 +198,7 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
                   placeholder="Full Name *"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111]"
+                  className="min-h-[44px] px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111]"
                 />
                 <input
                   type="email"
@@ -218,7 +206,7 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
                   placeholder="Email Address *"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111]"
+                  className="min-h-[44px] px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111]"
                 />
                 <input
                   type="tel"
@@ -226,7 +214,7 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
                   placeholder="Phone / WhatsApp *"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111]"
+                  className="min-h-[44px] px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111]"
                 />
                 <input
                   type="text"
@@ -234,7 +222,7 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
                   placeholder="Subject *"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  className="px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111]"
+                  className="min-h-[44px] px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111]"
                 />
               </div>
               <textarea
@@ -248,7 +236,7 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-4 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs sm:text-sm uppercase tracking-[0.16em] transition-colors cursor-pointer"
+                className="w-full min-h-[48px] py-4 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs sm:text-sm uppercase tracking-[0.16em] transition-colors cursor-pointer"
               >
                 {submitting ? 'SENDING...' : 'SEND MESSAGE →'}
               </button>

@@ -1,30 +1,36 @@
 import React, { useState } from 'react';
-import { ShieldCheck } from 'lucide-react';
+import { TlbStackedCrestSvg } from './TlbStackedCrestSvg';
 
 interface ResilientImageProps {
   src: string;
   alt: string;
   className?: string;
-  fallbackTitle?: string;
+  priority?: boolean;
 }
 
 export const ResilientImage: React.FC<ResilientImageProps> = ({
   src,
   alt,
   className = '',
-  fallbackTitle,
+  priority = false,
 }) => {
   const [failed, setFailed] = useState(false);
 
-  if (failed || !src) {
+  const hasValidRealUrl =
+    Boolean(src) &&
+    !src.includes('179715258') &&
+    (src.startsWith('http://') ||
+      src.startsWith('https://') ||
+      src.startsWith('data:') ||
+      src.startsWith('/assets/'));
+
+  if (failed || !hasValidRealUrl) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#F2EFE9] text-zinc-500 p-6 text-center ${className}`}
-        role="img"
+        className={`w-full h-full flex items-center justify-center bg-[#E7E1CC] text-[#123D32]/75 ${className}`}
         aria-label={alt}
       >
-        <ShieldCheck className="w-8 h-8 mb-2 text-[#0E4D37]" aria-hidden="true" />
-        <span className="text-xs font-medium text-zinc-700">{fallbackTitle || alt}</span>
+        <TlbStackedCrestSvg className="w-16 h-16 shrink-0" />
       </div>
     );
   }
@@ -33,6 +39,9 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
     <img
       src={src}
       alt={alt}
+      loading={priority ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchPriority={priority ? 'high' : 'auto'}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}

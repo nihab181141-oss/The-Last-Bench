@@ -2,16 +2,20 @@ import React from 'react';
 
 interface TlbBenchLogoSvgProps {
   className?: string;
+  preserveAspectRatio?: string;
 }
 
-export const TlbBenchLogoSvg: React.FC<TlbBenchLogoSvgProps> = ({ className = 'w-full h-auto' }) => (
+export const TlbBenchLogoSvg: React.FC<TlbBenchLogoSvgProps> = ({
+  className = 'w-full h-auto',
+  preserveAspectRatio = 'xMidYMid meet',
+}) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 1015 667"
     fill="none"
     role="img"
     aria-label="THE LAST BENCH Desk Emblem"
-    preserveAspectRatio="xMidYMid meet"
+    preserveAspectRatio={preserveAspectRatio}
     className={className}
   >
     <path
