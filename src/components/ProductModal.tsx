@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Check, Upload, X } from 'lucide-react';
 import { CartItem, Product, SiteSettings } from '../types/domain';
 import { ResilientImage } from './ResilientImage';
+import { TlbStackedCrestSvg } from './TlbStackedCrestSvg';
 
 interface ProductModalProps {
   product: Product | null;
@@ -102,12 +103,15 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       <div className="rounded-3xl bg-[#FAF7EC] border border-[#111111]/20 shadow-2xl max-w-5xl w-full overflow-hidden my-auto">
         {/* Top Bar */}
         <div className="ink-texture text-[#F2EEDB] px-6 py-4 flex items-center justify-between border-b border-[#000000]">
-          <div className="font-heading text-xs uppercase tracking-[0.14em]">
-            <span>{product.category}</span>
-            <span className="mx-2 text-[#777777]" aria-hidden="true">
-              ·
-            </span>
-            <span className="text-[#D6B99A]">MOQ {product.moq} units for bulk tiers</span>
+          <div className="flex items-center gap-3 font-heading text-xs uppercase tracking-[0.14em]">
+            <TlbStackedCrestSvg className="w-7 h-7 shrink-0 text-[#D6B99A]" />
+            <div>
+              <span>{product.category}</span>
+              <span className="mx-2 text-[#777777]" aria-hidden="true">
+                ·
+              </span>
+              <span className="text-[#D6B99A]">MOQ {product.moq} units for bulk tiers</span>
+            </div>
           </div>
           <button
             type="button"

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Upload } from 'lucide-react';
+import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
+import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { submitQuotation } from '../services/firestoreService';
 import { Product, PRODUCT_CATEGORIES } from '../types/domain';
@@ -130,9 +132,12 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
   return (
     <div className="pt-8 sm:pt-10 space-y-8">
       <div className="border-b border-[#111111]/20 pb-7 space-y-2">
-        <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
-          BULK MERCHANDISE STUDIO
-        </span>
+        <div className="inline-flex items-center gap-2.5">
+          <TlbStackedCrestSvg className="w-10 h-10 shrink-0 text-[#123D32]" />
+          <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+            THE LAST BENCH · BULK MERCHANDISE STUDIO
+          </span>
+        </div>
         <h1
           className="font-display uppercase text-[#111111] leading-[0.92]"
           style={{ fontSize: 'clamp(2.4rem, 5vw, 4.2rem)' }}
@@ -147,6 +152,7 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
 
       {submittedRef ? (
         <div className="rounded-3xl border border-[#111111]/15 bg-[#FAF7EC] p-8 sm:p-10 max-w-2xl space-y-5 shadow-sm">
+          <TlbDeskLockupSvg className="w-36 h-auto text-[#123D32]" />
           <div className="flex items-center gap-2.5 text-[#123D32] font-heading uppercase text-xl">
             <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
             <span>Quotation Request Received</span>

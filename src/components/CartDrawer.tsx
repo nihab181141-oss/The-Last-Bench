@@ -4,6 +4,8 @@ import { useFirebase } from '../contexts/FirebaseContext';
 import { submitOrder, validateCoupon } from '../services/firestoreService';
 import { CartItem, Coupon, Order, SiteSettings } from '../types/domain';
 import { ResilientImage } from './ResilientImage';
+import { TlbDeskLockupSvg } from './TlbDeskLockupSvg';
+import { TlbStackedCrestSvg } from './TlbStackedCrestSvg';
 
 interface CartDrawerProps {
   open: boolean;
@@ -151,9 +153,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex justify-end">
       <div className="w-full max-w-lg bg-[#FAF7EC] rounded-l-3xl border-l border-[#111111]/20 h-full flex flex-col overflow-hidden shadow-2xl">
         <div className="ink-texture text-[#F2EEDB] px-6 py-4 flex items-center justify-between border-b border-[#000000]">
-          <h2 className="font-heading text-sm uppercase tracking-[0.16em]">
-            Your Bag ({totalQty})
-          </h2>
+          <div className="flex items-center gap-3">
+            <TlbStackedCrestSvg className="w-8 h-8 shrink-0 text-[#D6B99A]" />
+            <h2 className="font-heading text-sm uppercase tracking-[0.16em]">
+              THE LAST BENCH · Bag ({totalQty})
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}
@@ -167,6 +172,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {confirmedOrder ? (
             <div className="rounded-3xl border border-[#111111]/15 bg-[#F2EEDB] p-6 space-y-4 shadow-sm">
+              <TlbDeskLockupSvg className="w-36 h-auto text-[#123D32]" />
               <div className="flex items-center gap-2 text-[#123D32] font-display uppercase text-xl">
                 <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
                 <span>Order Reservation Logged</span>

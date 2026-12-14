@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Award, Check, Copy, Send, ShieldCheck } from 'lucide-react';
+import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
 import { useFirebase } from '../contexts/FirebaseContext';
 import {
   applyAsAmbassador,
@@ -134,9 +135,12 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
     <div className="pt-8 sm:pt-10 space-y-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-b border-[#111111]/15 pb-8">
         <div className="lg:col-span-7 space-y-3">
-          <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
-            CAMPUS DISTRIBUTION NETWORK
-          </span>
+          <div className="inline-flex items-center gap-2.5">
+            <TlbStackedCrestSvg className="w-10 h-10 shrink-0 text-[#123D32]" />
+            <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+              THE LAST BENCH · CAMPUS DISTRIBUTION NETWORK
+            </span>
+          </div>
           <h1
             className="font-display uppercase text-[#111111] leading-[0.92]"
             style={{ fontSize: 'clamp(2.4rem, 5vw, 4.2rem)' }}

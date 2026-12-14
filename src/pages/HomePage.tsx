@@ -2,6 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { AppRoute } from '../components/Layout';
 import { ResilientImage } from '../components/ResilientImage';
+import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
+import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
 import { BRAND_IMAGES, TLB_COLLECTIONS } from '../data/foundingCatalog';
 import { submitReviewForModeration } from '../services/firestoreService';
 import { Product, Review, SiteSettings } from '../types/domain';
@@ -87,7 +89,13 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="space-y-8 sm:space-y-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Column: Oversized Bold Condensed Black Typography */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 space-y-4">
+            <div className="inline-flex items-center gap-2.5 text-[#123D32]">
+              <TlbStackedCrestSvg className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 text-[#123D32]" />
+              <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+                THE LAST BENCH · OFFICIAL STORE
+              </span>
+            </div>
             <h1
               className="font-display uppercase text-[#111111] leading-[0.9] tracking-[-0.02em]"
               style={{ fontSize: 'clamp(3.3rem, 7.2vw, 6.2rem)' }}
@@ -128,6 +136,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="w-full h-full object-cover vintage-photo group-hover:scale-[1.04] transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/70 via-transparent to-transparent" />
+            <div className="absolute top-4 left-4 w-10 h-10 rounded-2xl bg-[#F2EEDB]/92 p-1.5 shadow-sm">
+              <TlbStackedCrestSvg className="w-full h-full text-[#123D32]" />
+            </div>
             <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between gap-3 text-[#F2EEDB]">
               <div>
                 <div className="font-heading text-[11px] uppercase tracking-[0.16em] text-[#D6B99A]">
@@ -154,6 +165,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="w-full h-full object-cover vintage-photo group-hover:scale-[1.04] transition-transform duration-500"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#111111]/70 via-transparent to-transparent" />
+            <div className="absolute top-4 left-4 w-10 h-10 rounded-2xl bg-[#F2EEDB]/92 p-1.5 shadow-sm">
+              <TlbStackedCrestSvg className="w-full h-full text-[#123D32]" />
+            </div>
             <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between gap-3 text-[#F2EEDB]">
               <div>
                 <div className="font-heading text-[11px] uppercase tracking-[0.16em] text-[#D6B99A]">
@@ -373,6 +387,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           <div className="lg:col-span-6 space-y-5">
+            <TlbDeskLockupSvg className="w-36 sm:w-44 h-auto text-[#123D32]" />
             <div className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
               03 / BRAND STORY
             </div>
@@ -561,9 +576,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           SECTION F — FINAL BRAND STATEMENT: SCHOOL DAYS END. MEMORIES DON'T.
       ===================================================================== */}
       <section className="ink-texture text-[#F2EEDB] rounded-3xl p-8 sm:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-md">
-        <div>
-          <div className="font-heading text-xs uppercase tracking-[0.22em] text-[#D6B99A] mb-2">
-            THE LAST BENCH · MADE FOR EVERY MEMORY
+        <div className="space-y-3">
+          <TlbDeskLockupSvg className="w-40 sm:w-52 h-auto text-[#D6B99A]" />
+          <div className="font-heading text-xs uppercase tracking-[0.22em] text-[#D6B99A]">
+            MADE FOR EVERY MEMORY
           </div>
           <h2
             className="font-display uppercase leading-[0.9] text-[#F2EEDB]"

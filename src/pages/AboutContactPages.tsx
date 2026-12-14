@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { ResilientImage } from '../components/ResilientImage';
+import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
+import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
 import { BRAND_IMAGES } from '../data/foundingCatalog';
 import { submitContactMessage } from '../services/firestoreService';
 import { SiteSettings } from '../types/domain';
@@ -10,7 +12,8 @@ export const AboutPage: React.FC = () => {
     <div className="pt-8 sm:pt-10 space-y-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center border-b border-[#111111]/20 pb-10">
         <div className="lg:col-span-6 space-y-5">
-          <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+          <TlbDeskLockupSvg className="w-36 sm:w-44 h-auto text-[#123D32]" />
+          <span className="block font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
             OUR BRAND STORY
           </span>
           <h1
@@ -111,9 +114,12 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-3 pb-6 border-b border-[#111111]/20">
-            <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
-              DIRECT STUDIO DESK
-            </span>
+            <div className="inline-flex items-center gap-2.5">
+              <TlbStackedCrestSvg className="w-10 h-10 shrink-0 text-[#123D32]" />
+              <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+                THE LAST BENCH · DIRECT STUDIO DESK
+              </span>
+            </div>
             <h1
               className="font-display uppercase text-[#111111] leading-[0.92]"
               style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.8rem)' }}

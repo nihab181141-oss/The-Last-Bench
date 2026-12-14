@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, PackageCheck, Search } from 'lucide-react';
+import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
 import { useFirebase } from '../contexts/FirebaseContext';
 import {
   fetchUserOrders,
@@ -47,9 +48,12 @@ export const TrackOrderPage: React.FC = () => {
   return (
     <div className="pt-8 sm:pt-10 space-y-8">
       <div className="border-b border-[#111111]/15 pb-6 space-y-2">
-        <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
-          LIVE PRODUCTION STATUS
-        </span>
+        <div className="inline-flex items-center gap-2.5">
+          <TlbStackedCrestSvg className="w-10 h-10 shrink-0 text-[#123D32]" />
+          <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+            THE LAST BENCH · LIVE PRODUCTION STATUS
+          </span>
+        </div>
         <h1
           className="font-display uppercase text-[#111111] leading-[0.92]"
           style={{ fontSize: 'clamp(2.4rem, 5vw, 4.2rem)' }}

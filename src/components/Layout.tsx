@@ -3,6 +3,10 @@ import { Menu, ShoppingBag, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { SiteSettings } from '../types/domain';
+import { TlbBenchLogoSvg } from './TlbBenchLogoSvg';
+import { TlbDeskLockupSvg } from './TlbDeskLockupSvg';
+import { TlbStackedCrestSvg } from './TlbStackedCrestSvg';
+import { TlbWordmarkSvg } from './TlbWordmarkSvg';
 
 export type AppRoute =
   | 'home'
@@ -73,8 +77,8 @@ export const Layout: React.FC<LayoutProps> = ({
               onClick={() => handleNav('home')}
               className="inline-flex items-center gap-2 font-bold text-[#111111] hover:text-[#123D32] transition-colors cursor-pointer"
             >
-              <span className="w-2 h-2 rounded-full bg-[#123D32]" aria-hidden="true" />
-              <span>TLB · MADE FOR EVERY MEMORY</span>
+              <TlbStackedCrestSvg className="w-6 h-6 shrink-0 text-[#123D32]" />
+              <span>THE LAST BENCH · MADE FOR EVERY MEMORY</span>
             </button>
             <button
               type="button"
@@ -169,27 +173,26 @@ export const Layout: React.FC<LayoutProps> = ({
         {/* =====================================================================
             DUNK-DWELL REFERENCE HEADER (Rounded Editorial Blocks)
         ===================================================================== */}
-        <header className="space-y-2">
+        <header className="space-y-2.5">
           {/* Giant Black-Framed Masthead Block */}
-          <div className="ink-texture text-[#F2EEDB] rounded-2xl sm:rounded-3xl px-4 sm:px-7 py-3.5 sm:py-5 shadow-sm">
+          <div className="ink-texture text-[#F2EEDB] rounded-2xl sm:rounded-3xl px-4 sm:px-9 md:px-14 py-8 sm:py-14 md:py-20 shadow-sm flex items-center justify-between gap-3 sm:gap-7">
             <button
               type="button"
               onClick={() => handleNav('home')}
-              className="w-full flex items-center justify-between gap-3 sm:gap-5 text-left cursor-pointer group focus-visible:outline-none"
+              className="flex-1 min-w-0 flex items-center gap-2 sm:gap-4 md:gap-6 text-left cursor-pointer group focus-visible:outline-none"
               aria-label="THE LAST BENCH Home"
             >
-              <span
-                className="font-display uppercase leading-[0.86] tracking-[-0.02em] text-[#F2EEDB] select-none"
-                style={{ fontSize: 'clamp(2.4rem, 9vw, 7rem)' }}
-              >
-                THE LAST BENCH
-              </span>
-              <span
-                className="shrink-0 w-10 h-10 sm:w-16 sm:h-16 md:w-22 md:h-22 rounded-full border-[4px] sm:border-[7px] md:border-[9px] border-[#F2EEDB] flex items-center justify-center font-display text-lg sm:text-3xl md:text-5xl text-[#F2EEDB] group-hover:bg-[#123D32] group-hover:border-[#123D32] transition-colors"
-                aria-hidden="true"
-              >
-                C
-              </span>
+              <TlbBenchLogoSvg className="shrink-0 w-10 sm:w-20 md:w-28 lg:w-36 xl:w-40 h-auto block text-[#F2EEDB] group-hover:text-[#D6B99A] transition-colors select-none" />
+              <TlbWordmarkSvg className="flex-1 min-w-0 w-full h-auto block text-[#F2EEDB] group-hover:text-[#D6B99A] transition-colors select-none" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open navigation menu"
+              className="shrink-0 w-10 h-10 sm:w-18 sm:h-18 md:w-24 md:h-24 rounded-full border-[2.5px] sm:border-[5px] border-[#F2EEDB] bg-transparent hover:bg-[#123D32] hover:border-[#123D32] flex items-center justify-center text-[#F2EEDB] transition-all cursor-pointer"
+            >
+              <Menu className="w-5 h-5 sm:w-9 sm:h-9 md:w-11 md:h-11" aria-hidden="true" />
             </button>
           </div>
 
@@ -261,8 +264,8 @@ export const Layout: React.FC<LayoutProps> = ({
                 className="relative z-10 w-80 max-w-[85vw] h-full paper-texture border-l-[6px] border-[#000000] rounded-l-3xl shadow-2xl flex flex-col justify-between overflow-hidden"
               >
                 <div className="overflow-y-auto flex-1">
-                  <div className="flex items-center justify-between px-6 py-5 ink-texture text-[#F2EEDB]">
-                    <span className="font-display text-2xl uppercase">THE LAST BENCH</span>
+                  <div className="flex items-center justify-between px-6 py-4 ink-texture text-[#F2EEDB]">
+                    <TlbDeskLockupSvg className="w-36 h-auto text-[#F2EEDB]" />
                     <button
                       type="button"
                       onClick={() => setDrawerOpen(false)}
@@ -330,14 +333,21 @@ export const Layout: React.FC<LayoutProps> = ({
 
         {/* Main Editorial Content */}
         <main className="flex-1 w-full">{children}</main>
+      </div>
 
-        {/* Framed Rounded Editorial Footer */}
-        <footer className="mt-16 sm:mt-20 ink-texture text-[#F2EEDB] rounded-3xl overflow-hidden shadow-md">
-          <div className="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-[#F2EEDB]/15 border-b border-[#F2EEDB]/15">
-            <div className="md:col-span-5 p-7 sm:p-10 space-y-3">
-              <div className="font-display uppercase text-4xl sm:text-5xl leading-none">
-                THE LAST BENCH
-              </div>
+      {/* Full-Width Unified Footer (No Rounded Corners, No Divider Lines) */}
+      <footer className="mt-16 sm:mt-24 w-full ink-texture text-[#F2EEDB]">
+        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 md:px-14 pt-12 sm:pt-16 pb-8 space-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-10">
+            <div className="md:col-span-5 space-y-3">
+              <button
+                type="button"
+                onClick={() => handleNav('home')}
+                aria-label="THE LAST BENCH Home"
+                className="block text-left cursor-pointer group"
+              >
+                <TlbDeskLockupSvg className="w-48 sm:w-60 h-auto text-[#F2EEDB] group-hover:text-[#D6B99A] transition-colors" />
+              </button>
               <p className="font-heading text-xs uppercase tracking-[0.18em] text-[#D6B99A]">
                 MADE FOR EVERY MEMORY.
               </p>
@@ -347,7 +357,7 @@ export const Layout: React.FC<LayoutProps> = ({
               </p>
             </div>
 
-            <div className="md:col-span-2 p-7 sm:p-8 space-y-3">
+            <div className="md:col-span-2 space-y-3">
               <h3 className="font-heading text-xs uppercase tracking-[0.16em] text-[#D6B99A]">
                 NAVIGATION
               </h3>
@@ -370,7 +380,7 @@ export const Layout: React.FC<LayoutProps> = ({
               </div>
             </div>
 
-            <div className="md:col-span-2 p-7 sm:p-8 space-y-3">
+            <div className="md:col-span-2 space-y-3">
               <h3 className="font-heading text-xs uppercase tracking-[0.16em] text-[#D6B99A]">
                 NETWORK
               </h3>
@@ -393,7 +403,7 @@ export const Layout: React.FC<LayoutProps> = ({
               </div>
             </div>
 
-            <div className="md:col-span-3 p-7 sm:p-8 space-y-3 text-sm">
+            <div className="md:col-span-3 space-y-3 text-sm">
               <h3 className="font-heading text-xs uppercase tracking-[0.16em] text-[#D6B99A]">
                 STUDIO DESK
               </h3>
@@ -414,12 +424,15 @@ export const Layout: React.FC<LayoutProps> = ({
             </div>
           </div>
 
-          <div className="px-7 sm:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 font-heading text-[11px] uppercase tracking-[0.14em] text-[#F2EEDB]/60">
-            <span>© {new Date().getFullYear()} THE LAST BENCH (TLB). ALL RIGHTS RESERVED.</span>
+          <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 font-heading text-[11px] uppercase tracking-[0.14em] text-[#F2EEDB]/60">
+            <div className="inline-flex items-center gap-2.5">
+              <TlbStackedCrestSvg className="w-6 h-6 shrink-0 text-[#D6B99A]" />
+              <span>© {new Date().getFullYear()} THE LAST BENCH (TLB). ALL RIGHTS RESERVED.</span>
+            </div>
             <span>MADE FOR EVERY MEMORY</span>
           </div>
-        </footer>
-      </div>
+        </div>
+      </footer>
     </div>
   );
 };

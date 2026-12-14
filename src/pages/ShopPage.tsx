@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { ResilientImage } from '../components/ResilientImage';
+import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
 import { Campaign, Product, PRODUCT_CATEGORIES } from '../types/domain';
 
 interface ShopPageProps {
@@ -60,9 +61,12 @@ export const ShopPage: React.FC<ShopPageProps> = ({
     <div className="pt-8 sm:pt-10 space-y-8">
       <div className="border-b border-[#111111]/20 pb-7 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="space-y-2">
-          <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
-            STOREFRONT CATALOG
-          </span>
+          <div className="inline-flex items-center gap-2.5">
+            <TlbStackedCrestSvg className="w-10 h-10 shrink-0 text-[#123D32]" />
+            <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+              THE LAST BENCH · STOREFRONT CATALOG
+            </span>
+          </div>
           <h1
             className="font-display uppercase text-[#111111] leading-[0.92]"
             style={{ fontSize: 'clamp(2.4rem, 5vw, 4.2rem)' }}

@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Building2, CheckCircle2, Layers, ShieldCheck, Users } from 'lucide-react';
+import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
+import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
 import { fetchActiveSchools, submitSchoolInquiry } from '../services/firestoreService';
 import { School } from '../types/domain';
 
@@ -55,9 +57,12 @@ export const SchoolNetworkPage: React.FC = () => {
     <div className="pt-8 sm:pt-10 space-y-12">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center border-b border-[#111111]/15 pb-8">
         <div className="lg:col-span-7 space-y-3">
-          <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
-            INSTITUTIONAL PARTNERSHIPS
-          </span>
+          <div className="inline-flex items-center gap-2.5">
+            <TlbStackedCrestSvg className="w-10 h-10 shrink-0 text-[#123D32]" />
+            <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+              THE LAST BENCH · INSTITUTIONAL PARTNERSHIPS
+            </span>
+          </div>
           <h1
             className="font-display uppercase text-[#111111] leading-[0.92]"
             style={{ fontSize: 'clamp(2.4rem, 5vw, 4.2rem)' }}
@@ -71,7 +76,8 @@ export const SchoolNetworkPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="lg:col-span-5 rounded-3xl ink-texture text-[#F2EEDB] border border-[#000000] p-7 sm:p-8 space-y-3 shadow-md">
+        <div className="lg:col-span-5 rounded-3xl ink-texture text-[#F2EEDB] border border-[#000000] p-7 sm:p-8 space-y-4 shadow-md">
+          <TlbDeskLockupSvg className="w-40 sm:w-48 h-auto text-[#F2EEDB]" />
           <div className="inline-block px-3 py-1 rounded-full bg-[#D6B99A]/15 font-heading text-[11px] uppercase tracking-[0.16em] text-[#D6B99A]">
             FOUNDING PARTNER COHORT
           </div>

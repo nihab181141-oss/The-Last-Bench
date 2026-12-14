@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { ResilientImage } from '../components/ResilientImage';
+import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
 import { TLB_COLLECTIONS } from '../data/foundingCatalog';
 
 interface CollectionsPageProps {
@@ -15,9 +16,12 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
   return (
     <div className="pt-8 sm:pt-10 space-y-8">
       <div className="border-b border-[#111111]/20 pb-7 space-y-2">
-        <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
-          TLB EDITORIAL LINES
-        </span>
+        <div className="inline-flex items-center gap-2.5">
+          <TlbStackedCrestSvg className="w-10 h-10 shrink-0 text-[#123D32]" />
+          <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+            THE LAST BENCH · OFFICIAL LINES
+          </span>
+        </div>
         <h1
           className="font-display uppercase text-[#111111] leading-[0.92]"
           style={{ fontSize: 'clamp(2.4rem, 5vw, 4.2rem)' }}
