@@ -78,64 +78,72 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="space-y-12 sm:space-y-16 pt-5 sm:pt-8">
       {/* =====================================================================
-          HERO SECTION — Open Editorial Layout (No Outer Card Box)
+          HERO SECTION — Bold, Playful Centered Bauhaus + Atomic Beers Stage
       ===================================================================== */}
-      <section className="py-3 sm:py-7 lg:py-10 px-1 sm:px-2">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-3 sm:space-y-4">
-            <div className="inline-flex items-center gap-2.5 text-[#123D32]">
-              <TlbStackedCrestSvg className="w-9 h-9 sm:w-11 sm:h-11 shrink-0 text-[#123D32]" />
-              <span className="font-heading text-[11px] sm:text-xs uppercase tracking-[0.16em] text-[#123D32]">
-                THE LAST BENCH · OFFICIAL STORE
-              </span>
-            </div>
-            <h1
-              className="font-display uppercase text-[#111111] leading-[0.9] tracking-[-0.02em] text-balance"
-              style={{ fontSize: 'clamp(2.85rem, 6.8vw, 5.8rem)' }}
-            >
-              SCHOOL DAYS.
-              <br />
-              FOREVER.
-            </h1>
+      <section className="py-12 sm:py-20 md:py-28 lg:py-36 px-2 sm:px-6 lg:px-10 min-h-[420px] sm:min-h-[520px] lg:min-h-[600px] flex items-center justify-center text-center">
+        <div className="w-full max-w-4xl mx-auto flex flex-col items-center space-y-5 sm:space-y-7">
+          <div className="inline-flex items-center justify-center gap-3.5 sm:gap-4 text-[#123D32]">
+            <TlbStackedCrestSvg className="w-12 h-12 sm:w-16 sm:h-16 shrink-0 text-[#123D32]" />
+            <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
+              THE LAST BENCH · OFFICIAL STORE
+            </span>
           </div>
 
-          <div className="lg:col-span-6 space-y-5 lg:pl-6">
-            <p className="text-sm sm:text-base text-[#111111]/85 leading-relaxed max-w-xl">
-              {settings.heroSubheadline ||
-                'From the last bench to lifelong memories. Discover custom merchandise crafted for your batch, your crew, and every unforgettable moment.'}
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate('custom-order')}
-                className="flex-1 min-h-[48px] py-3.5 px-6 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs sm:text-sm uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2.5 shadow-sm hover:shadow-md transition-all cursor-pointer"
-              >
-                <span>START CUSTOM ORDER</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('shop')}
-                className="min-h-[48px] py-3.5 px-6 rounded-full border border-[#111111]/30 hover:bg-[#111111] hover:text-[#F2EEDB] text-[#111111] font-heading text-xs sm:text-sm uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <span>BROWSE STORE</span>
-              </button>
-            </div>
+          <h1
+            className="font-bauhaus uppercase text-[#111111] leading-[0.9] tracking-[-0.02em] text-balance"
+            style={{ fontSize: 'clamp(3.3rem, 8.2vw, 7.2rem)' }}
+          >
+            SCHOOL DAYS.
+            <br />
+            <span className="font-atomic text-[#123D32] inline-block -rotate-1 origin-center">
+              FOREVER.
+            </span>
+          </h1>
+
+          <p className="text-base sm:text-lg lg:text-xl text-[#111111]/85 leading-[1.7] max-w-xl mx-auto font-medium">
+            {settings.heroSubheadline ||
+              'From the last bench to lifelong memories. Discover custom merchandise crafted for your batch, your crew, and every unforgettable moment.'}
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => onNavigate('custom-order')}
+              className="w-full sm:w-auto min-h-[54px] sm:min-h-[58px] py-4 px-8 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-3 playful-btn cursor-pointer whitespace-nowrap"
+            >
+              <span>START CUSTOM ORDER</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('shop')}
+              className="w-full sm:w-auto min-h-[54px] sm:min-h-[58px] py-4 px-8 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] text-[#111111] font-sugo text-sm sm:text-base font-bold uppercase tracking-[0.1em] inline-flex items-center justify-center gap-2 playful-btn cursor-pointer whitespace-nowrap"
+            >
+              <span>BROWSE STORE</span>
+            </button>
+          </div>
+
+          <div className="pt-5 border-t-2 border-[#111111]/15 w-full max-w-xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#111111]/70">
+            <span>Heavyweight Fleece</span>
+            <span aria-hidden="true">·</span>
+            <span>Custom School Crests</span>
+            <span aria-hidden="true">·</span>
+            <span>Bangladesh Delivery</span>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          SECTION 01 — LIVE STOREFRONT MERCHANDISE (REAL PRODUCTS ONLY)
+          SECTION 01 — LIVE STOREFRONT MERCHANDISE (KAGE + KRISHA + SUGO)
       ===================================================================== */}
-      <section className="border-t border-[#111111]/15 pt-8 sm:pt-12 space-y-6 sm:space-y-7">
+      <section className="border-t-2 border-[#111111]/20 pt-8 sm:pt-12 space-y-6 sm:space-y-7">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <div className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
               01 / STOREFRONT MERCHANDISE
             </div>
             <h2
-              className="font-display uppercase text-[#111111] leading-[0.94] mt-1"
+              className="font-kage uppercase text-[#111111] leading-[0.98] mt-1.5"
               style={{ fontSize: 'clamp(2rem, 4.4vw, 3.6rem)' }}
             >
               THE CLASSICS NEVER LEAVE.
@@ -146,7 +154,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('shop')}
-              className="min-h-[44px] px-6 py-2.5 rounded-full border border-[#111111]/30 hover:bg-[#111111] hover:text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer self-start lg:self-auto whitespace-nowrap"
+              className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] playful-btn cursor-pointer self-start lg:self-auto whitespace-nowrap"
             >
               SHOP ALL ({products.length}) →
             </button>
@@ -154,19 +162,19 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {loadingCatalog ? (
-          <div className="rounded-3xl border border-[#111111]/10 bg-[#FAF7EC] p-8 text-sm text-[#777777]">
+          <div className="rounded-3xl bg-[#FAF7EC] playful-card p-8 text-sm font-sugo text-[#555555]">
             Loading live storefront catalog...
           </div>
         ) : products.length === 0 ? (
-          <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs">
+          <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <div className="font-heading text-xs uppercase tracking-[0.16em] text-[#123D32]">
+              <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
                 CATALOG UPDATE IN PROGRESS
               </div>
-              <h3 className="font-display uppercase text-2xl sm:text-3xl text-[#111111]">
+              <h3 className="font-atomic uppercase text-2xl sm:text-3xl text-[#111111]">
                 NO PRODUCTS LISTED YET.
               </h3>
-              <p className="text-sm text-[#111111]/75 leading-relaxed">
+              <p className="text-sm text-[#111111]/80 leading-relaxed">
                 Ready-to-ship storefront items will appear here once published. You can place a
                 custom batch order for school hoodies, varsity jackets, tees, or event kits anytime.
               </p>
@@ -174,7 +182,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('custom-order')}
-              className="min-h-[48px] px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start md:self-auto"
+              className="min-h-[48px] px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer whitespace-nowrap shrink-0 self-start md:self-auto"
             >
               START CUSTOM ORDER →
             </button>
@@ -182,16 +190,16 @@ export const HomePage: React.FC<HomePageProps> = ({
         ) : (
           <>
             {availableCategories.length > 1 && (
-              <div className="flex items-center gap-2 overflow-x-auto pb-1.5 -mx-1 px-1">
+              <div className="flex items-center gap-2.5 overflow-x-auto pb-2 -mx-1 px-1">
                 {availableCategories.map((tab) => (
                   <button
                     key={tab}
                     type="button"
                     onClick={() => setActiveTab(tab)}
-                    className={`min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-heading text-xs uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+                    className={`min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.08em] whitespace-nowrap shrink-0 transition-all cursor-pointer border-2 border-[#111111] ${
                       activeTab === tab
-                        ? 'bg-[#111111] text-[#F2EEDB] shadow-xs'
-                        : 'bg-[#FAF7EC] text-[#111111]/80 border border-[#111111]/15 hover:border-[#111111]'
+                        ? 'bg-[#111111] text-[#F2EEDB] shadow-[2px_2px_0px_#123D32]'
+                        : 'bg-[#FAF7EC] text-[#111111] hover:bg-[#E7E1CC]'
                     }`}
                   >
                     {tab === 'All' ? 'ALL CLASSICS' : tab}
@@ -200,7 +208,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
               {displayedProducts.map((product) => {
                 const maxDiscount = product.bulkTiers.reduce(
                   (max, t) => Math.max(max, t.discountPercent),
@@ -209,12 +217,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                 return (
                   <article
                     key={product.id}
-                    className="group rounded-3xl bg-[#FAF7EC] border border-[#111111]/10 p-4 sm:p-5 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
+                    className="group rounded-3xl bg-[#FAF7EC] playful-card p-4 sm:p-5 flex flex-col justify-between"
                   >
                     <div>
                       <div
                         onClick={() => onSelectProduct(product)}
-                        className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#E7E1CC] cursor-pointer"
+                        className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#E7E1CC] border-2 border-[#111111] cursor-pointer"
                       >
                         <ResilientImage
                           src={product.imageUrl}
@@ -222,15 +230,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                           className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                         />
                         {maxDiscount > 0 && (
-                          <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#123D32] text-[#F2EEDB] font-heading text-[10px] uppercase tracking-wider">
-                            Up to {maxDiscount}% Off Bulk
+                          <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#123D32] text-[#F2EEDB] border border-[#111111] font-ethnocentric text-[9px] uppercase tracking-wider -rotate-2">
+                            Up to {maxDiscount}% Off
                           </span>
                         )}
                       </div>
 
                       <div className="pt-4 px-1 space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-heading text-[11px] uppercase tracking-[0.14em] text-[#777777] truncate">
+                          <span className="font-sugo text-xs font-bold uppercase tracking-[0.12em] text-[#555555] truncate">
                             {product.category}
                           </span>
                           <div className="flex items-center gap-1.5 shrink-0">
@@ -238,7 +246,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                               <span
                                 key={c}
                                 title={c}
-                                className="w-3 h-3 rounded-full border border-[#111111]/25"
+                                className="w-3.5 h-3.5 rounded-full border-2 border-[#111111]"
                                 style={{ backgroundColor: SWATCH_COLORS[c] || '#123D32' }}
                               />
                             ))}
@@ -249,7 +257,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                           <button
                             type="button"
                             onClick={() => onSelectProduct(product)}
-                            className="text-left font-heading text-base sm:text-lg uppercase font-semibold text-[#111111] group-hover:text-[#123D32] transition-colors cursor-pointer min-w-0 truncate"
+                            className="text-left font-krisha text-lg sm:text-xl uppercase font-bold text-[#111111] group-hover:text-[#123D32] transition-colors cursor-pointer min-w-0 truncate"
                           >
                             {product.name}
                           </button>
@@ -258,20 +266,20 @@ export const HomePage: React.FC<HomePageProps> = ({
                           </span>
                         </div>
 
-                        <p className="text-xs text-[#111111]/70 line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-[#111111]/75 line-clamp-2 leading-relaxed">
                           {product.description}
                         </p>
                       </div>
                     </div>
 
-                    <div className="pt-4 mt-4 px-1 border-t border-[#111111]/10 flex items-center justify-between gap-3">
-                      <span className="font-mono text-[11px] text-[#777777]">
+                    <div className="pt-4 mt-4 px-1 border-t-2 border-[#111111]/12 flex items-center justify-between gap-3">
+                      <span className="font-sugo text-xs font-bold text-[#555555]">
                         MOQ {product.moq} PCS
                       </span>
                       <button
                         type="button"
                         onClick={() => onSelectProduct(product)}
-                        className="min-h-[40px] px-5 py-2 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.12em] transition-colors cursor-pointer whitespace-nowrap"
+                        className="min-h-[40px] px-5 py-2 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-[11px] font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer whitespace-nowrap"
                       >
                         CUSTOMIZE &amp; BUY
                       </button>
@@ -285,17 +293,17 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* =====================================================================
-          SECTION 02 — BRAND STORY
+          SECTION 02 — BRAND STORY (KAGE DISPLAY + SUGO PRO)
       ===================================================================== */}
-      <section className="border-t border-[#111111]/15 pt-8 sm:pt-12">
-        <div className="rounded-3xl border border-[#111111]/10 bg-[#FAF7EC] p-6 sm:p-10 lg:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+      <section className="border-t-2 border-[#111111]/20 pt-8 sm:pt-12">
+        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
           <div className="lg:col-span-5 space-y-4">
             <TlbDeskLockupSvg className="w-36 sm:w-48 h-auto text-[#123D32]" />
-            <div className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
               02 / BRAND STORY
             </div>
             <h2
-              className="font-display uppercase text-[#111111] leading-[0.94]"
+              className="font-kage uppercase text-[#111111] leading-[0.98]"
               style={{ fontSize: 'clamp(2rem, 4.2vw, 3.5rem)' }}
             >
               EVERY LAST BENCH HAS A STORY.
@@ -303,7 +311,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           <div className="lg:col-span-7 space-y-4">
-            <p className="text-sm sm:text-base text-[#111111]/80 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#111111]/85 leading-relaxed font-medium">
               The best friendships, inside jokes, shared lunches, and defining school memories
               rarely happen in the front row—they belong to the last bench.
             </p>
@@ -315,7 +323,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('about')}
-              className="min-h-[44px] px-6 py-3 rounded-full border border-[#111111]/30 hover:bg-[#111111] hover:text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"
+              className="min-h-[44px] px-6 py-3 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] playful-btn cursor-pointer"
             >
               READ OUR FULL STORY →
             </button>
@@ -324,16 +332,16 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* =====================================================================
-          SECTION 03 & 04 — CUSTOM MERCHANDISE & SCHOOL AMBASSADOR PROGRAM
+          SECTION 03 & 04 — ATOMIC BEERS + KRISHA DUAL FEATURE CARDS
       ===================================================================== */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-7">
-        <div className="rounded-3xl border border-[#111111]/10 bg-[#FAF7EC] p-6 sm:p-10 flex flex-col justify-between gap-7 shadow-sm">
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
+        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-10 flex flex-col justify-between gap-7">
           <div className="space-y-3 sm:space-y-4">
-            <div className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
               03 / CUSTOM MERCHANDISE
             </div>
             <h2
-              className="font-display uppercase text-[#111111] leading-[0.94]"
+              className="font-atomic uppercase text-[#111111] leading-[0.96]"
               style={{ fontSize: 'clamp(2rem, 4vw, 3.4rem)' }}
             >
               YOUR BATCH. YOUR RULES.
@@ -348,21 +356,21 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('custom-order')}
-            className="w-full min-h-[48px] py-4 px-6 sm:px-7 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs sm:text-sm uppercase tracking-[0.15em] flex items-center justify-between transition-colors cursor-pointer"
+            className="w-full min-h-[50px] py-4 px-6 sm:px-7 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] flex items-center justify-between playful-btn cursor-pointer"
           >
             <span>START YOUR CUSTOM ORDER</span>
             <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="rounded-3xl bg-[#E7E1CC] border border-[#111111]/10 p-6 sm:p-10 flex flex-col justify-between gap-7 shadow-sm">
+        <div className="rounded-3xl bg-[#E7E1CC] playful-card p-6 sm:p-10 flex flex-col justify-between gap-7">
           <div className="space-y-3 sm:space-y-4">
-            <div className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
               04 / SCHOOL AMBASSADOR PROGRAM
             </div>
             <h2
-              className="font-display uppercase text-[#111111] leading-[0.94]"
-              style={{ fontSize: 'clamp(2rem, 4vw, 3.4rem)' }}
+              className="font-krisha uppercase text-[#111111] leading-[0.96]"
+              style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.5rem)' }}
             >
               REPRESENT YOUR SCHOOL.
             </h2>
@@ -379,7 +387,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('ambassadors')}
-            className="w-full min-h-[48px] py-4 px-6 sm:px-7 rounded-full bg-[#111111] hover:bg-[#123D32] text-[#F2EEDB] font-heading text-xs sm:text-sm uppercase tracking-[0.15em] flex items-center justify-between transition-colors cursor-pointer"
+            className="w-full min-h-[50px] py-4 px-6 sm:px-7 rounded-full bg-[#111111] hover:bg-[#123D32] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] flex items-center justify-between playful-btn cursor-pointer"
           >
             <span>JOIN THE NETWORK</span>
             <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -390,37 +398,39 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           REAL VERIFIED FEEDBACK
       ===================================================================== */}
-      <section className="border-t border-[#111111]/15 pt-8 space-y-6">
+      <section className="border-t-2 border-[#111111]/20 pt-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <div className="font-heading text-xs uppercase tracking-[0.16em] text-[#123D32]">
+            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
               COMMUNITY NOTES
             </div>
-            <h2 className="font-display uppercase text-2xl sm:text-3xl text-[#111111] mt-1">
+            <h2 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#111111] mt-1">
               {reviews.length > 0 ? 'VERIFIED BATCH REVIEWS' : 'SHARE YOUR BATCH EXPERIENCE'}
             </h2>
           </div>
           <button
             type="button"
             onClick={() => setShowReviewForm((p) => !p)}
-            className="min-h-[44px] px-5 py-2.5 rounded-full border border-[#111111]/30 hover:bg-[#111111] hover:text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.12em] transition-colors cursor-pointer self-start"
+            className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] font-sugo text-xs font-bold uppercase tracking-[0.1em] playful-btn cursor-pointer self-start"
           >
             {showReviewForm ? 'CLOSE FORM' : 'SUBMIT BATCH REVIEW'}
           </button>
         </div>
 
         {reviews.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {reviews.map((r) => (
               <div
                 key={r.id}
-                className="rounded-3xl border border-[#111111]/10 bg-[#FAF7EC] p-6 space-y-3 shadow-xs"
+                className="rounded-3xl bg-[#FAF7EC] playful-card p-6 space-y-3"
               >
                 <div className="font-mono text-xs text-[#123D32]">{'★'.repeat(r.rating)}</div>
                 <p className="text-sm text-[#111111]/85 leading-relaxed">“{r.quote}”</p>
                 <div className="pt-1">
-                  <div className="text-xs font-bold text-[#111111]">{r.authorName}</div>
-                  <div className="text-[11px] text-[#777777]">{r.roleSchool}</div>
+                  <div className="font-krisha text-sm uppercase font-bold text-[#111111]">
+                    {r.authorName}
+                  </div>
+                  <div className="font-sugo text-xs text-[#555555]">{r.roleSchool}</div>
                 </div>
               </div>
             ))}
@@ -430,7 +440,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         {showReviewForm && (
           <form
             onSubmit={handleReviewSubmit}
-            className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-6 sm:p-8 space-y-4 max-w-xl shadow-xs"
+            className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-8 space-y-4 max-w-xl"
           >
             {revSent ? (
               <p className="text-sm font-medium text-[#123D32]">
@@ -445,7 +455,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     placeholder="Your Name *"
                     value={revName}
                     onChange={(e) => setRevName(e.target.value)}
-                    className="px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-[#F2EEDB]"
+                    className="px-4 py-2.5 text-sm rounded-xl border-2 border-[#111111]/25 bg-[#F2EEDB]"
                   />
                   <input
                     type="text"
@@ -453,7 +463,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     placeholder="School & Batch *"
                     value={revSchool}
                     onChange={(e) => setRevSchool(e.target.value)}
-                    className="px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-[#F2EEDB]"
+                    className="px-4 py-2.5 text-sm rounded-xl border-2 border-[#111111]/25 bg-[#F2EEDB]"
                   />
                 </div>
                 <textarea
@@ -462,11 +472,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                   placeholder="Tell us about your batch order..."
                   value={revQuote}
                   onChange={(e) => setRevQuote(e.target.value)}
-                  className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-[#F2EEDB]"
+                  className="w-full px-4 py-2.5 text-sm rounded-xl border-2 border-[#111111]/25 bg-[#F2EEDB]"
                 />
                 <button
                   type="submit"
-                  className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#123D32] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.14em] cursor-pointer"
+                  className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#123D32] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer"
                 >
                   SUBMIT REVIEW
                 </button>
@@ -477,21 +487,21 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* =====================================================================
-          FINAL BRAND STATEMENT
+          FINAL BRAND STATEMENT (ATOMIC BEERS + BAUHAUS)
       ===================================================================== */}
-      <section className="ink-texture text-[#F2EEDB] rounded-3xl p-6 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-7 shadow-md">
+      <section className="ink-texture text-[#F2EEDB] rounded-3xl p-6 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-7 border-2 border-[#000000] shadow-[6px_6px_0px_#123D32]">
         <div className="space-y-3">
           <TlbDeskLockupSvg className="w-36 sm:w-48 h-auto text-[#F2EEDB]" />
-          <div className="font-heading text-xs uppercase tracking-[0.22em] text-[#D6B99A]">
+          <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.16em] text-[#D6B99A]">
             MADE FOR EVERY MEMORY
           </div>
           <h2
-            className="font-display uppercase leading-[0.9] text-[#F2EEDB]"
-            style={{ fontSize: 'clamp(2.3rem, 5.6vw, 4.5rem)' }}
+            className="font-atomic uppercase leading-[0.94] text-[#F2EEDB]"
+            style={{ fontSize: 'clamp(2.3rem, 5.4vw, 4.3rem)' }}
           >
             SCHOOL DAYS END.
             <br />
-            MEMORIES DON&apos;T.
+            <span className="font-bauhaus text-[#D6B99A]">MEMORIES DON&apos;T.</span>
           </h2>
         </div>
 
@@ -499,14 +509,14 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('custom-order')}
-            className="min-h-[48px] px-6 sm:px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#195243] text-[#F2EEDB] font-heading text-xs sm:text-sm uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap text-center"
+            className="min-h-[48px] px-6 sm:px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#195243] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] border-2 border-[#D6B99A]/40 transition-colors cursor-pointer whitespace-nowrap text-center"
           >
             START YOUR CUSTOM ORDER →
           </button>
           <button
             type="button"
             onClick={() => onNavigate('shop')}
-            className="min-h-[48px] px-6 sm:px-7 py-3.5 rounded-full border border-[#F2EEDB]/40 hover:bg-[#F2EEDB] hover:text-[#111111] text-[#F2EEDB] font-heading text-xs sm:text-sm uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap text-center"
+            className="min-h-[48px] px-6 sm:px-7 py-3.5 rounded-full border-2 border-[#F2EEDB]/50 hover:bg-[#F2EEDB] hover:text-[#111111] text-[#F2EEDB] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] transition-colors cursor-pointer whitespace-nowrap text-center"
           >
             BROWSE STORE
           </button>

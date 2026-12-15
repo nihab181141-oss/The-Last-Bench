@@ -109,33 +109,35 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       aria-modal="true"
       aria-labelledby="pdp-modal-title"
     >
-      <div className="rounded-3xl bg-[#FAF7EC] border border-[#111111]/20 shadow-2xl max-w-5xl w-full overflow-hidden my-auto">
+      <div className="rounded-3xl bg-[#FAF7EC] border-2 border-[#111111] shadow-[8px_8px_0px_#123D32] max-w-5xl w-full overflow-hidden my-auto">
         {/* Top Bar */}
-        <div className="ink-texture text-[#F2EEDB] px-5 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between border-b border-[#000000]">
-          <div className="flex items-center gap-3 font-heading text-xs uppercase tracking-[0.14em] min-w-0">
+        <div className="ink-texture text-[#F2EEDB] px-5 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between border-b-2 border-[#000000]">
+          <div className="flex items-center gap-3 font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.12em] min-w-0">
             <TlbStackedCrestSvg className="w-7 h-7 shrink-0 text-[#D6B99A]" />
             <div className="truncate">
               <span>{product.category}</span>
               <span className="mx-2 text-[#777777]" aria-hidden="true">
                 ·
               </span>
-              <span className="text-[#D6B99A]">MOQ {product.moq} units for bulk tiers</span>
+              <span className="text-[#D6B99A] font-sugo text-xs">
+                MOQ {product.moq} units for bulk tiers
+              </span>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close product details"
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full border border-[#F2EEDB]/30 text-[#F2EEDB] hover:bg-[#123D32] transition-colors cursor-pointer shrink-0"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full border-2 border-[#F2EEDB]/40 text-[#F2EEDB] hover:bg-[#123D32] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#111111]/12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-[#111111]/15">
           {/* Left: Product Visual & Rounded Bulk Tiers */}
           <div className="p-6 sm:p-8 flex flex-col justify-between gap-6">
-            <div className="aspect-[4/3] rounded-2xl border border-[#111111]/12 overflow-hidden bg-[#E7E1CC] shadow-xs">
+            <div className="aspect-[4/3] rounded-2xl border-2 border-[#111111] overflow-hidden bg-[#E7E1CC] shadow-[4px_4px_0px_#111111]">
               <ResilientImage
                 src={product.imageUrl}
                 alt={product.name}
@@ -145,7 +147,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             </div>
 
             <div>
-              <h4 className="font-heading text-xs uppercase tracking-[0.14em] text-[#777777] mb-2.5">
+              <h4 className="font-sugo text-xs font-bold uppercase tracking-[0.14em] text-[#555555] mb-2.5">
                 Bulk Quantity Tiers
               </h4>
               <div className="grid grid-cols-3 gap-2.5">
@@ -154,13 +156,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     key={tier.minQty}
                     type="button"
                     onClick={() => setQuantity(tier.minQty)}
-                    className={`p-3 rounded-2xl border text-left transition-all cursor-pointer ${
+                    className={`p-3 rounded-2xl border-2 text-left transition-all cursor-pointer ${
                       quantity >= tier.minQty
-                        ? 'bg-[#123D32] text-[#F2EEDB] border-[#123D32] shadow-xs'
-                        : 'bg-[#F2EEDB] text-[#111111] border-[#111111]/15 hover:border-[#111111]'
+                        ? 'bg-[#123D32] text-[#F2EEDB] border-[#111111] shadow-[2px_2px_0px_#111111]'
+                        : 'bg-[#F2EEDB] text-[#111111] border-[#111111]/25 hover:border-[#111111]'
                     }`}
                   >
-                    <div className="font-mono text-xs font-bold tabular-nums">
+                    <div className="font-krisha text-sm font-bold tabular-nums">
                       {tier.minQty}+ pcs
                     </div>
                     <div className="text-[11px] font-semibold tabular-nums mt-0.5">
@@ -177,7 +179,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             <div>
               <h2
                 id="pdp-modal-title"
-                className="font-display uppercase text-2xl sm:text-3xl text-[#111111] leading-[0.98]"
+                className="font-kage uppercase text-2xl sm:text-3xl text-[#111111] leading-[0.98]"
               >
                 {product.name}
               </h2>
@@ -186,13 +188,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               </p>
             </div>
 
-            <div className="flex items-baseline gap-3 pb-4 border-b border-[#111111]/12">
+            <div className="flex items-baseline gap-3 pb-4 border-b-2 border-[#111111]/12">
               <span className="text-2xl font-bold text-[#111111] font-mono tabular-nums">
                 ৳{unitPriceBdt.toLocaleString()}
               </span>
-              <span className="text-xs font-semibold text-[#777777]">per unit</span>
+              <span className="text-xs font-semibold text-[#555555]">per unit</span>
               {discountPct > 0 && (
-                <span className="px-2.5 py-0.5 rounded-full bg-[#123D32]/10 text-xs font-bold text-[#123D32]">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#123D32]/15 border border-[#123D32]/30 font-sugo text-xs font-bold text-[#123D32]">
                   {discountPct}% bulk savings
                 </span>
               )}
@@ -201,17 +203,19 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             {/* Variants */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#111111] mb-1.5">Size</label>
+                <label className="block font-sugo text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
+                  Size
+                </label>
                 <div className="flex flex-wrap gap-1.5">
                   {product.sizes.map((s) => (
                     <button
                       key={s}
                       type="button"
                       onClick={() => setSize(s)}
-                      className={`px-3.5 py-1.5 rounded-xl font-mono text-xs font-bold transition-colors cursor-pointer border ${
+                      className={`px-3.5 py-1.5 rounded-xl font-sugo text-xs font-bold transition-colors cursor-pointer border-2 border-[#111111] ${
                         size === s
-                          ? 'bg-[#111111] text-[#F2EEDB] border-[#111111]'
-                          : 'bg-white text-[#111111] border-[#111111]/20 hover:border-[#111111]'
+                          ? 'bg-[#111111] text-[#F2EEDB] shadow-[2px_2px_0px_#123D32]'
+                          : 'bg-white text-[#111111] hover:bg-[#E7E1CC]'
                       }`}
                     >
                       {s}
@@ -221,30 +225,34 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#111111] mb-1.5">Quantity</label>
+                <label className="block font-sugo text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
+                  Quantity
+                </label>
                 <input
                   type="number"
                   min={1}
                   max={5000}
                   value={quantity}
                   onChange={(e) => setQuantity(Math.max(1, Number(e.target.value) || 1))}
-                  className="w-full px-3.5 py-2 text-sm rounded-xl bg-white border border-[#111111]/20 font-mono tabular-nums focus:outline-none focus:border-[#123D32]"
+                  className="w-full px-3.5 py-2 text-sm rounded-xl bg-white border-2 border-[#111111]/20 font-mono tabular-nums focus:outline-none focus:border-[#123D32]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#111111] mb-1.5">Colorway</label>
+              <label className="block font-sugo text-xs font-bold uppercase tracking-wider text-[#111111] mb-1.5">
+                Colorway
+              </label>
               <div className="flex flex-wrap gap-2">
                 {product.colors.map((c) => (
                   <button
                     key={c}
                     type="button"
                     onClick={() => setColor(c)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer border ${
+                    className={`px-4 py-1.5 rounded-full font-sugo text-xs font-bold transition-colors cursor-pointer border-2 border-[#111111] ${
                       color === c
-                        ? 'bg-[#111111] text-[#F2EEDB] border-[#111111]'
-                        : 'bg-white text-[#111111] border-[#111111]/20 hover:border-[#111111]'
+                        ? 'bg-[#111111] text-[#F2EEDB] shadow-[2px_2px_0px_#123D32]'
+                        : 'bg-white text-[#111111] hover:bg-[#E7E1CC]'
                     }`}
                   >
                     {c}
@@ -254,12 +262,12 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             </div>
 
             {/* Customization */}
-            <div className="pt-4 border-t border-[#111111]/12 space-y-3">
+            <div className="pt-4 border-t-2 border-[#111111]/12 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="font-heading text-xs uppercase tracking-[0.14em] text-[#111111]">
+                <h3 className="font-krisha text-sm font-bold uppercase tracking-[0.08em] text-[#111111]">
                   Customization Specs
                 </h3>
-                <span className="text-[11px] font-mono text-[#777777]">
+                <span className="text-[11px] font-mono text-[#555555]">
                   Name/Roll: +৳{settings.personalizationFeeBdt}
                 </span>
               </div>
@@ -357,11 +365,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#111111]/12 flex flex-col sm:flex-row gap-3">
+            <div className="pt-4 border-t-2 border-[#111111]/12 flex flex-col sm:flex-row gap-3">
               <button
                 type="button"
                 onClick={handleAdd}
-                className="flex-1 py-3.5 px-6 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.14em] shadow-sm transition-colors cursor-pointer"
+                className="flex-1 py-3.5 px-6 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer"
               >
                 ADD TO BAG — ৳{(unitPriceBdt * quantity).toLocaleString()}
               </button>
@@ -371,7 +379,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   onClose();
                   onRequestBulkQuote(product);
                 }}
-                className="py-3.5 px-6 rounded-full border border-[#111111]/25 text-[#111111] hover:bg-[#111111] hover:text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                className="py-3.5 px-6 rounded-full bg-[#FAF7EC] text-[#111111] hover:bg-[#111111] hover:text-[#F2EEDB] font-sugo text-xs font-bold uppercase tracking-[0.1em] playful-btn cursor-pointer"
               >
                 BULK QUOTE →
               </button>
@@ -381,8 +389,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
         {/* Related Products Strip */}
         {relatedProducts.length > 0 && (
-          <div className="border-t border-[#111111]/12 bg-[#F2EEDB] p-5 sm:p-6">
-            <div className="font-heading text-xs uppercase tracking-[0.14em] text-[#777777] mb-3">
+          <div className="border-t-2 border-[#111111]/15 bg-[#F2EEDB] p-5 sm:p-6">
+            <div className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#555555] mb-3">
               Related Pieces
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -391,9 +399,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   key={rel.id}
                   type="button"
                   onClick={() => onSelectProduct(rel)}
-                  className="flex items-center gap-3 p-3 rounded-2xl border border-[#111111]/12 bg-[#FAF7EC] text-left hover:bg-white hover:shadow-sm transition-all cursor-pointer"
+                  className="flex items-center gap-3 p-3 rounded-2xl bg-[#FAF7EC] playful-card text-left cursor-pointer"
                 >
-                  <div className="w-12 h-12 rounded-xl border border-[#111111]/12 overflow-hidden shrink-0 bg-[#E7E1CC]">
+                  <div className="w-12 h-12 rounded-xl border-2 border-[#111111] overflow-hidden shrink-0 bg-[#E7E1CC]">
                     <ResilientImage
                       src={rel.imageUrl}
                       alt={rel.name}
@@ -401,7 +409,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     />
                   </div>
                   <div className="min-w-0">
-                    <div className="font-bold text-xs text-[#111111] truncate">{rel.name}</div>
+                    <div className="font-krisha font-bold text-sm uppercase text-[#111111] truncate">
+                      {rel.name}
+                    </div>
                     <div className="font-mono text-xs text-[#123D32]">
                       ৳{rel.basePriceBdt.toLocaleString()}
                     </div>

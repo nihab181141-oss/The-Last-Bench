@@ -133,21 +133,24 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
 
   return (
     <div className="pt-8 sm:pt-10 space-y-10">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-b border-[#111111]/15 pb-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start border-b-2 border-[#111111]/20 pb-8">
         <div className="lg:col-span-7 space-y-3">
           <div className="inline-flex items-center gap-2.5">
             <TlbStackedCrestSvg className="w-10 h-10 shrink-0 text-[#123D32]" />
-            <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+            <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
               THE LAST BENCH · CAMPUS DISTRIBUTION NETWORK
             </span>
           </div>
           <h1
-            className="font-display uppercase text-[#111111] leading-[0.92]"
-            style={{ fontSize: 'clamp(2.4rem, 5vw, 4.2rem)' }}
+            className="font-kage uppercase text-[#111111] leading-[0.94]"
+            style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4.4rem)' }}
           >
-            REPRESENT YOUR SCHOOL.
+            REPRESENT{' '}
+            <span className="font-atomic text-[#123D32] inline-block -rotate-1 origin-left">
+              YOUR SCHOOL.
+            </span>
           </h1>
-          <p className="text-sm sm:text-base text-[#111111]/75 leading-relaxed max-w-2xl">
+          <p className="text-sm sm:text-base text-[#111111]/80 leading-relaxed max-w-2xl font-medium">
             Lead THE LAST BENCH coordination at your school or college. Help batches and clubs bring
             custom apparel to life while earning admin-verified commissions strictly on collected,
             non-refunded product sales.
@@ -155,58 +158,58 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
         </div>
 
         <div className="lg:col-span-5 grid grid-cols-3 gap-3">
-          <div className="rounded-2xl border border-[#111111]/12 bg-[#FAF7EC] p-4 shadow-xs">
-            <div className="font-heading text-xs uppercase text-[#777777]">Starter</div>
+          <div className="rounded-2xl bg-[#FAF7EC] playful-card p-4">
+            <div className="font-sugo text-xs font-bold uppercase text-[#555555]">Starter</div>
             <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#111111] mt-1">
               {settings.starterCommissionRate}%
             </div>
-            <div className="text-[11px] text-[#777777] mt-1">Initial tier</div>
+            <div className="text-[11px] text-[#555555] mt-1">Initial tier</div>
           </div>
-          <div className="rounded-2xl border border-[#111111]/12 bg-[#FAF7EC] p-4 shadow-xs">
-            <div className="font-heading text-xs uppercase text-[#777777]">Active</div>
+          <div className="rounded-2xl bg-[#E7E1CC] playful-card p-4">
+            <div className="font-sugo text-xs font-bold uppercase text-[#123D32]">Active</div>
             <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#123D32] mt-1">
               {settings.activeCommissionRate}%
             </div>
-            <div className="text-[11px] text-[#777777] mt-1">Batch leads</div>
+            <div className="text-[11px] text-[#555555] mt-1">Batch leads</div>
           </div>
-          <div className="rounded-2xl ink-texture text-[#F2EEDB] border border-[#000000] p-4 shadow-sm">
-            <div className="font-heading text-xs uppercase text-[#D6B99A]">Top Tier</div>
+          <div className="rounded-2xl ink-texture text-[#F2EEDB] border-2 border-[#000000] p-4 shadow-[4px_4px_0px_#123D32]">
+            <div className="font-sugo text-xs font-bold uppercase text-[#D6B99A]">Top Tier</div>
             <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#D6B99A] mt-1">
               {settings.topPerformerCommissionRate}%
             </div>
-            <div className="text-[11px] text-[#F2EEDB]/70 mt-1">Multi-batch</div>
+            <div className="text-[11px] text-[#F2EEDB]/75 mt-1">Multi-batch</div>
           </div>
         </div>
       </div>
 
       {!authReady ? (
-        <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-8 text-sm text-[#777777] shadow-sm">
+        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-8 text-sm font-sugo text-[#555555]">
           Checking ambassador session...
         </div>
       ) : !user ? (
-        <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-8 max-w-2xl space-y-5 shadow-sm">
-          <h2 className="font-display uppercase text-3xl text-[#111111]">
+        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-8 max-w-2xl space-y-5">
+          <h2 className="font-bauhaus uppercase text-3xl text-[#111111]">
             SIGN IN TO APPLY OR OPEN YOUR DASHBOARD
           </h2>
-          <p className="text-sm text-[#111111]/75 leading-relaxed">
+          <p className="text-sm text-[#111111]/80 leading-relaxed">
             Use your Google account to submit an ambassador application, receive your unique
             Ambassador ID &amp; Referral Code upon approval, and track verified commissions.
           </p>
           <button
             type="button"
             onClick={() => void signInWithGoogle()}
-            className="px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.14em] shadow-sm transition-colors cursor-pointer"
+            className="px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer"
           >
             SIGN IN WITH GOOGLE →
           </button>
         </div>
       ) : !ambassadorProfile ? (
         settings.enableAmbassadorApplications ? (
-          <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-6 sm:p-8 max-w-2xl shadow-sm">
-            <h2 className="font-display uppercase text-3xl text-[#111111] mb-1">
+          <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-8 max-w-2xl">
+            <h2 className="font-bauhaus uppercase text-3xl text-[#111111] mb-1">
               AMBASSADOR APPLICATION FORM
             </h2>
-            <p className="text-xs text-[#777777] mb-6">
+            <p className="text-xs text-[#555555] mb-6">
               Applications are reviewed manually by THE LAST BENCH administrators before referral
               codes are activated.
             </p>
@@ -278,45 +281,47 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
               <button
                 type="submit"
                 disabled={applying}
-                className="px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.14em] shadow-sm transition-colors cursor-pointer"
+                className="px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer"
               >
                 {applying ? 'SUBMITTING...' : 'SUBMIT AMBASSADOR APPLICATION →'}
               </button>
             </form>
           </div>
         ) : (
-          <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-6 text-sm text-[#111111]/80 shadow-sm">
+          <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 text-sm text-[#111111]/80">
             Ambassador applications are currently paused by the administrator.
           </div>
         )
       ) : (
         <div className="space-y-8">
-          <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-6 sm:p-8 shadow-sm">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-[#111111]/15">
+          <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-8">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b-2 border-[#111111]/15">
               <div>
-                <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#777777] mb-1">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs text-[#555555] mb-1">
                   <span className="font-mono font-semibold text-[#111111]">
                     {ambassadorProfile.ambassadorCode}
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>{ambassadorProfile.schoolName}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#123D32]/10 capitalize font-bold text-[#123D32]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#123D32]/15 border border-[#123D32]/30 font-sugo uppercase font-bold text-[#123D32]">
                     {ambassadorProfile.status}
                   </span>
                 </div>
-                <h2 className="font-display uppercase text-3xl text-[#111111]">
+                <h2 className="font-bauhaus uppercase text-3xl text-[#111111]">
                   {ambassadorProfile.fullName}
                 </h2>
-                <p className="text-xs text-[#777777] mt-1">
+                <p className="text-xs text-[#555555] mt-1">
                   Tier: {ambassadorProfile.tier} ({ambassadorProfile.commissionRate}% verified rate)
                   · Registered {toDateLabel(ambassadorProfile.createdAt)}
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 rounded-2xl border border-[#111111]/15 bg-[#F2EEDB] px-4 py-3">
+              <div className="flex items-center gap-3 rounded-2xl border-2 border-[#111111] bg-[#F2EEDB] px-4 py-3 shadow-[3px_3px_0px_#111111]">
                 <div>
-                  <div className="text-[11px] font-semibold text-[#777777]">Your Referral Code</div>
+                  <div className="font-sugo text-[11px] font-bold uppercase text-[#555555]">
+                    Your Referral Code
+                  </div>
                   <div className="font-mono text-base font-bold text-[#111111]">
                     {ambassadorProfile.referralCode}
                   </div>
@@ -324,7 +329,7 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="p-2 rounded-full text-[#111111] border border-[#111111]/20 bg-white hover:bg-[#123D32] hover:text-[#F2EEDB] transition-colors cursor-pointer"
+                  className="p-2 rounded-full text-[#111111] border-2 border-[#111111] bg-white hover:bg-[#123D32] hover:text-[#F2EEDB] transition-colors cursor-pointer"
                   aria-label="Copy referral code"
                 >
                   {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -377,11 +382,11 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
 
           {ambassadorProfile.status === 'approved' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-5 rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-6 space-y-4 shadow-sm">
-                <h3 className="font-heading uppercase text-lg text-[#111111]">
+              <div className="lg:col-span-5 rounded-3xl bg-[#FAF7EC] playful-card p-6 space-y-4">
+                <h3 className="font-krisha uppercase text-xl font-bold text-[#111111]">
                   SUBMIT BULK ORDER LEAD
                 </h3>
-                <p className="text-xs text-[#777777]">
+                <p className="text-xs text-[#555555]">
                   Register a graduating batch or school club contact. Commissions are calculated and
                   approved only by admins after payment collection.
                 </p>
@@ -392,7 +397,7 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                     placeholder="Target School / Batch Name *"
                     value={refSchool}
                     onChange={(e) => setRefSchool(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white focus:outline-none focus:border-[#123D32]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border-2 border-[#111111]/20 bg-white focus:outline-none focus:border-[#123D32]"
                   />
                   <input
                     type="text"
@@ -400,7 +405,7 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                     placeholder="Class Rep / Organizer Name *"
                     value={refContact}
                     onChange={(e) => setRefContact(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white focus:outline-none focus:border-[#123D32]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border-2 border-[#111111]/20 bg-white focus:outline-none focus:border-[#123D32]"
                   />
                   <input
                     type="tel"
@@ -408,13 +413,13 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                     placeholder="Organizer Phone / WhatsApp *"
                     value={refPhone}
                     onChange={(e) => setRefPhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white focus:outline-none focus:border-[#123D32]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border-2 border-[#111111]/20 bg-white focus:outline-none focus:border-[#123D32]"
                   />
                   <div className="grid grid-cols-2 gap-3">
                     <select
                       value={refCategory}
                       onChange={(e) => setRefCategory(e.target.value)}
-                      className="px-3.5 py-2.5 text-xs rounded-xl border border-[#111111]/20 bg-white focus:outline-none focus:border-[#123D32]"
+                      className="px-3.5 py-2.5 text-xs rounded-xl border-2 border-[#111111]/20 bg-white focus:outline-none focus:border-[#123D32]"
                     >
                       {PRODUCT_CATEGORIES.map((c) => (
                         <option key={c} value={c}>
@@ -427,7 +432,7 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                       min={1}
                       value={refQty}
                       onChange={(e) => setRefQty(Math.max(1, Number(e.target.value) || 1))}
-                      className="px-3.5 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white font-mono tabular-nums focus:outline-none focus:border-[#123D32]"
+                      className="px-3.5 py-2.5 text-sm rounded-xl border-2 border-[#111111]/20 bg-white font-mono tabular-nums focus:outline-none focus:border-[#123D32]"
                       placeholder="Est. Qty"
                     />
                   </div>
@@ -436,12 +441,12 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                     placeholder="Notes (timeline, design needs)..."
                     value={refNotes}
                     onChange={(e) => setRefNotes(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white focus:outline-none focus:border-[#123D32]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border-2 border-[#111111]/20 bg-white focus:outline-none focus:border-[#123D32]"
                   />
                   <button
                     type="submit"
                     disabled={refSubmitting}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs uppercase tracking-wider shadow-sm transition-colors cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-wider playful-btn cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" aria-hidden="true" />
                     {refSubmitting ? 'SUBMITTING...' : 'REGISTER REFERRAL LEAD →'}
@@ -450,22 +455,22 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
               </div>
 
               <div className="lg:col-span-7 space-y-6">
-                <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-6 shadow-sm">
-                  <h3 className="font-heading uppercase text-base text-[#111111] mb-3">
+                <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6">
+                  <h3 className="font-krisha uppercase text-lg font-bold text-[#111111] mb-3">
                     AMBASSADOR ANNOUNCEMENTS
                   </h3>
                   {announcements.length === 0 ? (
-                    <p className="text-xs text-[#777777]">No announcements posted yet.</p>
+                    <p className="text-xs text-[#555555]">No announcements posted yet.</p>
                   ) : (
                     <div className="space-y-3">
                       {announcements.map((a) => (
                         <div
                           key={a.id}
-                          className="rounded-2xl border border-[#111111]/12 p-4 bg-[#F2EEDB]"
+                          className="rounded-2xl border-2 border-[#111111]/15 p-4 bg-[#F2EEDB]"
                         >
                           <div className="flex items-center justify-between text-xs">
                             <span className="font-bold text-[#111111]">{a.title}</span>
-                            <span className="text-[#777777]">{toDateLabel(a.createdAt)}</span>
+                            <span className="text-[#555555]">{toDateLabel(a.createdAt)}</span>
                           </div>
                           <p className="text-xs text-[#111111]/80 mt-1">{a.body}</p>
                         </div>
@@ -474,14 +479,14 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                   )}
                 </div>
 
-                <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-6 shadow-sm">
-                  <h3 className="font-heading uppercase text-base text-[#111111] mb-3">
+                <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6">
+                  <h3 className="font-krisha uppercase text-lg font-bold text-[#111111] mb-3">
                     REFERRAL &amp; LEAD HISTORY
                   </h3>
                   {loadingPortal ? (
-                    <p className="text-xs text-[#777777]">Loading referrals...</p>
+                    <p className="text-xs text-[#555555]">Loading referrals...</p>
                   ) : referrals.length === 0 ? (
-                    <p className="text-xs text-[#777777]">
+                    <p className="text-xs text-[#555555]">
                       No leads registered yet. Submit your first school batch lead on the left.
                     </p>
                   ) : (
@@ -520,12 +525,12 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                   )}
                 </div>
 
-                <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-6 shadow-sm">
-                  <h3 className="font-heading uppercase text-base text-[#111111] mb-3">
+                <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6">
+                  <h3 className="font-krisha uppercase text-lg font-bold text-[#111111] mb-3">
                     ADMIN-VERIFIED COMMISSION LEDGER
                   </h3>
                   {commissions.length === 0 ? (
-                    <p className="text-xs text-[#777777]">
+                    <p className="text-xs text-[#555555]">
                       Commissions appear once referred orders are paid and verified by an admin.
                     </p>
                   ) : (
@@ -564,10 +569,10 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                   )}
                 </div>
 
-                <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-6 shadow-sm">
+                <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6">
                   <div className="flex items-center gap-2 mb-3">
                     <Award className="w-4 h-4 text-[#123D32]" aria-hidden="true" />
-                    <h3 className="font-heading uppercase text-base text-[#111111]">
+                    <h3 className="font-krisha uppercase text-lg font-bold text-[#111111]">
                       AMBASSADOR PERFORMANCE LEADERBOARD
                     </h3>
                   </div>

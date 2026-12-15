@@ -160,11 +160,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex justify-end">
-      <div className="w-full max-w-lg bg-[#FAF7EC] rounded-l-3xl border-l border-[#111111]/20 h-full flex flex-col overflow-hidden shadow-2xl">
-        <div className="ink-texture text-[#F2EEDB] px-6 py-4 flex items-center justify-between border-b border-[#000000]">
+      <div className="w-full max-w-lg bg-[#FAF7EC] rounded-l-3xl border-l-4 border-[#111111] h-full flex flex-col overflow-hidden shadow-2xl">
+        <div className="ink-texture text-[#F2EEDB] px-6 py-4 flex items-center justify-between border-b-2 border-[#000000]">
           <div className="flex items-center gap-3">
             <TlbStackedCrestSvg className="w-8 h-8 shrink-0 text-[#D6B99A]" />
-            <h2 className="font-heading text-sm uppercase tracking-[0.16em]">
+            <h2 className="font-ethnocentric text-xs uppercase tracking-[0.12em]">
               THE LAST BENCH · Bag ({totalQty})
             </h2>
           </div>
@@ -172,7 +172,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close bag"
-            className="p-2 rounded-full border border-[#F2EEDB]/30 text-[#F2EEDB] hover:bg-[#123D32] transition-colors cursor-pointer"
+            className="p-2 rounded-full border-2 border-[#F2EEDB]/40 text-[#F2EEDB] hover:bg-[#123D32] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -180,9 +180,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {confirmedOrder ? (
-            <div className="rounded-3xl border border-[#111111]/15 bg-[#F2EEDB] p-6 space-y-4 shadow-sm">
+            <div className="rounded-3xl bg-[#F2EEDB] playful-card p-6 space-y-4">
               <TlbDeskLockupSvg className="w-36 h-auto text-[#123D32]" />
-              <div className="flex items-center gap-2 text-[#123D32] font-display uppercase text-xl">
+              <div className="flex items-center gap-2 text-[#123D32] font-kage uppercase text-2xl">
                 <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
                 <span>Order Reservation Logged</span>
               </div>
@@ -190,21 +190,21 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 Your order inquiry is registered in the TLB production queue. Save your reference
                 and PIN below to track every milestone.
               </p>
-              <div className="rounded-2xl bg-white border border-[#111111]/12 p-4 space-y-2 text-xs">
+              <div className="rounded-2xl bg-white border-2 border-[#111111] p-4 space-y-2 text-xs">
                 <div className="flex justify-between">
-                  <span className="text-[#777777]">Order Reference</span>
+                  <span className="text-[#555555]">Order Reference</span>
                   <span className="font-mono font-bold text-[#111111]">
                     {confirmedOrder.referenceCode}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#777777]">Tracking PIN (Phone Last 4)</span>
+                  <span className="text-[#555555]">Tracking PIN (Phone Last 4)</span>
                   <span className="font-mono font-bold text-[#111111]">
                     {confirmedOrder.trackingPin}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#777777]">Reserved Total</span>
+                  <span className="text-[#555555]">Reserved Total</span>
                   <span className="font-mono font-bold text-[#111111]">
                     ৳{confirmedOrder.totalBdt.toLocaleString()}
                   </span>
@@ -216,15 +216,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   setConfirmedOrder(null);
                   onClose();
                 }}
-                className="w-full py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                className="w-full py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer"
               >
                 DONE
               </button>
             </div>
           ) : items.length === 0 ? (
             <div className="py-16 text-center space-y-2">
-              <p className="font-display uppercase text-2xl text-[#111111]">Your Bag Is Empty.</p>
-              <p className="text-xs text-[#777777] max-w-xs mx-auto">
+              <p className="font-atomic uppercase text-2xl sm:text-3xl text-[#111111]">
+                Your Bag Is Empty.
+              </p>
+              <p className="text-xs text-[#555555] max-w-xs mx-auto">
                 Configure hoodies, varsity jackets, or batch tees from the catalog to add items.
               </p>
             </div>
@@ -234,9 +236,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 {items.map((item) => (
                   <div
                     key={item.cartItemId}
-                    className="flex gap-4 p-3.5 rounded-2xl border border-[#111111]/12 bg-[#F2EEDB]/70"
+                    className="flex gap-4 p-3.5 rounded-2xl border-2 border-[#111111] bg-[#F2EEDB] shadow-[3px_3px_0px_#111111]"
                   >
-                    <div className="w-20 h-20 rounded-xl border border-[#111111]/12 overflow-hidden shrink-0 bg-[#E7E1CC]">
+                    <div className="w-20 h-20 rounded-xl border-2 border-[#111111] overflow-hidden shrink-0 bg-[#E7E1CC]">
                       <ResilientImage
                         src={item.imageUrl}
                         alt={item.productName}
@@ -245,7 +247,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-bold text-sm text-[#111111] truncate">
+                        <h3 className="font-krisha font-bold uppercase text-base text-[#111111] truncate">
                           {item.productName}
                         </h3>
                         <button
@@ -304,7 +306,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <button
                     type="button"
                     onClick={() => void handleApplyCoupon()}
-                    className="px-5 py-2.5 rounded-full font-heading text-xs uppercase tracking-wider border border-[#111111]/25 hover:bg-[#111111] hover:text-[#F2EEDB] transition-colors cursor-pointer"
+                    className="px-5 py-2.5 rounded-full font-sugo text-xs font-bold uppercase tracking-wider border-2 border-[#111111] hover:bg-[#111111] hover:text-[#F2EEDB] transition-colors cursor-pointer"
                   >
                     Apply
                   </button>
@@ -315,9 +317,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               {settings.enableDirectCheckout ? (
                 <form
                   onSubmit={handleCheckout}
-                  className="space-y-3 pt-4 border-t border-[#111111]/12"
+                  className="space-y-3 pt-4 border-t-2 border-[#111111]/15"
                 >
-                  <h3 className="font-heading text-xs uppercase tracking-[0.14em] text-[#111111]">
+                  <h3 className="font-bauhaus text-base uppercase tracking-[0.04em] text-[#111111]">
                     Delivery &amp; Reservation Details
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -410,7 +412,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-4 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.14em] shadow-sm transition-colors cursor-pointer"
+                    className="w-full py-4 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer"
                   >
                     {submitting ? 'SUBMITTING...' : 'CONFIRM ORDER RESERVATION →'}
                   </button>

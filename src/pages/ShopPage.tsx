@@ -61,21 +61,24 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
   return (
     <div className="pt-6 sm:pt-10 space-y-7 sm:space-y-8">
-      <div className="border-b border-[#111111]/20 pb-6 sm:pb-7 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div className="space-y-2">
+      <div className="border-b-2 border-[#111111]/20 pb-6 sm:pb-7 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="space-y-2.5">
           <div className="inline-flex items-center gap-2.5">
             <TlbStackedCrestSvg className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 text-[#123D32]" />
-            <span className="font-heading text-xs uppercase tracking-[0.18em] text-[#123D32]">
+            <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
               THE LAST BENCH · STOREFRONT CATALOG
             </span>
           </div>
           <h1
-            className="font-display uppercase text-[#111111] leading-[0.92] text-balance"
-            style={{ fontSize: 'clamp(2.2rem, 5vw, 4.2rem)' }}
+            className="font-bauhaus uppercase text-[#111111] leading-[0.92] text-balance"
+            style={{ fontSize: 'clamp(2.3rem, 5.2vw, 4.4rem)' }}
           >
-            THE CLASSICS NEVER LEAVE.
+            THE CLASSICS{' '}
+            <span className="font-atomic text-[#123D32] inline-block -rotate-1 origin-left">
+              NEVER LEAVE.
+            </span>
           </h1>
-          <p className="text-sm text-[#111111]/75 max-w-2xl">
+          <p className="text-sm sm:text-base text-[#111111]/80 max-w-2xl font-medium">
             Configure single orders or unlock bulk tier savings for graduating batches, clubs, and
             school events.
           </p>
@@ -93,14 +96,14 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                 placeholder="Search products..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full min-h-[44px] pl-11 pr-4 py-2.5 text-sm rounded-full bg-white border border-[#111111]/20 focus:border-[#123D32] focus:outline-none"
+                className="w-full min-h-[44px] pl-11 pr-4 py-2.5 text-sm rounded-full bg-[#FAF7EC] border-2 border-[#111111]/25 focus:border-[#123D32] focus:outline-none"
               />
             </div>
           )}
           <button
             type="button"
             onClick={onGoToCustomOrder}
-            className="min-h-[44px] px-6 py-2.5 rounded-full font-heading text-xs uppercase tracking-[0.14em] bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] transition-colors cursor-pointer whitespace-nowrap"
+            className="min-h-[44px] px-6 py-2.5 rounded-full font-newmotor text-xs font-bold uppercase tracking-[0.08em] bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] playful-btn cursor-pointer whitespace-nowrap"
           >
             BULK QUOTE →
           </button>
@@ -113,17 +116,17 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           {campaigns.map((camp) => (
             <div
               key={camp.id}
-              className="ink-texture text-[#F2EEDB] rounded-3xl p-6 sm:p-8 flex items-center justify-between gap-4 shadow-sm"
+              className="ink-texture text-[#F2EEDB] rounded-3xl p-6 sm:p-8 flex items-center justify-between gap-4 border-2 border-[#000000] shadow-[4px_4px_0px_#123D32]"
             >
               <div>
-                <div className="font-heading text-xs uppercase tracking-[0.16em] text-[#D6B99A]">
+                <div className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#D6B99A]">
                   {camp.season}
                 </div>
-                <div className="font-display uppercase text-2xl mt-1">{camp.title}</div>
-                <p className="text-xs text-[#F2EEDB]/75 mt-1">{camp.description}</p>
+                <div className="font-kage uppercase text-2xl sm:text-3xl mt-1.5">{camp.title}</div>
+                <p className="text-xs text-[#F2EEDB]/80 mt-1">{camp.description}</p>
               </div>
               {camp.discountNote && (
-                <div className="font-heading text-xs uppercase px-4 py-1.5 rounded-full border border-[#F2EEDB]/40 shrink-0">
+                <div className="font-sugo text-xs font-bold uppercase px-4 py-1.5 rounded-full border-2 border-[#D6B99A]/60 text-[#D6B99A] -rotate-2 shrink-0">
                   {camp.discountNote}
                 </div>
               )}
@@ -134,14 +137,14 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
       {/* Category Filter Tabs (Shown when real products exist) */}
       {products.length > 0 && (
-        <div className="flex items-center gap-2 overflow-x-auto pb-1.5 -mx-1 px-1">
+        <div className="flex items-center gap-2.5 overflow-x-auto pb-2 -mx-1 px-1">
           <button
             type="button"
             onClick={() => setSelectedCategory('All')}
-            className={`min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-heading text-xs uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+            className={`min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.08em] whitespace-nowrap shrink-0 transition-all cursor-pointer border-2 border-[#111111] ${
               selectedCategory === 'All'
-                ? 'bg-[#111111] text-[#F2EEDB] shadow-xs'
-                : 'bg-[#FAF7EC] text-[#111111]/80 border border-[#111111]/15 hover:border-[#111111]'
+                ? 'bg-[#111111] text-[#F2EEDB] shadow-[2px_2px_0px_#123D32]'
+                : 'bg-[#FAF7EC] text-[#111111] hover:bg-[#E7E1CC]'
             }`}
           >
             ALL ({products.length})
@@ -151,10 +154,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-heading text-xs uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+              className={`min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.08em] whitespace-nowrap shrink-0 transition-all cursor-pointer border-2 border-[#111111] ${
                 selectedCategory === cat
-                  ? 'bg-[#111111] text-[#F2EEDB] shadow-xs'
-                  : 'bg-[#FAF7EC] text-[#111111]/80 border border-[#111111]/15 hover:border-[#111111]'
+                  ? 'bg-[#111111] text-[#F2EEDB] shadow-[2px_2px_0px_#123D32]'
+                  : 'bg-[#FAF7EC] text-[#111111] hover:bg-[#E7E1CC]'
               }`}
             >
               {cat}
@@ -165,18 +168,18 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
       {/* Storefront Content: Loading / Empty State / Real Product Cards */}
       {loadingCatalog ? (
-        <div className="rounded-3xl border border-[#111111]/12 bg-[#FAF7EC] p-8 text-sm text-[#777777]">
+        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-8 text-sm font-sugo text-[#555555]">
           Loading storefront catalog...
         </div>
       ) : products.length === 0 ? (
-        <div className="rounded-3xl border border-[#111111]/15 bg-[#FAF7EC] p-8 sm:p-12 text-center space-y-4 shadow-xs">
-          <div className="font-heading text-xs uppercase tracking-[0.16em] text-[#123D32]">
+        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-8 sm:p-12 text-center space-y-4">
+          <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
             LIVE STOREFRONT CATALOG
           </div>
-          <h2 className="font-display uppercase text-2xl sm:text-3xl text-[#111111]">
+          <h2 className="font-kage uppercase text-2xl sm:text-4xl text-[#111111]">
             NO PRODUCTS PUBLISHED YET.
           </h2>
-          <p className="text-sm text-[#111111]/75 max-w-lg mx-auto leading-relaxed">
+          <p className="text-sm text-[#111111]/80 max-w-lg mx-auto leading-relaxed">
             Storefront products uploaded by our administrators will appear here automatically. Need
             custom batch apparel now? Request a tailored studio quote.
           </p>
@@ -184,15 +187,15 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             <button
               type="button"
               onClick={onGoToCustomOrder}
-              className="min-h-[48px] px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-[48px] px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer whitespace-nowrap"
             >
               START CUSTOM BATCH QUOTE →
             </button>
           </div>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="p-10 sm:p-16 text-center rounded-3xl border border-[#111111]/15 bg-[#FAF7EC]">
-          <p className="font-display uppercase text-2xl text-[#111111]">
+        <div className="p-10 sm:p-16 text-center rounded-3xl bg-[#FAF7EC] playful-card">
+          <p className="font-atomic uppercase text-2xl sm:text-3xl text-[#111111]">
             NO MATCHING MERCHANDISE FOUND.
           </p>
           <button
@@ -201,13 +204,13 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               setSelectedCategory('All');
               setSearchQuery('');
             }}
-            className="mt-4 min-h-[44px] px-6 py-3 rounded-full bg-[#111111] text-[#F2EEDB] font-heading text-xs uppercase tracking-wider cursor-pointer"
+            className="mt-4 min-h-[44px] px-6 py-3 rounded-full bg-[#111111] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-wider playful-btn cursor-pointer"
           >
             RESET FILTERS
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {filtered.map((product) => {
             const maxDiscount = product.bulkTiers.reduce(
               (max, t) => Math.max(max, t.discountPercent),
@@ -216,12 +219,12 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             return (
               <article
                 key={product.id}
-                className="group rounded-3xl bg-[#FAF7EC] border border-[#111111]/12 p-4 sm:p-5 flex flex-col justify-between shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
+                className="group rounded-3xl bg-[#FAF7EC] playful-card p-4 sm:p-5 flex flex-col justify-between"
               >
                 <div>
                   <div
                     onClick={() => onSelectProduct(product)}
-                    className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#E7E1CC] cursor-pointer"
+                    className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#E7E1CC] border-2 border-[#111111] cursor-pointer"
                   >
                     <ResilientImage
                       src={product.imageUrl}
@@ -229,7 +232,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                       className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                     />
                     {maxDiscount > 0 && (
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#123D32] text-[#F2EEDB] font-heading text-[10px] uppercase tracking-wider">
+                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#123D32] text-[#F2EEDB] border border-[#111111] font-ethnocentric text-[9px] uppercase tracking-wider -rotate-2">
                         Up to {maxDiscount}% Off Bulk
                       </span>
                     )}
@@ -237,7 +240,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
                   <div className="pt-4 px-1 space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-heading text-[11px] uppercase tracking-[0.14em] text-[#777777] truncate">
+                      <span className="font-sugo text-xs font-bold uppercase tracking-[0.12em] text-[#555555] truncate">
                         {product.category}
                       </span>
                       <div className="flex items-center gap-1.5 shrink-0">
@@ -245,7 +248,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                           <span
                             key={c}
                             title={c}
-                            className="w-3 h-3 rounded-full border border-[#111111]/25"
+                            className="w-3.5 h-3.5 rounded-full border-2 border-[#111111]"
                             style={{ backgroundColor: SWATCH_COLORS[c] || '#123D32' }}
                           />
                         ))}
@@ -256,7 +259,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                       <button
                         type="button"
                         onClick={() => onSelectProduct(product)}
-                        className="text-left font-heading text-base sm:text-lg uppercase font-semibold text-[#111111] group-hover:text-[#123D32] transition-colors cursor-pointer min-w-0 truncate"
+                        className="text-left font-krisha text-lg sm:text-xl uppercase font-bold text-[#111111] group-hover:text-[#123D32] transition-colors cursor-pointer min-w-0 truncate"
                       >
                         {product.name}
                       </button>
@@ -265,18 +268,20 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                       </span>
                     </div>
 
-                    <p className="text-xs text-[#111111]/70 line-clamp-2 leading-relaxed">
+                    <p className="text-xs text-[#111111]/75 line-clamp-2 leading-relaxed">
                       {product.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-4 mt-4 px-1 border-t border-[#111111]/10 flex items-center justify-between gap-3">
-                  <span className="font-mono text-[11px] text-[#777777]">MOQ {product.moq} PCS</span>
+                <div className="pt-4 mt-4 px-1 border-t-2 border-[#111111]/12 flex items-center justify-between gap-3">
+                  <span className="font-sugo text-xs font-bold text-[#555555]">
+                    MOQ {product.moq} PCS
+                  </span>
                   <button
                     type="button"
                     onClick={() => onSelectProduct(product)}
-                    className="min-h-[40px] px-5 py-2 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-heading text-xs uppercase tracking-[0.12em] transition-colors cursor-pointer whitespace-nowrap"
+                    className="min-h-[40px] px-5 py-2 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-[11px] font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer whitespace-nowrap"
                   >
                     CUSTOMIZE &amp; BUY
                   </button>
