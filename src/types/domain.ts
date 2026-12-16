@@ -33,23 +33,29 @@ export type AmbassadorStatus = 'pending' | 'approved' | 'suspended' | 'rejected'
 
 export type ProductCategoryName =
   | 'Custom Hoodies'
+  | 'Oversized T-Shirts'
+  | 'Regular T-Shirts'
   | 'Varsity Jackets'
-  | 'School T-Shirts'
+  | 'Sweatshirts'
+  | 'Batch Merchandise'
+  | 'Farewell T-Shirts'
   | 'Graduation Merchandise'
-  | 'Farewell Merchandise'
-  | 'Custom Accessories'
-  | 'Gift Boxes'
-  | 'Event Merchandise';
+  | 'Departmental Hoodies'
+  | 'Club & Event Merchandise'
+  | 'Custom Institutional Apparel';
 
 export const PRODUCT_CATEGORIES: ProductCategoryName[] = [
   'Custom Hoodies',
+  'Oversized T-Shirts',
+  'Regular T-Shirts',
   'Varsity Jackets',
-  'School T-Shirts',
+  'Sweatshirts',
+  'Batch Merchandise',
+  'Farewell T-Shirts',
   'Graduation Merchandise',
-  'Farewell Merchandise',
-  'Custom Accessories',
-  'Gift Boxes',
-  'Event Merchandise',
+  'Departmental Hoodies',
+  'Club & Event Merchandise',
+  'Custom Institutional Apparel',
 ];
 
 export interface BulkTier {

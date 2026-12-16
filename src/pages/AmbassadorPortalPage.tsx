@@ -147,13 +147,13 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
           >
             REPRESENT{' '}
             <span className="font-atomic text-[#123D32] inline-block -rotate-1 origin-left">
-              YOUR SCHOOL.
+              YOUR CAMPUS.
             </span>
           </h1>
           <p className="text-sm sm:text-base text-[#111111]/80 leading-relaxed max-w-2xl font-medium">
-            Lead THE LAST BENCH coordination at your school or college. Help batches and clubs bring
-            custom apparel to life while earning admin-verified commissions strictly on collected,
-            non-refunded product sales.
+            We welcome students from schools, colleges, universities, medical colleges, and
+            engineering institutions to represent THE LAST BENCH, connect their communities with our
+            custom merchandise services, and earn commissions on eligible completed orders.
           </p>
         </div>
 

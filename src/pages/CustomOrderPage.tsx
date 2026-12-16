@@ -25,8 +25,12 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
     preselectedProduct?.category || 'Custom Hoodies',
   );
   const [preferredDesign, setPreferredDesign] = useState(
-    preselectedProduct?.name || 'Custom School Crest + Batch Year Back Print',
+    preselectedProduct?.name || 'Custom Institutional Crest + Batch Year Back Print',
   );
+  const [designService, setDesignService] = useState<
+    'ready-made' | 'hire-designer' | 'existing-collection'
+  >('hire-designer');
+  const [fabricPreference, setFabricPreference] = useState('Heavyweight Brushed Fleece (400+ GSM)');
   const [sizes, setSizes] = useState<Record<string, number>>({
     XS: 5,
     S: 10,
@@ -49,6 +53,8 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
   const [submittedRef, setSubmittedRef] = useState('');
 
   const totalSizeQty = Object.values(sizes).reduce((sum, n) => sum + (Number(n) || 0), 0);
+  const isHoodieOrder = productCategory.toLowerCase().includes('hoodie');
+  const qualifiesFreeDesigner = isHoodieOrder && totalSizeQty > 150;
   const matchedProduct = products.find((p) => p.category === productCategory) || null;
   const baseUnit = matchedProduct?.basePriceBdt ?? null;
   const activeTier = matchedProduct
@@ -99,7 +105,16 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
         .map(([s, qty]) => `${s}:${qty}`)
         .join(', ');
 
-      const customizationSummary = `Batch: ${batchNameYear} | Colors: ${colorPreference} | Methods: ${
+      const designServiceLabel =
+        designService === 'ready-made'
+          ? 'Own Ready-Made Design'
+          : designService === 'existing-collection'
+            ? 'Customize Existing Collection'
+            : 'Hire TLB Designers';
+
+      const customizationSummary = `Batch: ${batchNameYear} | Design Service: ${designServiceLabel}${
+        qualifiesFreeDesigner ? ' (Free >150 Hoodie Offer)' : ''
+      } | Fabric: ${fabricPreference} | Colors: ${colorPreference} | Methods: ${
         printMethods.join(', ') || 'Standard'
       } | Student Names/Rolls: ${individualNames ? 'Yes' : 'No'}`;
 
@@ -134,21 +149,22 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
         <div className="inline-flex items-center gap-2.5">
           <TlbStackedCrestSvg className="w-10 h-10 shrink-0 text-[#123D32]" />
           <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
-            THE LAST BENCH · BULK MERCHANDISE STUDIO
+            THE LAST BENCH · CUSTOM MERCHANDISE STUDIO
           </span>
         </div>
         <h1
           className="font-atomic uppercase text-[#111111] leading-[0.94]"
           style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4.4rem)' }}
         >
-          YOUR BATCH.{' '}
+          YOUR IDEA.{' '}
           <span className="font-bauhaus text-[#123D32] inline-block -rotate-1 origin-left">
-            YOUR RULES.
+            YOUR MERCH.
           </span>
         </h1>
         <p className="text-sm sm:text-base text-[#111111]/80 leading-relaxed max-w-2xl font-medium">
-          Configure your school, graduating batch, size distribution, and embroidery specs. Our
-          studio team prepares a formal quotation and digital mockup for review.
+          Share your design ideas, choose your product, quantity, fabric, and customization options.
+          Our team reviews your requirements, provides a quotation, and runs quality inspection
+          before delivery. Confirmed hoodie orders over 150 pieces include free professional design.
         </p>
       </div>
 
@@ -188,27 +204,27 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
-                    School / College / Club Name *
+                    School / College / University / Club / Org Name *
                   </label>
                   <input
                     type="text"
                     required
                     value={schoolName}
                     onChange={(e) => setSchoolName(e.target.value)}
-                    placeholder="e.g. Dhaka Residential Model College"
+                    placeholder="e.g. BUET CSE, Dhaka Medical College, or School Name"
                     className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111] focus:border-[#123D32] focus:outline-none"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
-                    School Location (Area / District) *
+                    Campus / Institution Location (Area &amp; City) *
                   </label>
                   <input
                     type="text"
                     required
                     value={schoolLocation}
                     onChange={(e) => setSchoolLocation(e.target.value)}
-                    placeholder="e.g. Mohammadpur, Dhaka"
+                    placeholder="e.g. Shahbagh, Dhaka"
                     className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111] focus:border-[#123D32] focus:outline-none"
                   />
                 </div>
@@ -315,12 +331,113 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
 
             <div className="space-y-4">
               <h2 className="font-kage text-xl sm:text-2xl uppercase text-[#111111] pb-2 border-b-2 border-[#111111]/15">
-                03. CUSTOMIZATION &amp; DELIVERY SCHEDULE
+                03. DESIGN SERVICES, FABRIC &amp; CUSTOMIZATION
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+              <div>
+                <label className="block text-xs font-semibold text-[#111111]/80 mb-2">
+                  Choose Your Design Service Option *
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  {[
+                    {
+                      id: 'ready-made' as const,
+                      title: 'Ready-Made Design',
+                      desc: 'Submit your own design files',
+                    },
+                    {
+                      id: 'hire-designer' as const,
+                      title: 'Hire TLB Designers',
+                      desc: qualifiesFreeDesigner
+                        ? 'Free for 150+ hoodie orders'
+                        : 'Create a custom design',
+                    },
+                    {
+                      id: 'existing-collection' as const,
+                      title: 'Customize Collection',
+                      desc: 'Adapt an existing TLB design',
+                    },
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setDesignService(opt.id)}
+                      className={`p-3.5 rounded-2xl text-left border-2 transition-all cursor-pointer ${
+                        designService === opt.id
+                          ? 'border-[#123D32] bg-[#123D32] text-[#F2EEDB] shadow-[2px_2px_0px_#111111]'
+                          : 'border-[#111111]/20 bg-white text-[#111111] hover:border-[#111111]'
+                      }`}
+                    >
+                      <div className="font-krisha uppercase text-sm font-bold">{opt.title}</div>
+                      <div
+                        className={`text-xs mt-0.5 ${
+                          designService === opt.id ? 'text-[#D6B99A]' : 'text-[#555555]'
+                        }`}
+                      >
+                        {opt.desc}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {isHoodieOrder && (
+                <div
+                  className={`rounded-2xl border-2 p-4 text-xs leading-relaxed ${
+                    qualifiesFreeDesigner
+                      ? 'border-[#123D32] bg-[#123D32] text-[#F2EEDB]'
+                      : 'border-[#111111]/25 bg-[#F2EEDB] text-[#111111]/85'
+                  }`}
+                >
+                  {qualifiesFreeDesigner ? (
+                    <>
+                      <span className="font-bold uppercase tracking-wider text-[#D6B99A]">
+                        Free Designer Offer Unlocked:
+                      </span>{' '}
+                      Your hoodie order ({totalSizeQty} pcs) exceeds 150 pieces—professional design
+                      services are provided free of charge once confirmed, with no separate designer
+                      fee.
+                    </>
+                  ) : (
+                    <>
+                      <span className="font-bold uppercase tracking-wider text-[#123D32]">
+                        Free Designer Offer:
+                      </span>{' '}
+                      Confirmed hoodie orders exceeding 150 pieces include professional design
+                      services free of charge ({151 - totalSizeQty} more pieces to qualify).
+                    </>
+                  )}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
-                    Batch Name &amp; Year *
+                    Fabric Preference *
+                  </label>
+                  <select
+                    value={fabricPreference}
+                    onChange={(e) => setFabricPreference(e.target.value)}
+                    className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111]"
+                  >
+                    <option value="Heavyweight Brushed Fleece (400+ GSM)">
+                      Heavyweight Brushed Fleece (400+ GSM)
+                    </option>
+                    <option value="French Terry Cotton (320-360 GSM)">
+                      French Terry Cotton (320-360 GSM)
+                    </option>
+                    <option value="Combed Cotton Jersey (220-240 GSM)">
+                      Combed Cotton Jersey (220-240 GSM)
+                    </option>
+                    <option value="Melton Wool-Blend Varsity">Melton Wool-Blend Varsity</option>
+                    <option value="Recommend Best Fabric for Order">
+                      Recommend Best Fabric for Order
+                    </option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
+                    Batch / Department / Event Name *
                   </label>
                   <input
                     type="text"
@@ -492,12 +609,22 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                   </span>
                 </div>
               )}
+              <div className="flex justify-between gap-3 text-xs">
+                <span className="text-[#F2EEDB]/70">Design Fee Status</span>
+                <span className="font-mono font-semibold text-[#D6B99A]">
+                  {qualifiesFreeDesigner
+                    ? 'FREE (150+ Hoodies)'
+                    : designService === 'ready-made'
+                      ? 'Own Artwork'
+                      : 'Included in Quote'}
+                </span>
+              </div>
             </div>
 
             <p className="text-xs text-[#F2EEDB]/75 leading-relaxed">
-              Final quotes adjust based on GSM weight, embroidery stitch density, chenille patches,
-              and individual personalization counts. No payment is required until your mockup is
-              approved.
+              Every order goes through review, quotation, production after approval, and full
+              quality inspection before delivery. Confirmed hoodie orders exceeding 150 pieces
+              receive professional design services free of charge.
             </p>
           </aside>
         </div>

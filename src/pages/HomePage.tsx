@@ -86,7 +86,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="inline-flex items-center justify-center md:justify-start gap-3 text-[#123D32]">
               <TlbStackedCrestSvg className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 text-[#123D32]" />
               <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
-                THE LAST BENCH · OFFICIAL STORE
+                CUSTOM MERCHANDISE FOR EVERY INSTITUTION
               </span>
             </div>
 
@@ -94,16 +94,16 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="font-bauhaus uppercase text-[#111111] leading-[0.9] tracking-[-0.02em] text-balance"
               style={{ fontSize: 'clamp(2.4rem, 5vw, 5.4rem)' }}
             >
-              SCHOOL DAYS.
+              CUSTOM MERCH.
               <br />
               <span className="font-atomic text-[#123D32] inline-block -rotate-1 origin-center md:origin-left">
-                FOREVER.
+                EVERY CAMPUS.
               </span>
             </h1>
 
             <p className="text-sm sm:text-base lg:text-lg text-[#111111]/85 leading-[1.6] max-w-xl font-medium">
               {settings.heroSubheadline ||
-                'From the last bench to lifelong memories. Discover custom merchandise crafted for your batch, your crew, and every unforgettable moment.'}
+                'Helping schools, colleges, universities, medical colleges, engineering institutions, student communities, and organizations turn their ideas into high-quality custom apparel.'}
             </p>
 
             <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row lg:flex-wrap xl:flex-nowrap items-stretch sm:items-center md:items-stretch lg:items-center justify-center md:justify-start gap-3 w-full sm:w-auto md:w-full lg:w-auto">
@@ -125,11 +125,11 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="pt-3.5 border-t-2 border-[#111111]/15 w-full max-w-xl flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#111111]/70">
-              <span>Heavyweight Fleece</span>
+              <span>Quality Fabrics</span>
               <span aria-hidden="true">·</span>
-              <span>Custom School Crests</span>
+              <span>Embroidery &amp; Printing</span>
               <span aria-hidden="true">·</span>
-              <span>Bangladesh Delivery</span>
+              <span>Free Design on 150+ Hoodies</span>
             </div>
           </div>
 
@@ -189,7 +189,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h3>
               <p className="text-sm text-[#111111]/80 leading-relaxed">
                 Ready-to-ship storefront items will appear here once published. You can place a
-                custom batch order for school hoodies, varsity jackets, tees, or event kits anytime.
+                custom merchandise order for hoodies, oversized or regular t-shirts, varsity
+                jackets, sweatshirts, batch apparel, or club and event kits anytime.
               </p>
             </div>
             <button
@@ -306,63 +307,136 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* =====================================================================
-          SECTION 02 — BRAND STORY (KAGE DISPLAY + SUGO PRO)
+          SECTION 02 — HOW IT WORKS & DESIGN SERVICES
       ===================================================================== */}
-      <section className="border-t-2 border-[#111111]/20 pt-8 sm:pt-12">
-        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
-          <div className="lg:col-span-5 space-y-4">
-            <TlbDeskLockupSvg className="w-36 sm:w-48 h-auto text-[#123D32]" />
-            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
-              02 / BRAND STORY
+      <section className="border-t-2 border-[#111111]/20 pt-8 sm:pt-12 space-y-6">
+        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-10 lg:p-12 space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <TlbDeskLockupSvg className="w-36 sm:w-48 h-auto text-[#123D32]" />
+              <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
+                02 / HOW IT WORKS
+              </div>
+              <h2
+                className="font-bauhaus uppercase text-[#111111] leading-[0.94] text-balance"
+                style={{ fontSize: 'clamp(2rem, 4.2vw, 3.4rem)' }}
+              >
+                FROM IDEA TO INSPECTION.
+              </h2>
             </div>
-            <h2
-              className="font-bauhaus uppercase text-[#111111] leading-[0.94]"
-              style={{ fontSize: 'clamp(2rem, 4.2vw, 3.5rem)' }}
-            >
-              EVERY LAST BENCH HAS A STORY.
-            </h2>
+
+            <div className="lg:col-span-7 space-y-4">
+              <p className="text-sm sm:text-base text-[#111111]/85 leading-relaxed font-medium">
+                Whether you represent a school, college, university, medical college, engineering
+                institution, department, student club, organization, or simply have a custom
+                merchandise idea, we make high-quality institutional apparel accessible to everyone.
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 pt-2">
+                {[
+                  { step: '01', text: 'Share design ideas, references, or requirements' },
+                  { step: '02', text: 'Choose product, quantity, fabric & options' },
+                  { step: '03', text: 'Our team reviews & provides a quotation' },
+                  { step: '04', text: 'After approval, we arrange production' },
+                  { step: '05', text: 'Quality inspection before delivery' },
+                ].map((item) => (
+                  <div
+                    key={item.step}
+                    className="rounded-2xl border-2 border-[#111111]/20 bg-[#F2EEDB] p-3.5 space-y-1"
+                  >
+                    <div className="font-mono text-xs font-bold text-[#123D32]">{item.step}</div>
+                    <div className="text-xs text-[#111111]/85 leading-snug font-medium">
+                      {item.text}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('about')}
+                className="min-h-[44px] px-6 py-3 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] playful-btn cursor-pointer"
+              >
+                EXPLORE OUR QUALITY &amp; STORY →
+              </button>
+            </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-4">
-            <p className="text-sm sm:text-base text-[#111111]/85 leading-relaxed font-medium">
-              The best friendships, inside jokes, shared lunches, and defining school memories
-              rarely happen in the front row—they belong to the last bench.
-            </p>
-            <p className="text-sm text-[#111111]/75 leading-relaxed">
-              THE LAST BENCH transforms batch identity into garments worth keeping for life—built
-              with Dhaka&apos;s heavyweight fleece, crisp school crest embroidery, and honest bulk
-              pricing for crews across Bangladesh.
-            </p>
-            <button
-              type="button"
-              onClick={() => onNavigate('about')}
-              className="min-h-[44px] px-6 py-3 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] playful-btn cursor-pointer"
-            >
-              READ OUR FULL STORY →
-            </button>
+          <div className="border-t-2 border-[#111111]/15 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <div className="lg:col-span-7 space-y-3">
+              <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
+                DESIGN SERVICES · THREE WAYS TO CREATE
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {[
+                  {
+                    title: 'Ready-Made Design',
+                    desc: 'Submit your own finalized artwork or print files.',
+                  },
+                  {
+                    title: 'Hire Our Designers',
+                    desc: 'Work with TLB designers to craft a custom concept.',
+                  },
+                  {
+                    title: 'Customize Collection',
+                    desc: 'Pick from our existing designs and tailor it to your batch.',
+                  },
+                ].map((opt) => (
+                  <div
+                    key={opt.title}
+                    className="rounded-2xl border-2 border-[#111111]/20 bg-[#F2EEDB] p-4 space-y-1"
+                  >
+                    <div className="font-krisha uppercase text-sm font-bold text-[#111111]">
+                      {opt.title}
+                    </div>
+                    <p className="text-xs text-[#555555] leading-relaxed">{opt.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 rounded-2xl ink-texture text-[#F2EEDB] p-5 sm:p-6 flex flex-col justify-between border-2 border-[#000000] space-y-3">
+              <div className="space-y-1.5">
+                <div className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#D6B99A]">
+                  FREE DESIGNER OFFER
+                </div>
+                <h3 className="font-bauhaus uppercase text-xl sm:text-2xl text-[#F2EEDB] leading-tight">
+                  150+ CONFIRMED HOODIES = FREE DESIGN.
+                </h3>
+                <p className="text-xs text-[#F2EEDB]/80 leading-relaxed">
+                  For confirmed hoodie orders exceeding 150 pieces, professional design services are
+                  provided free of charge with no separate designer fee.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('custom-order')}
+                className="min-h-[42px] px-5 py-2.5 rounded-full bg-[#123D32] hover:bg-[#195243] text-[#F2EEDB] font-newmotor text-[11px] font-bold uppercase tracking-[0.08em] border border-[#D6B99A]/40 cursor-pointer self-start whitespace-nowrap"
+              >
+                REQUEST A QUOTATION →
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          SECTION 03 & 04 — ATOMIC BEERS + KRISHA DUAL FEATURE CARDS
+          SECTION 03 & 04 — CUSTOM MERCHANDISE + AMBASSADOR PROGRAM
       ===================================================================== */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
         <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-10 flex flex-col justify-between gap-7">
           <div className="space-y-3 sm:space-y-4">
             <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
-              03 / CUSTOM MERCHANDISE
+              03 / CUSTOM INSTITUTIONAL MERCHANDISE
             </div>
             <h2
               className="font-atomic uppercase text-[#111111] leading-[0.96]"
               style={{ fontSize: 'clamp(2rem, 4vw, 3.4rem)' }}
             >
-              YOUR BATCH. YOUR RULES.
+              ANY BATCH. ANY INSTITUTION.
             </h2>
             <p className="text-sm text-[#111111]/80 leading-relaxed">
-              Organizing SSC, HSC, O-Level, A-Level, farewell, or club apparel? Configure custom
-              GSM fleece, chenille crests, XS–XXL size distributions, and individual student names
-              for your batch.
+              From small student batches to large institutional orders: Custom Hoodies, Oversized
+              &amp; Regular T-Shirts, Varsity Jackets, Sweatshirts, Departmental Hoodies, Farewell,
+              Graduation, Club &amp; Event Merchandise crafted with quality fabrics and inspection.
             </p>
           </div>
 
@@ -379,21 +453,21 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="rounded-3xl bg-[#E7E1CC] playful-card p-6 sm:p-10 flex flex-col justify-between gap-7">
           <div className="space-y-3 sm:space-y-4">
             <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
-              04 / SCHOOL AMBASSADOR PROGRAM
+              04 / OUR AMBASSADOR PROGRAM
             </div>
             <h2
               className="font-krisha uppercase text-[#111111] leading-[0.96]"
               style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.5rem)' }}
             >
-              REPRESENT YOUR SCHOOL.
+              REPRESENT YOUR INSTITUTION.
             </h2>
             <p className="text-sm text-[#111111]/80 leading-relaxed">
-              Become an official TLB School Ambassador. Receive your unique referral code,
-              coordinate batch and club orders at your campus, and earn{' '}
+              We welcome students across schools, colleges, universities, medical colleges, and
+              engineering institutions to connect their communities with THE LAST BENCH and earn{' '}
               <span className="font-bold">
                 {settings.starterCommissionRate}%–{settings.topPerformerCommissionRate}%
               </span>{' '}
-              verified commission on collected orders.
+              commission on eligible completed orders.
             </p>
           </div>
 

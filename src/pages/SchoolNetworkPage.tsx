@@ -60,33 +60,35 @@ export const SchoolNetworkPage: React.FC = () => {
           <div className="inline-flex items-center gap-2.5">
             <TlbStackedCrestSvg className="w-10 h-10 shrink-0 text-[#123D32]" />
             <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
-              THE LAST BENCH · INSTITUTIONAL PARTNERSHIPS
+              THE LAST BENCH · INSTITUTIONAL NETWORK
             </span>
           </div>
           <h1
             className="font-bauhaus uppercase text-[#111111] leading-[0.92]"
             style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4.4rem)' }}
           >
-            PARTNER WITH{' '}
+            CUSTOM MERCH FOR{' '}
             <span className="font-atomic text-[#123D32] inline-block -rotate-1 origin-left">
-              THE LAST BENCH.
+              EVERY INSTITUTION.
             </span>
           </h1>
           <p className="text-sm sm:text-base text-[#111111]/80 leading-relaxed max-w-2xl font-medium">
-            From graduating batch outerwear to inter-school festival kits and house uniforms,
-            THE LAST BENCH equips educational institutions across Bangladesh with consistent sizing,
-            archived embroidery files, and transparent institutional billing.
+            Whether you represent a school, college, university, medical college, engineering
+            institution, academic department, student club, or organization, THE LAST BENCH delivers
+            quality fabrics, accurate sizing, and thorough inspection from small batches to large
+            institutional runs.
           </p>
         </div>
 
         <div className="lg:col-span-5 rounded-3xl ink-texture text-[#F2EEDB] border-2 border-[#000000] p-7 sm:p-8 space-y-4 shadow-[6px_6px_0px_#123D32]">
           <TlbDeskLockupSvg className="w-40 sm:w-48 h-auto text-[#F2EEDB]" />
           <div className="inline-block px-3.5 py-1 rounded-full bg-[#D6B99A]/20 border border-[#D6B99A]/40 font-ethnocentric text-[10px] uppercase tracking-[0.12em] text-[#D6B99A]">
-            FOUNDING PARTNER COHORT
+            FREE DESIGNER OFFER · 150+ HOODIES
           </div>
           <p className="text-sm text-[#F2EEDB]/85 leading-relaxed">
-            Schools enrolling in our Founding Cohort receive complimentary digital crest
-            digitization, sample sizing kits, and dedicated coordinator support.
+            For confirmed hoodie orders exceeding 150 pieces, professional design services are
+            provided free of charge with no separate designer fee—ideal for departments, batches,
+            and campus-wide drops.
           </p>
         </div>
       </div>
@@ -96,23 +98,23 @@ export const SchoolNetworkPage: React.FC = () => {
         {[
           {
             icon: Building2,
-            title: 'INSTITUTIONAL SUPPLY',
-            desc: 'Annual recurring rates for house tees, winter hoodies, prefect blazers, and event kits.',
+            title: 'WHO CAN ORDER',
+            desc: 'Schools, colleges, universities, medical & engineering institutions, clubs, and organizations.',
           },
           {
             icon: Layers,
-            title: 'FREE CREST DIGITIZATION',
-            desc: 'Your school emblem is digitized once for precision multi-head embroidery and archived for fast reorders.',
+            title: 'THREE DESIGN OPTIONS',
+            desc: 'Submit ready-made artwork, hire our designers, or customize a design from our collection.',
           },
           {
             icon: Users,
             title: 'DEDICATED COORDINATOR',
-            desc: 'A single assigned TLB coordinator manages mockups, size distribution sheets, and campus delivery.',
+            desc: 'Review requirements, choose fabrics and customization, confirm quotes, and track delivery.',
           },
           {
             icon: ShieldCheck,
-            title: 'QUALITY GUARANTEE',
-            desc: 'Pre-production fabric verification and individual defect replacement before batch sign-off.',
+            title: 'QUALITY INSPECTION',
+            desc: 'Quality fabrics, professional stitching, accurate sizing, and inspection before every delivery.',
           },
         ].map((item) => {
           const Icon = item.icon;

@@ -11,61 +11,158 @@ export const AboutPage: React.FC = () => {
       <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-10 lg:p-12 space-y-5">
         <TlbDeskLockupSvg className="w-36 sm:w-48 h-auto text-[#123D32]" />
         <span className="block font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
-          OUR BRAND STORY
+          CUSTOM MERCHANDISE FOR EVERY INSTITUTION
         </span>
         <h1
-          className="font-kage uppercase text-[#111111] leading-[0.94] text-balance max-w-3xl"
+          className="font-kage uppercase text-[#111111] leading-[0.94] text-balance max-w-4xl"
           style={{ fontSize: 'clamp(2.3rem, 5.2vw, 4.4rem)' }}
         >
-          EVERY LAST BENCH{' '}
+          ACCESSIBLE CUSTOM{' '}
           <span className="font-atomic text-[#123D32] inline-block -rotate-1 origin-left">
-            HAS A STORY.
+            MERCHANDISE.
           </span>
         </h1>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
           <p className="text-sm sm:text-base text-[#111111]/85 leading-relaxed font-medium">
-            The best conversations, inside jokes, shared lunches, and unforgettable friendships
-            rarely happen at the front of the classroom. They happen on the last bench—long after
-            the bell rings.
+            THE LAST BENCH is a student-focused custom merchandise brand that helps schools,
+            colleges, universities, medical colleges, engineering institutions, student communities,
+            and organizations create their own customized apparel and merchandise.
           </p>
           <p className="text-sm sm:text-base text-[#111111]/80 leading-relaxed">
-            THE LAST BENCH (TLB) brings export-grade Dhaka garment craftsmanship directly to
-            students, graduating batches, and school clubs across Bangladesh. Every hoodie, varsity
-            jacket, and batch tee is built with heavyweight fleece, crisp embroidery, and honest
-            batch pricing.
+            Our goal is to make high-quality, customized institutional merchandise accessible to
+            everyone—from a small student batch to large institutional orders, turning your
+            creative ideas into garments built to represent pride and identity.
           </p>
         </div>
       </div>
 
+      {/* What We Do & Who Can Order */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-7 rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-8 space-y-4">
+          <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
+            WHAT WE DO
+          </div>
+          <h2 className="font-kage uppercase text-2xl sm:text-3xl text-[#111111]">
+            CUSTOM MERCHANDISE BUILT AROUND YOUR IDEA
+          </h2>
+          <p className="text-sm text-[#111111]/80 leading-relaxed">
+            We accept custom merchandise orders based on your ideas, designs, and requirements across
+            apparel and keepsakes:
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1 text-xs font-sugo font-bold uppercase tracking-[0.06em] text-[#111111]">
+            {[
+              'Custom Hoodies',
+              'Oversized T-Shirts',
+              'Regular T-Shirts',
+              'Varsity Jackets',
+              'Sweatshirts',
+              'Batch Merchandise',
+              'Farewell T-Shirts',
+              'Graduation Merchandise',
+              'Departmental Hoodies',
+              'Club & Event Merch',
+              'Institutional Apparel',
+            ].map((item) => (
+              <div
+                key={item}
+                className="px-3 py-2.5 rounded-xl border-2 border-[#111111]/20 bg-[#F2EEDB]"
+              >
+                {item}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="lg:col-span-5 rounded-3xl bg-[#E7E1CC] playful-card p-6 sm:p-8 space-y-4 flex flex-col justify-between">
+          <div className="space-y-3">
+            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
+              WHO CAN ORDER?
+            </div>
+            <h2 className="font-krisha uppercase text-2xl sm:text-3xl font-bold text-[#111111]">
+              ANYONE CAN APPROACH THE LAST BENCH.
+            </h2>
+            <p className="text-sm text-[#111111]/80 leading-relaxed">
+              Whether you represent a school, college, university, medical college, engineering
+              institution, academic department, student club, organization, or simply have a custom
+              merchandise idea, we are ready to discuss your requirements.
+            </p>
+          </div>
+          <div className="rounded-2xl ink-texture text-[#F2EEDB] p-4 border-2 border-[#000000] space-y-1">
+            <div className="font-ethnocentric text-[10px] uppercase tracking-[0.12em] text-[#D6B99A]">
+              FREE DESIGNER OFFER
+            </div>
+            <p className="text-xs text-[#F2EEDB]/85 leading-relaxed">
+              For confirmed hoodie orders exceeding 150 pieces, professional design services are
+              provided free of charge, with no separate designer fee.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Our Commitment to Quality (6 Pillars) */}
+      <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-10 space-y-6">
+        <div className="space-y-2">
+          <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
+            OUR COMMITMENT TO QUALITY
+          </div>
+          <h2 className="font-bauhaus uppercase text-2xl sm:text-4xl text-[#111111]">
+            REPRESENTING IDENTITY &amp; PRIDE
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[
+            { num: '01', title: 'Quality Fabrics', desc: 'Carefully sourced cotton, fleece, and blends tailored for comfort and durability.' },
+            { num: '02', title: 'Comfortable Materials', desc: 'Breathable jerseys and soft brushed interiors made for everyday campus wear.' },
+            { num: '03', title: 'Professional Stitching', desc: 'Clean seams, reinforced cuffs, and consistent garment construction.' },
+            { num: '04', title: 'Printing & Embroidery', desc: 'Crisp high-density embroidery, chenille crests, screen print, and DTF finishes.' },
+            { num: '05', title: 'Accurate Sizing', desc: 'Reliable XS–XXL size grading across batches and large institutional runs.' },
+            { num: '06', title: 'Quality Inspection', desc: 'Every order passes structured quality inspection before dispatch and delivery.' },
+          ].map((pillar) => (
+            <div
+              key={pillar.num}
+              className="rounded-2xl border-2 border-[#111111]/20 bg-[#F2EEDB] p-5 space-y-1.5"
+            >
+              <span className="font-mono text-xs font-bold text-[#123D32]">{pillar.num}</span>
+              <h3 className="font-krisha uppercase text-lg font-bold text-[#111111]">
+                {pillar.title}
+              </h3>
+              <p className="text-xs text-[#555555] leading-relaxed">{pillar.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Design Services, Ambassador Program, Vision */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
         <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-7 space-y-2.5">
           <span className="font-atomic text-lg text-[#123D32]">01</span>
           <h2 className="font-krisha uppercase text-xl font-bold text-[#111111]">
-            HONEST TEXTILE STANDARDS
+            FLEXIBLE DESIGN SERVICES
           </h2>
           <p className="text-sm text-[#555555] leading-relaxed">
-            We publish exact GSM weights, cotton compositions, and stitch techniques upfront so
-            class committees know exactly what they are funding.
+            Submit your own ready-made design, hire our designers for a custom concept, or customize
+            a design from our collection.
           </p>
         </div>
         <div className="rounded-3xl bg-[#E7E1CC] playful-card p-6 sm:p-7 space-y-2.5">
           <span className="font-atomic text-lg text-[#123D32]">02</span>
           <h2 className="font-krisha uppercase text-xl font-bold text-[#111111]">
-            STUDENT-LED DISTRIBUTION
+            AMBASSADOR PROGRAM
           </h2>
           <p className="text-sm text-[#555555] leading-relaxed">
-            Our School Ambassador Program empowers student coordinators to manage batch orders
-            professionally with transparent, admin-verified commission tracking.
+            Students represent THE LAST BENCH in their institutions, connect communities with our
+            services, and earn commissions on eligible completed orders.
           </p>
         </div>
         <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-7 space-y-2.5">
           <span className="font-atomic text-lg text-[#123D32]">03</span>
           <h2 className="font-krisha uppercase text-xl font-bold text-[#111111]">
-            NATIONWIDE CAMPUS DELIVERY
+            OUR NATIONWIDE VISION
           </h2>
           <p className="text-sm text-[#555555] leading-relaxed">
-            From Dhaka and Chattogram to Sylhet, Rajshahi, and Khulna, our logistics pipeline
-            delivers sorted batch cartons straight to campus gates.
+            Building a trusted nationwide custom merchandise brand where any institution or
+            community can turn creative ideas into lasting products.
           </p>
         </div>
       </div>
