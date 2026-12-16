@@ -51,19 +51,24 @@ export const Layout: React.FC<LayoutProps> = ({
   }, [drawerOpen]);
 
   const primaryNav: { id: AppRoute; label: string }[] = [
-    { id: 'about', label: 'ABOUT' },
     { id: 'shop', label: 'SHOP' },
     { id: 'collections', label: 'COLLECTIONS' },
     { id: 'custom-order', label: 'CUSTOM ORDERS' },
+    { id: 'track', label: 'TRACK ORDER' },
+    { id: 'about', label: 'ABOUT & FAQ' },
     { id: 'contact', label: 'CONTACT' },
   ];
 
   const allNav: { id: AppRoute; label: string }[] = [
     { id: 'home', label: 'HOME' },
-    ...primaryNav,
+    { id: 'shop', label: 'SHOP' },
+    { id: 'collections', label: 'COLLECTIONS' },
+    { id: 'custom-order', label: 'CUSTOM ORDERS' },
+    { id: 'track', label: 'TRACK ORDER' },
     { id: 'schools', label: 'SCHOOL NETWORK' },
     { id: 'ambassadors', label: 'AMBASSADORS' },
-    { id: 'track', label: 'TRACK ORDER' },
+    { id: 'about', label: 'ABOUT & FAQ' },
+    { id: 'contact', label: 'CONTACT' },
     ...(isAdmin ? [{ id: 'admin' as AppRoute, label: 'ADMIN CONSOLE' }] : []),
   ];
 
@@ -214,9 +219,9 @@ export const Layout: React.FC<LayoutProps> = ({
             </button>
           </div>
 
-          {/* Desktop 5-Column Dark Navigation Bar */}
+          {/* Desktop 6-Column Dark Navigation Bar */}
           <nav
-            className="hidden lg:grid grid-cols-5 ink-texture text-[#F2EEDB] rounded-2xl overflow-hidden border-2 border-[#000000] shadow-[4px_4px_0px_#123D32]"
+            className="hidden lg:grid grid-cols-6 ink-texture text-[#F2EEDB] rounded-2xl overflow-hidden border-2 border-[#000000] shadow-[4px_4px_0px_#123D32]"
             aria-label="Primary Navigation"
           >
             {primaryNav.map((item) => (
@@ -224,7 +229,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 key={item.id}
                 href={routeToPath(item.id)}
                 onClick={(e) => handleLinkClick(e, item.id)}
-                className={`min-h-[48px] py-3 px-3 text-center font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap flex items-center justify-center ${
+                className={`min-h-[48px] py-3 px-2.5 text-center font-newmotor text-xs xl:text-sm font-bold uppercase tracking-[0.07em] transition-colors cursor-pointer whitespace-nowrap flex items-center justify-center ${
                   route === item.id
                     ? 'bg-[#123D32] text-[#F2EEDB]'
                     : 'text-[#F2EEDB]/95 hover:bg-[#F2EEDB] hover:text-[#111111]'
@@ -237,19 +242,20 @@ export const Layout: React.FC<LayoutProps> = ({
 
           {/* Compact Mobile & Tablet Quick Navigation Bar */}
           <nav
-            className="lg:hidden grid grid-cols-3 ink-texture text-[#F2EEDB] rounded-2xl overflow-hidden divide-x divide-[#F2EEDB]/20 border-2 border-[#000000]"
+            className="lg:hidden grid grid-cols-4 ink-texture text-[#F2EEDB] rounded-2xl overflow-hidden divide-x divide-[#F2EEDB]/20 border-2 border-[#000000]"
             aria-label="Mobile Quick Navigation"
           >
             {[
               { id: 'shop' as AppRoute, label: 'SHOP' },
-              { id: 'collections' as AppRoute, label: 'COLLECTIONS' },
-              { id: 'custom-order' as AppRoute, label: 'CUSTOM ORDERS' },
+              { id: 'collections' as AppRoute, label: 'CATALOG' },
+              { id: 'custom-order' as AppRoute, label: 'CUSTOM' },
+              { id: 'track' as AppRoute, label: 'TRACK' },
             ].map((item) => (
               <a
                 key={item.id}
                 href={routeToPath(item.id)}
                 onClick={(e) => handleLinkClick(e, item.id)}
-                className={`min-h-[44px] py-2.5 px-2 text-center font-sugo text-xs font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer truncate flex items-center justify-center ${
+                className={`min-h-[44px] py-2.5 px-1.5 text-center font-sugo text-[11px] sm:text-xs font-bold uppercase tracking-[0.07em] transition-colors cursor-pointer truncate flex items-center justify-center ${
                   route === item.id
                     ? 'bg-[#123D32] text-[#F2EEDB]'
                     : 'text-[#F2EEDB]/95'

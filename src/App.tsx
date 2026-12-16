@@ -110,6 +110,7 @@ function TheLastBenchApp() {
   const [shopSearch, setShopSearch] = useState<string>(parseSearchQueryFromLocation);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [customOrderProduct, setCustomOrderProduct] = useState<Product | null>(null);
+  const [customOrderCategory, setCustomOrderCategory] = useState<string>('Custom Hoodies');
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
 
@@ -174,7 +175,17 @@ function TheLastBenchApp() {
       setShopCategory('All');
       setShopSearch('');
     }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
+
+  const navigateToCustomOrder = useCallback(
+    (opts?: { product?: Product | null; category?: string }) => {
+      setCustomOrderProduct(opts?.product ?? null);
+      setCustomOrderCategory(opts?.category || opts?.product?.category || 'Custom Hoodies');
+      navigate('custom-order');
+    },
+    [navigate],
+  );
 
   const navigateWithCategory = useCallback((category: string) => {
     setShopCategory(category || 'All');
@@ -221,6 +232,7 @@ function TheLastBenchApp() {
           settings={settings}
           onNavigate={navigate}
           onSelectProduct={setSelectedProduct}
+          onOrderCategory={(cat) => navigateToCustomOrder({ category: cat })}
         />
       )}
 
@@ -230,7 +242,7 @@ function TheLastBenchApp() {
             categories={categories}
             loadingCatalog={loadingCatalog}
             onSelectCollectionCategory={navigateWithCategory}
-            onStartCustomOrder={() => navigate('custom-order')}
+            onStartCustomOrder={(cat) => navigateToCustomOrder({ category: cat })}
           />
         )}
 
@@ -242,21 +254,25 @@ function TheLastBenchApp() {
             initialCategory={shopCategory}
             initialSearch={shopSearch}
             onSelectProduct={setSelectedProduct}
-            onGoToCustomOrder={() => navigate('custom-order')}
+            onGoToCustomOrder={(cat) => navigateToCustomOrder({ category: cat })}
           />
         )}
 
         {route === 'custom-order' && (
-          <CustomOrderPage preselectedProduct={customOrderProduct} products={products} />
+          <CustomOrderPage
+            preselectedProduct={customOrderProduct}
+            preselectedCategory={customOrderCategory}
+            products={products}
+          />
         )}
 
         {route === 'schools' && <SchoolNetworkPage />}
 
         {route === 'ambassadors' && <AmbassadorPortalPage settings={settings} />}
 
-        {route === 'track' && <TrackOrderPage />}
+        {route === 'track' && <TrackOrderPage onNavigate={navigate} />}
 
-        {route === 'about' && <AboutPage />}
+        {route === 'about' && <AboutPage onNavigate={navigate} />}
 
         {route === 'contact' && <ContactPage settings={settings} />}
 
@@ -276,8 +292,7 @@ function TheLastBenchApp() {
             onSelectProduct={setSelectedProduct}
             onAddToCart={handleAddToCart}
             onRequestBulkQuote={(prod) => {
-              setCustomOrderProduct(prod);
-              navigate('custom-order');
+              navigateToCustomOrder({ product: prod, category: prod.category });
             }}
           />
         )}

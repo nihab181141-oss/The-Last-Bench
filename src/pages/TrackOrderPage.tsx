@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, PackageCheck, Search } from 'lucide-react';
+import { AppRoute } from '../components/Layout';
 import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
 import { useFirebase } from '../contexts/FirebaseContext';
+import { routeToPath } from '../lib/seo';
 import {
   fetchUserOrders,
   fetchUserQuotations,
@@ -10,7 +12,9 @@ import {
 } from '../services/firestoreService';
 import { Order, ORDER_STAGES, OrderTracking, Quotation } from '../types/domain';
 
-export const TrackOrderPage: React.FC = () => {
+export const TrackOrderPage: React.FC<{ onNavigate?: (route: AppRoute) => void }> = ({
+  onNavigate,
+}) => {
   const { user, authReady, signInWithGoogle } = useFirebase();
   const [referenceCode, setReferenceCode] = useState('');
   const [phoneLast4, setPhoneLast4] = useState('');
@@ -164,11 +168,67 @@ export const TrackOrderPage: React.FC = () => {
             )}
           </div>
         ) : (
-          <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 text-sm text-[#111111]/80">
-            No matching order record found for <span className="font-mono">{referenceCode}</span>{' '}
-            with that PIN. Please double-check your Order Reference and phone last 4 digits.
+          <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 text-sm text-[#111111]/80 space-y-3">
+            <p>
+              No matching order record found for <span className="font-mono">{referenceCode}</span>{' '}
+              with that PIN. Please double-check your Order Reference and phone last 4 digits.
+            </p>
+            {onNavigate && (
+              <a
+                href={routeToPath('contact')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('contact');
+                }}
+                className="inline-block font-sugo text-xs font-bold uppercase text-[#123D32] underline"
+              >
+                Need help finding your order? Contact Studio Desk →
+              </a>
+            )}
           </div>
         )
+      )}
+
+      {!searched && (
+        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-8 space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#123D32]">
+                PRODUCTION PIPELINE
+              </div>
+              <h2 className="font-bauhaus uppercase text-xl sm:text-2xl text-[#111111] mt-0.5">
+                9 STAGES FROM QUOTE TO DELIVERY
+              </h2>
+            </div>
+            {onNavigate && (
+              <a
+                href={routeToPath('custom-order')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('custom-order');
+                }}
+                className="font-sugo text-xs font-bold uppercase text-[#123D32] hover:underline self-start sm:self-auto"
+              >
+                Haven&apos;t ordered yet? Start a Quote →
+              </a>
+            )}
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2">
+            {ORDER_STAGES.map((stage, idx) => (
+              <div
+                key={stage}
+                className="p-2.5 rounded-xl border border-[#111111]/20 bg-[#F2EEDB] text-[11px]"
+              >
+                <div className="font-mono text-[10px] text-[#123D32] font-bold">
+                  0{idx + 1}
+                </div>
+                <div className="font-sugo font-bold text-[#111111] leading-tight mt-0.5">
+                  {stage}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       )}
 
       {/* Signed-in Customer History */}

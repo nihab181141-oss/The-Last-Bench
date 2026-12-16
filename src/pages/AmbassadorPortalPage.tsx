@@ -187,21 +187,54 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
           Checking ambassador session...
         </div>
       ) : !user ? (
-        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-8 max-w-2xl space-y-5">
-          <h2 className="font-bauhaus uppercase text-3xl text-[#111111]">
-            SIGN IN TO APPLY OR OPEN YOUR DASHBOARD
-          </h2>
-          <p className="text-sm text-[#111111]/80 leading-relaxed">
-            Use your Google account to submit an ambassador application, receive your unique
-            Ambassador ID &amp; Referral Code upon approval, and track verified commissions.
-          </p>
-          <button
-            type="button"
-            onClick={() => void signInWithGoogle()}
-            className="px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer"
-          >
-            SIGN IN WITH GOOGLE →
-          </button>
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              {
+                num: '01',
+                title: 'Sign In & Apply',
+                desc: 'Submit your campus details and batch/club role using your Google account.',
+              },
+              {
+                num: '02',
+                title: 'Get Approved & Code',
+                desc: 'Receive your personal Ambassador ID and shareable referral code.',
+              },
+              {
+                num: '03',
+                title: 'Refer & Earn',
+                desc: 'Log batch leads in your portal and earn commissions on verified paid orders.',
+              },
+            ].map((step) => (
+              <div
+                key={step.num}
+                className="rounded-2xl bg-[#FAF7EC] playful-card p-5 space-y-1.5"
+              >
+                <div className="font-mono text-xs font-bold text-[#123D32]">{step.num}</div>
+                <div className="font-sugo uppercase text-base font-bold text-[#111111]">
+                  {step.title}
+                </div>
+                <p className="text-xs text-[#111111]/75 leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-3xl bg-[#FAF7EC] playful-card p-8 max-w-2xl space-y-5">
+            <h2 className="font-bauhaus uppercase text-3xl text-[#111111]">
+              SIGN IN TO APPLY OR OPEN YOUR DASHBOARD
+            </h2>
+            <p className="text-sm text-[#111111]/80 leading-relaxed">
+              Use your Google account to submit an ambassador application, receive your unique
+              Ambassador ID &amp; Referral Code upon approval, and track verified commissions.
+            </p>
+            <button
+              type="button"
+              onClick={() => void signInWithGoogle()}
+              className="px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer"
+            >
+              SIGN IN WITH GOOGLE →
+            </button>
+          </div>
         </div>
       ) : !ambassadorProfile ? (
         settings.enableAmbassadorApplications ? (

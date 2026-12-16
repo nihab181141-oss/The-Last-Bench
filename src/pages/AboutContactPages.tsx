@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { AppRoute } from '../components/Layout';
 import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
 import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
-import { ABOUT_FAQ_ITEMS } from '../lib/seo';
+import { ABOUT_FAQ_ITEMS, routeToPath } from '../lib/seo';
 import { submitContactMessage } from '../services/firestoreService';
 import { SiteSettings } from '../types/domain';
 
-export const AboutPage: React.FC = () => {
+export const AboutPage: React.FC<{ onNavigate?: (route: AppRoute) => void }> = ({
+  onNavigate,
+}) => {
   return (
     <div className="pt-6 sm:pt-10 space-y-10">
       <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-10 lg:p-12 space-y-5">
@@ -192,6 +195,41 @@ export const AboutPage: React.FC = () => {
             </div>
           ))}
         </div>
+
+        {onNavigate && (
+          <div className="pt-2 flex flex-wrap gap-3">
+            <a
+              href={routeToPath('custom-order')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('custom-order');
+              }}
+              className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn inline-flex items-center"
+            >
+              START A CUSTOM ORDER →
+            </a>
+            <a
+              href={routeToPath('schools')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('schools');
+              }}
+              className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] text-[#111111] font-sugo text-xs font-bold uppercase tracking-[0.08em] playful-btn inline-flex items-center"
+            >
+              SCHOOL NETWORK →
+            </a>
+            <a
+              href={routeToPath('ambassadors')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('ambassadors');
+              }}
+              className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] text-[#111111] font-sugo text-xs font-bold uppercase tracking-[0.08em] playful-btn inline-flex items-center"
+            >
+              AMBASSADOR PROGRAM →
+            </a>
+          </div>
+        )}
       </section>
     </div>
   );
@@ -259,7 +297,12 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
                 <div className="font-sugo text-xs font-bold uppercase tracking-wider text-[#111111]">
                   EMAIL
                 </div>
-                <div className="text-[#111111]/80 mt-0.5 break-all">{settings.contactEmail}</div>
+                <a
+                  href={`mailto:${settings.contactEmail}`}
+                  className="text-[#123D32] font-medium hover:underline mt-0.5 block break-all"
+                >
+                  {settings.contactEmail}
+                </a>
               </div>
             </div>
 
@@ -321,6 +364,33 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <div className="font-sugo text-xs font-bold uppercase tracking-wider text-[#555555] mb-2">
+                  Quick Topic Select
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    'Batch Hoodie Quotation',
+                    'Fabric Swatch Request',
+                    'Custom Design Help',
+                    'School / Club Partnership',
+                    'Order Follow-Up',
+                  ].map((topic) => (
+                    <button
+                      key={topic}
+                      type="button"
+                      onClick={() => setSubject(topic)}
+                      className={`px-3 py-1.5 rounded-full text-xs font-sugo font-bold uppercase tracking-wider border-2 border-[#111111] transition-colors cursor-pointer ${
+                        subject === topic
+                          ? 'bg-[#123D32] text-[#F2EEDB]'
+                          : 'bg-[#F2EEDB] text-[#111111] hover:bg-[#E7E1CC]'
+                      }`}
+                    >
+                      {topic}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <input
                   type="text"

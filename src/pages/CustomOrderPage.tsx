@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Upload } from 'lucide-react';
 import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
 import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
@@ -8,11 +8,13 @@ import { Product, PRODUCT_CATEGORIES } from '../types/domain';
 
 interface CustomOrderPageProps {
   preselectedProduct?: Product | null;
+  preselectedCategory?: string;
   products: Product[];
 }
 
 export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
   preselectedProduct,
+  preselectedCategory,
   products,
 }) => {
   const { user } = useFirebase();
@@ -22,11 +24,20 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
   const [contactEmail, setContactEmail] = useState(user?.email || '');
   const [contactPhone, setContactPhone] = useState('');
   const [productCategory, setProductCategory] = useState(
-    preselectedProduct?.category || 'Custom Hoodies',
+    preselectedProduct?.category || preselectedCategory || 'Custom Hoodies',
   );
   const [preferredDesign, setPreferredDesign] = useState(
     preselectedProduct?.name || 'Custom Institutional Crest + Batch Year Back Print',
   );
+
+  useEffect(() => {
+    if (preselectedProduct) {
+      setProductCategory(preselectedProduct.category);
+      setPreferredDesign(preselectedProduct.name);
+    } else if (preselectedCategory) {
+      setProductCategory(preselectedCategory);
+    }
+  }, [preselectedProduct, preselectedCategory]);
   const [designService, setDesignService] = useState<
     'ready-made' | 'hire-designer' | 'existing-collection'
   >('hire-designer');
@@ -166,6 +177,29 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
           Our team reviews your requirements, provides a quotation, and runs quality inspection
           before delivery. Confirmed hoodie orders over 150 pieces include free professional design.
         </p>
+
+        {/* Quick 5-Step Process Overview */}
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-3">
+          {[
+            { num: '1', label: 'Share Idea & Refs' },
+            { num: '2', label: 'Pick Specs & Sizes' },
+            { num: '3', label: 'Get Studio Quote' },
+            { num: '4', label: 'Approve Production' },
+            { num: '5', label: 'QC & Delivery' },
+          ].map((step) => (
+            <div
+              key={step.num}
+              className="rounded-2xl border-2 border-[#111111]/20 bg-[#FAF7EC] px-3 py-2 flex items-center gap-2 text-xs"
+            >
+              <span className="w-5 h-5 rounded-full bg-[#123D32] text-[#F2EEDB] font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+                {step.num}
+              </span>
+              <span className="font-sugo font-bold uppercase text-[#111111] truncate">
+                {step.label}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
 
       {submittedRef ? (
@@ -303,10 +337,30 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                 </div>
               </div>
 
-              <label className="block text-xs font-semibold text-[#111111]/80 mb-2">
-                Estimated Size Distribution (Total:{' '}
-                <span className="font-mono font-bold text-[#123D32]">{totalSizeQty} units</span>)
-              </label>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <label className="block text-xs font-semibold text-[#111111]/80">
+                  Estimated Size Distribution (Total:{' '}
+                  <span className="font-mono font-bold text-[#123D32]">{totalSizeQty} units</span>)
+                </label>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {[
+                    { label: '25 pcs', dist: { XS: 2, S: 5, M: 8, L: 6, XL: 3, XXL: 1 } },
+                    { label: '50 pcs', dist: { XS: 5, S: 10, M: 15, L: 12, XL: 6, XXL: 2 } },
+                    { label: '100 pcs', dist: { XS: 8, S: 20, M: 30, L: 24, XL: 12, XXL: 6 } },
+                    { label: '160 pcs (Free Design)', dist: { XS: 12, S: 32, M: 48, L: 40, XL: 20, XXL: 8 } },
+                    { label: 'Clear', dist: { XS: 0, S: 0, M: 0, L: 0, XL: 0, XXL: 0 } },
+                  ].map((preset) => (
+                    <button
+                      key={preset.label}
+                      type="button"
+                      onClick={() => setSizes(preset.dist)}
+                      className="px-2.5 py-1 rounded-full border border-[#111111]/30 bg-[#F2EEDB] hover:bg-[#123D32] hover:text-[#F2EEDB] font-sugo text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                    >
+                      {preset.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
                 {Object.keys(sizes).map((sz) => (
                   <div key={sz} className="p-3 rounded-2xl border-2 border-[#111111]/20 bg-[#F2EEDB]">
@@ -618,6 +672,28 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                       ? 'Own Artwork'
                       : 'Included in Quote'}
                 </span>
+              </div>
+            </div>
+
+            <div className="rounded-2xl bg-white/10 p-3.5 space-y-1.5 text-xs">
+              <div className="font-sugo uppercase tracking-wider text-[#D6B99A] font-bold">
+                Quick Readiness Check
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#F2EEDB]/75">Institution &amp; Contact</span>
+                <span className="font-mono">
+                  {schoolName.trim() && contactName.trim() && contactPhone.trim()
+                    ? 'Ready'
+                    : 'Incomplete'}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#F2EEDB]/75">Sizes Allocated</span>
+                <span className="font-mono">{totalSizeQty > 0 ? `${totalSizeQty} pcs` : 'Add qty'}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#F2EEDB]/75">Target Delivery Date</span>
+                <span className="font-mono">{expectedDeliveryDate || 'Select date'}</span>
               </div>
             </div>
 

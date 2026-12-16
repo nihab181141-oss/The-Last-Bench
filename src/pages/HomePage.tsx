@@ -6,7 +6,7 @@ import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
 import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
 import { routeToPath } from '../lib/seo';
 import { submitReviewForModeration } from '../services/firestoreService';
-import { Product, Review, SiteSettings } from '../types/domain';
+import { Product, PRODUCT_CATEGORIES, Review, SiteSettings } from '../types/domain';
 
 interface HomePageProps {
   products: Product[];
@@ -15,6 +15,7 @@ interface HomePageProps {
   settings: SiteSettings;
   onNavigate: (route: AppRoute) => void;
   onSelectProduct: (product: Product) => void;
+  onOrderCategory: (category: string) => void;
 }
 
 const SWATCH_COLORS: Record<string, string> = {
@@ -42,6 +43,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   settings,
   onNavigate,
   onSelectProduct,
+  onOrderCategory,
 }) => {
   const [activeTab, setActiveTab] = useState<string>('All');
   const [showReviewForm, setShowReviewForm] = useState(false);
@@ -143,7 +145,88 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* =====================================================================
-          SECTION 01 — LIVE STOREFRONT MERCHANDISE (KAGE + KRISHA + SUGO)
+          QUICK GUIDE — FIND WHAT YOU NEED IN ONE CLICK
+      ===================================================================== */}
+      <section aria-label="Quick Visitor Guide" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {[
+          {
+            step: '01',
+            title: 'Custom Batch Order',
+            desc: 'Get a quote for school, college, club, or event apparel.',
+            route: 'custom-order' as AppRoute,
+            cta: 'Start Quote →',
+            highlight: true,
+          },
+          {
+            step: '02',
+            title: 'Shop & Bulk Tiers',
+            desc: 'Browse ready pieces and view batch tier discounts.',
+            route: 'shop' as AppRoute,
+            cta: 'Browse Store →',
+            highlight: false,
+          },
+          {
+            step: '03',
+            title: 'Track Your Order',
+            desc: 'Check live production, QC inspection & dispatch status.',
+            route: 'track' as AppRoute,
+            cta: 'Check Status →',
+            highlight: false,
+          },
+          {
+            step: '04',
+            title: 'Campus & Ambassadors',
+            desc: 'Onboard your institution or earn campus commissions.',
+            route: 'ambassadors' as AppRoute,
+            cta: 'Explore Program →',
+            highlight: false,
+          },
+        ].map((card) => (
+          <a
+            key={card.step}
+            href={routeToPath(card.route)}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(card.route);
+            }}
+            className={`rounded-2xl p-5 flex flex-col justify-between gap-3 playful-card cursor-pointer ${
+              card.highlight
+                ? 'bg-[#123D32] text-[#F2EEDB]'
+                : 'bg-[#FAF7EC] text-[#111111]'
+            }`}
+          >
+            <div className="space-y-1.5">
+              <div
+                className={`font-mono text-[11px] font-bold ${
+                  card.highlight ? 'text-[#D6B99A]' : 'text-[#123D32]'
+                }`}
+              >
+                {card.step}
+              </div>
+              <div className="font-sugo uppercase text-lg font-bold leading-tight">
+                {card.title}
+              </div>
+              <p
+                className={`text-xs leading-relaxed ${
+                  card.highlight ? 'text-[#F2EEDB]/85' : 'text-[#111111]/75'
+                }`}
+              >
+                {card.desc}
+              </p>
+            </div>
+            <div
+              className={`font-newmotor text-[11px] font-bold uppercase tracking-[0.08em] ${
+                card.highlight ? 'text-[#D6B99A]' : 'text-[#123D32]'
+              }`}
+            >
+              {card.cta}
+            </div>
+          </a>
+        ))}
+      </section>
+
+      {/* =====================================================================
+          SECTION 01 — LIVE STOREFRONT MERCHANDISE
       ===================================================================== */}
       <section className="border-t-2 border-[#111111]/20 pt-8 sm:pt-12 space-y-6 sm:space-y-7">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -443,11 +526,21 @@ export const HomePage: React.FC<HomePageProps> = ({
               ANY BATCH. ANY INSTITUTION.
             </h2>
             <p className="text-sm text-[#111111]/80 leading-relaxed">
-              From small student groups to large institutional runs across Bangladesh: Custom School
-              Hoodies, College Batch Hoodies, Oversized &amp; Regular T-Shirts, Custom College
-              Jackets, Sweatshirts, Farewell, Batch Reunion &amp; Club Merchandise crafted with
-              quality inspection.
+              Click any merchandise type below to jump straight into a custom order quotation for your
+              school, college, university, club, or batch:
             </p>
+            <div className="flex flex-wrap gap-2 pt-1">
+              {PRODUCT_CATEGORIES.map((category) => (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => onOrderCategory(category)}
+                  className="px-3.5 py-2 rounded-full border-2 border-[#111111] bg-[#F2EEDB] hover:bg-[#123D32] hover:text-[#F2EEDB] font-sugo text-xs font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer"
+                >
+                  {category} →
+                </button>
+              ))}
+            </div>
           </div>
 
           <a

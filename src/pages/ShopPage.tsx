@@ -12,7 +12,7 @@ interface ShopPageProps {
   initialCategory?: string;
   initialSearch?: string;
   onSelectProduct: (product: Product) => void;
-  onGoToCustomOrder: () => void;
+  onGoToCustomOrder: (category?: string) => void;
 }
 
 const SWATCH_COLORS: Record<string, string> = {
@@ -112,7 +112,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             href={routeToPath('custom-order')}
             onClick={(e) => {
               e.preventDefault();
-              onGoToCustomOrder();
+              onGoToCustomOrder(selectedCategory !== 'All' ? selectedCategory : undefined);
             }}
             className="min-h-[44px] px-6 py-2.5 rounded-full font-newmotor text-xs font-bold uppercase tracking-[0.08em] bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] playful-btn cursor-pointer whitespace-nowrap inline-flex items-center justify-center"
           >
@@ -160,41 +160,61 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           >
             ALL ({products.length})
           </button>
-          {PRODUCT_CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setSelectedCategory(cat)}
-              className={`min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.08em] whitespace-nowrap shrink-0 transition-all cursor-pointer border-2 border-[#111111] ${
-                selectedCategory === cat
-                  ? 'bg-[#111111] text-[#F2EEDB] shadow-[2px_2px_0px_#123D32]'
-                  : 'bg-[#FAF7EC] text-[#111111] hover:bg-[#E7E1CC]'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+          {PRODUCT_CATEGORIES.map((cat) => {
+            const count = products.filter((p) => p.category === cat).length;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.08em] whitespace-nowrap shrink-0 transition-all cursor-pointer border-2 border-[#111111] ${
+                  selectedCategory === cat
+                    ? 'bg-[#111111] text-[#F2EEDB] shadow-[2px_2px_0px_#123D32]'
+                    : 'bg-[#FAF7EC] text-[#111111] hover:bg-[#E7E1CC]'
+                }`}
+              >
+                {cat} ({count})
+              </button>
+            );
+          })}
         </div>
       )}
 
-      {/* Storefront Content: Loading / Empty State / Real Product Cards */}
+      {/* Storefront Content: Loading / Custom Order Hub / Real Product Cards */}
       {loadingCatalog ? (
         <div className="rounded-3xl bg-[#FAF7EC] playful-card p-8 text-sm font-sugo text-[#555555]">
           Loading storefront catalog...
         </div>
       ) : products.length === 0 ? (
-        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-8 sm:p-12 text-center space-y-4">
-          <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
-            LIVE STOREFRONT CATALOG
+        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-10 space-y-6">
+          <div className="text-center space-y-3">
+            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
+              CUSTOM MERCHANDISE STUDIO · READY FOR ORDERS
+            </div>
+            <h2 className="font-bauhaus uppercase text-2xl sm:text-4xl text-[#111111]">
+              PICK WHAT YOU WANT TO CREATE.
+            </h2>
+            <p className="text-sm text-[#111111]/80 max-w-2xl mx-auto leading-relaxed">
+              Ready-to-ship drops appear here once published. You can order any custom apparel
+              below right now—submit your own artwork, hire our designers (free on 150+ confirmed
+              hoodies), or adapt our studio styles.
+            </p>
           </div>
-          <h2 className="font-bauhaus uppercase text-2xl sm:text-4xl text-[#111111]">
-            NO PRODUCTS PUBLISHED YET.
-          </h2>
-          <p className="text-sm text-[#111111]/80 max-w-lg mx-auto leading-relaxed">
-            Storefront products uploaded by our administrators will appear here automatically. Need
-            custom batch apparel now? Request a tailored studio quote.
-          </p>
-          <div className="pt-2">
+
+          <div className="flex flex-wrap items-center justify-center gap-2.5 max-w-3xl mx-auto">
+            {PRODUCT_CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => onGoToCustomOrder(cat)}
+                className="px-4 py-2.5 rounded-full border-2 border-[#111111] bg-[#F2EEDB] hover:bg-[#123D32] hover:text-[#F2EEDB] font-sugo text-xs font-bold uppercase tracking-[0.07em] transition-colors cursor-pointer"
+              >
+                {cat} →
+              </button>
+            ))}
+          </div>
+
+          <div className="text-center pt-1">
             <a
               href={routeToPath('custom-order')}
               onClick={(e) => {
@@ -208,20 +228,36 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           </div>
         </div>
       ) : filtered.length === 0 ? (
-        <div className="p-10 sm:p-16 text-center rounded-3xl bg-[#FAF7EC] playful-card">
+        <div className="p-8 sm:p-14 text-center rounded-3xl bg-[#FAF7EC] playful-card space-y-4">
           <p className="font-atomic uppercase text-2xl sm:text-3xl text-[#111111]">
-            NO MATCHING MERCHANDISE FOUND.
+            NO READY ITEMS IN THIS FILTER YET.
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              setSelectedCategory('All');
-              setSearchQuery('');
-            }}
-            className="mt-4 min-h-[44px] px-6 py-3 rounded-full bg-[#111111] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-wider playful-btn cursor-pointer"
-          >
-            RESET FILTERS
-          </button>
+          <p className="text-sm text-[#111111]/75 max-w-md mx-auto">
+            We still make custom {selectedCategory === 'All' ? 'merchandise' : selectedCategory} on
+            request for your school, college, or batch.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCategory('All');
+                setSearchQuery('');
+              }}
+              className="min-h-[44px] px-6 py-3 rounded-full bg-[#111111] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-wider playful-btn cursor-pointer"
+            >
+              SHOW ALL PRODUCTS
+            </button>
+            <a
+              href={routeToPath('custom-order')}
+              onClick={(e) => {
+                e.preventDefault();
+                onGoToCustomOrder(selectedCategory !== 'All' ? selectedCategory : undefined);
+              }}
+              className="min-h-[44px] px-6 py-3 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-wider playful-btn cursor-pointer inline-flex items-center"
+            >
+              ORDER CUSTOM {selectedCategory === 'All' ? 'APPAREL' : selectedCategory.toUpperCase()} →
+            </a>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
