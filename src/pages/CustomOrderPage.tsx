@@ -171,7 +171,7 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
       {submittedRef ? (
         <div className="rounded-3xl bg-[#FAF7EC] playful-card p-8 sm:p-10 max-w-2xl space-y-5">
           <TlbDeskLockupSvg className="w-36 h-auto text-[#123D32]" />
-          <div className="flex items-center gap-2.5 text-[#123D32] font-kage uppercase text-2xl">
+          <div className="flex items-center gap-2.5 text-[#123D32] font-bauhaus uppercase text-2xl">
             <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
             <span>Quotation Request Received</span>
           </div>
@@ -198,7 +198,7 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
             className="lg:col-span-8 rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-9 space-y-8"
           >
             <div>
-              <h2 className="font-kage text-xl sm:text-2xl uppercase text-[#111111] mb-4 pb-2 border-b-2 border-[#111111]/15">
+              <h2 className="font-bauhaus text-xl sm:text-2xl uppercase text-[#111111] mb-4 pb-2 border-b-2 border-[#111111]/15">
                 01. INSTITUTION &amp; ORGANIZER DETAILS
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -269,7 +269,7 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
             </div>
 
             <div>
-              <h2 className="font-krisha text-xl sm:text-2xl uppercase font-bold text-[#111111] mb-4 pb-2 border-b-2 border-[#111111]/15">
+              <h2 className="font-bauhaus text-xl sm:text-2xl uppercase text-[#111111] mb-4 pb-2 border-b-2 border-[#111111]/15">
                 02. MERCHANDISE CATEGORY &amp; SIZE DISTRIBUTION
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
@@ -330,7 +330,7 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
             </div>
 
             <div className="space-y-4">
-              <h2 className="font-kage text-xl sm:text-2xl uppercase text-[#111111] pb-2 border-b-2 border-[#111111]/15">
+              <h2 className="font-bauhaus text-xl sm:text-2xl uppercase text-[#111111] pb-2 border-b-2 border-[#111111]/15">
                 03. DESIGN SERVICES, FABRIC &amp; CUSTOMIZATION
               </h2>
 
@@ -368,7 +368,7 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                           : 'border-[#111111]/20 bg-white text-[#111111] hover:border-[#111111]'
                       }`}
                     >
-                      <div className="font-krisha uppercase text-sm font-bold">{opt.title}</div>
+                      <div className="font-sugo uppercase text-sm font-bold">{opt.title}</div>
                       <div
                         className={`text-xs mt-0.5 ${
                           designService === opt.id ? 'text-[#D6B99A]' : 'text-[#555555]'
@@ -575,7 +575,7 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
               <div className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#D6B99A]">
                 LIVE BATCH SUMMARY
               </div>
-              <h3 className="font-bauhaus uppercase text-3xl mt-1.5">{productCategory}</h3>
+              <h2 className="font-bauhaus uppercase text-3xl mt-1.5">{productCategory}</h2>
             </div>
 
             <div className="space-y-3 text-sm border-y border-white/20 py-5">

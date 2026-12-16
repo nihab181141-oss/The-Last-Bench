@@ -4,6 +4,7 @@ import { AppRoute } from '../components/Layout';
 import { ResilientImage } from '../components/ResilientImage';
 import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
 import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
+import { routeToPath } from '../lib/seo';
 import { submitReviewForModeration } from '../services/firestoreService';
 import { Product, Review, SiteSettings } from '../types/domain';
 
@@ -78,10 +79,10 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="space-y-8 sm:space-y-10 pt-2 sm:pt-3">
       {/* =====================================================================
-          HERO SECTION — Editorial Left Copy + Right Campaign Models (54% Desktop)
+          HERO SECTION
       ===================================================================== */}
       <section className="py-3 sm:py-5 md:py-6 px-1 sm:px-3 lg:px-4 flex items-center">
-        <div className="w-full grid grid-cols-1 md:grid-cols-[minmax(0,47%)_minmax(0,53%)] lg:grid-cols-[minmax(0,46%)_minmax(0,54%)] gap-5 lg:gap-6 items-center">
+        <div className="w-full max-w-4xl">
           <div className="min-w-0 text-center md:text-left flex flex-col items-center md:items-start space-y-3.5 sm:space-y-4 lg:space-y-5">
             <div className="inline-flex items-center justify-center md:justify-start gap-3 text-[#123D32]">
               <TlbStackedCrestSvg className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 text-[#123D32]" />
@@ -101,27 +102,33 @@ export const HomePage: React.FC<HomePageProps> = ({
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base lg:text-lg text-[#111111]/85 leading-[1.6] max-w-xl font-medium">
+            <p className="text-sm sm:text-base lg:text-lg text-[#111111]/85 leading-[1.6] max-w-2xl font-medium">
               {settings.heroSubheadline ||
-                'Helping schools, colleges, universities, medical colleges, engineering institutions, student communities, and organizations turn their ideas into high-quality custom apparel.'}
+                'THE LAST BENCH is a student lifestyle and custom merchandise brand in Bangladesh helping schools, colleges, universities, medical and engineering institutions, and student clubs create batch hoodies, varsity jackets, and custom apparel.'}
             </p>
 
-            <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row lg:flex-wrap xl:flex-nowrap items-stretch sm:items-center md:items-stretch lg:items-center justify-center md:justify-start gap-3 w-full sm:w-auto md:w-full lg:w-auto">
-              <button
-                type="button"
-                onClick={() => onNavigate('custom-order')}
-                className="w-full sm:w-auto md:w-full lg:w-auto min-h-[48px] sm:min-h-[52px] py-3.5 px-6 xl:px-7 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-3 playful-btn cursor-pointer whitespace-nowrap"
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3 w-full sm:w-auto">
+              <a
+                href={routeToPath('custom-order')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('custom-order');
+                }}
+                className="w-full sm:w-auto min-h-[48px] sm:min-h-[52px] py-3.5 px-6 xl:px-7 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-3 playful-btn cursor-pointer whitespace-nowrap"
               >
                 <span>START CUSTOM ORDER</span>
                 <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('shop')}
-                className="w-full sm:w-auto md:w-full lg:w-auto min-h-[48px] sm:min-h-[52px] py-3.5 px-6 xl:px-7 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] text-[#111111] font-sugo text-sm sm:text-base font-bold uppercase tracking-[0.1em] inline-flex items-center justify-center gap-2 playful-btn cursor-pointer whitespace-nowrap"
+              </a>
+              <a
+                href={routeToPath('shop')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('shop');
+                }}
+                className="w-full sm:w-auto min-h-[48px] sm:min-h-[52px] py-3.5 px-6 xl:px-7 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] text-[#111111] font-sugo text-sm sm:text-base font-bold uppercase tracking-[0.1em] inline-flex items-center justify-center gap-2 playful-btn cursor-pointer whitespace-nowrap"
               >
                 <span>BROWSE STORE</span>
-              </button>
+              </a>
             </div>
 
             <div className="pt-3.5 border-t-2 border-[#111111]/15 w-full max-w-xl flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#111111]/70">
@@ -131,17 +138,6 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span aria-hidden="true">·</span>
               <span>Free Design on 150+ Hoodies</span>
             </div>
-          </div>
-
-          <div className="min-w-0 w-full flex items-end justify-center self-end">
-            <img
-              src="/assets/tlb-hero-models.png"
-              alt="THE LAST BENCH campaign models wearing a black hoodie and oversized cream batch t-shirt"
-              className="w-full h-auto max-h-[380px] sm:max-h-[440px] md:max-h-[460px] lg:max-h-[540px] object-contain object-bottom block select-none"
-              style={{ objectFit: 'contain', objectPosition: 'center bottom' }}
-              loading="eager"
-              decoding="async"
-            />
           </div>
         </div>
       </section>
@@ -164,13 +160,16 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {products.length > 0 && (
-            <button
-              type="button"
-              onClick={() => onNavigate('shop')}
-              className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] playful-btn cursor-pointer self-start lg:self-auto whitespace-nowrap"
+            <a
+              href={routeToPath('shop')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('shop');
+              }}
+              className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] playful-btn cursor-pointer self-start lg:self-auto whitespace-nowrap inline-flex items-center"
             >
               SHOP ALL ({products.length}) →
-            </button>
+            </a>
           )}
         </div>
 
@@ -189,17 +188,20 @@ export const HomePage: React.FC<HomePageProps> = ({
               </h3>
               <p className="text-sm text-[#111111]/80 leading-relaxed">
                 Ready-to-ship storefront items will appear here once published. You can place a
-                custom merchandise order for hoodies, oversized or regular t-shirts, varsity
-                jackets, sweatshirts, batch apparel, or club and event kits anytime.
+                custom merchandise order for school batch hoodies, college hoodies, oversized or
+                regular t-shirts, varsity jackets, sweatshirts, or club and farewell apparel anytime.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('custom-order')}
-              className="min-h-[48px] px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer whitespace-nowrap shrink-0 self-start md:self-auto"
+            <a
+              href={routeToPath('custom-order')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('custom-order');
+              }}
+              className="min-h-[48px] px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer whitespace-nowrap shrink-0 self-start md:self-auto inline-flex items-center justify-center"
             >
               START CUSTOM ORDER →
-            </button>
+            </a>
           </div>
         ) : (
           <>
@@ -223,7 +225,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-              {displayedProducts.map((product) => {
+              {displayedProducts.map((product, idx) => {
                 const maxDiscount = product.bulkTiers.reduce(
                   (max, t) => Math.max(max, t.discountPercent),
                   0,
@@ -240,7 +242,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                       >
                         <ResilientImage
                           src={product.imageUrl}
-                          alt={product.name}
+                          alt={`${product.name} — ${product.category} by THE LAST BENCH Bangladesh`}
+                          priority={idx < 3}
                           className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                         />
                         {maxDiscount > 0 && (
@@ -271,7 +274,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                           <button
                             type="button"
                             onClick={() => onSelectProduct(product)}
-                            className="text-left font-krisha text-lg sm:text-xl uppercase font-bold text-[#111111] group-hover:text-[#123D32] transition-colors cursor-pointer min-w-0 truncate"
+                            className="text-left font-sugo text-lg sm:text-xl uppercase font-bold text-[#111111] group-hover:text-[#123D32] transition-colors cursor-pointer min-w-0 truncate"
                           >
                             {product.name}
                           </button>
@@ -350,13 +353,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
                 ))}
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('about')}
-                className="min-h-[44px] px-6 py-3 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] playful-btn cursor-pointer"
+              <a
+                href={routeToPath('about')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('about');
+                }}
+                className="min-h-[44px] px-6 py-3 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] playful-btn cursor-pointer inline-flex items-center"
               >
                 EXPLORE OUR QUALITY &amp; STORY →
-              </button>
+              </a>
             </div>
           </div>
 
@@ -384,7 +390,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     key={opt.title}
                     className="rounded-2xl border-2 border-[#111111]/20 bg-[#F2EEDB] p-4 space-y-1"
                   >
-                    <div className="font-krisha uppercase text-sm font-bold text-[#111111]">
+                    <div className="font-sugo uppercase text-sm font-bold text-[#111111]">
                       {opt.title}
                     </div>
                     <p className="text-xs text-[#555555] leading-relaxed">{opt.desc}</p>
@@ -406,13 +412,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                   provided free of charge with no separate designer fee.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => onNavigate('custom-order')}
-                className="min-h-[42px] px-5 py-2.5 rounded-full bg-[#123D32] hover:bg-[#195243] text-[#F2EEDB] font-newmotor text-[11px] font-bold uppercase tracking-[0.08em] border border-[#D6B99A]/40 cursor-pointer self-start whitespace-nowrap"
+              <a
+                href={routeToPath('custom-order')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('custom-order');
+                }}
+                className="min-h-[42px] px-5 py-2.5 rounded-full bg-[#123D32] hover:bg-[#195243] text-[#F2EEDB] font-newmotor text-[11px] font-bold uppercase tracking-[0.08em] border border-[#D6B99A]/40 cursor-pointer self-start whitespace-nowrap inline-flex items-center"
               >
                 REQUEST A QUOTATION →
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -434,20 +443,24 @@ export const HomePage: React.FC<HomePageProps> = ({
               ANY BATCH. ANY INSTITUTION.
             </h2>
             <p className="text-sm text-[#111111]/80 leading-relaxed">
-              From small student batches to large institutional orders: Custom Hoodies, Oversized
-              &amp; Regular T-Shirts, Varsity Jackets, Sweatshirts, Departmental Hoodies, Farewell,
-              Graduation, Club &amp; Event Merchandise crafted with quality fabrics and inspection.
+              From small student groups to large institutional runs across Bangladesh: Custom School
+              Hoodies, College Batch Hoodies, Oversized &amp; Regular T-Shirts, Custom College
+              Jackets, Sweatshirts, Farewell, Batch Reunion &amp; Club Merchandise crafted with
+              quality inspection.
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('custom-order')}
+          <a
+            href={routeToPath('custom-order')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('custom-order');
+            }}
             className="w-full min-h-[50px] py-4 px-6 sm:px-7 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] flex items-center justify-between playful-btn cursor-pointer"
           >
             <span>START YOUR CUSTOM ORDER</span>
             <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </button>
+          </a>
         </div>
 
         <div className="rounded-3xl bg-[#E7E1CC] playful-card p-6 sm:p-10 flex flex-col justify-between gap-7">
@@ -456,7 +469,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               04 / OUR AMBASSADOR PROGRAM
             </div>
             <h2
-              className="font-krisha uppercase text-[#111111] leading-[0.96]"
+              className="font-bauhaus uppercase text-[#111111] leading-[0.96]"
               style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.5rem)' }}
             >
               REPRESENT YOUR INSTITUTION.
@@ -471,14 +484,17 @@ export const HomePage: React.FC<HomePageProps> = ({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('ambassadors')}
+          <a
+            href={routeToPath('ambassadors')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('ambassadors');
+            }}
             className="w-full min-h-[50px] py-4 px-6 sm:px-7 rounded-full bg-[#111111] hover:bg-[#123D32] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] flex items-center justify-between playful-btn cursor-pointer"
           >
             <span>JOIN THE NETWORK</span>
             <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-          </button>
+          </a>
         </div>
       </section>
 
@@ -514,7 +530,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="font-mono text-xs text-[#123D32]">{'★'.repeat(r.rating)}</div>
                 <p className="text-sm text-[#111111]/85 leading-relaxed">“{r.quote}”</p>
                 <div className="pt-1">
-                  <div className="font-krisha text-sm uppercase font-bold text-[#111111]">
+                  <div className="font-sugo text-sm uppercase font-bold text-[#111111]">
                     {r.authorName}
                   </div>
                   <div className="font-sugo text-xs text-[#555555]">{r.roleSchool}</div>
@@ -593,20 +609,26 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full lg:w-auto">
-          <button
-            type="button"
-            onClick={() => onNavigate('custom-order')}
-            className="min-h-[48px] px-6 sm:px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#195243] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] border-2 border-[#D6B99A]/40 transition-colors cursor-pointer whitespace-nowrap text-center"
+          <a
+            href={routeToPath('custom-order')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('custom-order');
+            }}
+            className="min-h-[48px] px-6 sm:px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#195243] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] border-2 border-[#D6B99A]/40 transition-colors cursor-pointer whitespace-nowrap text-center inline-flex items-center justify-center"
           >
             START YOUR CUSTOM ORDER →
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('shop')}
-            className="min-h-[48px] px-6 sm:px-7 py-3.5 rounded-full border-2 border-[#F2EEDB]/50 hover:bg-[#F2EEDB] hover:text-[#111111] text-[#F2EEDB] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] transition-colors cursor-pointer whitespace-nowrap text-center"
+          </a>
+          <a
+            href={routeToPath('shop')}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('shop');
+            }}
+            className="min-h-[48px] px-6 sm:px-7 py-3.5 rounded-full border-2 border-[#F2EEDB]/50 hover:bg-[#F2EEDB] hover:text-[#111111] text-[#F2EEDB] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] transition-colors cursor-pointer whitespace-nowrap text-center inline-flex items-center justify-center"
           >
             BROWSE STORE
-          </button>
+          </a>
         </div>
       </section>
     </div>

@@ -162,7 +162,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                         : 'bg-[#F2EEDB] text-[#111111] border-[#111111]/25 hover:border-[#111111]'
                     }`}
                   >
-                    <div className="font-krisha text-sm font-bold tabular-nums">
+                    <div className="font-sugo text-sm font-bold tabular-nums">
                       {tier.minQty}+ pcs
                     </div>
                     <div className="text-[11px] font-semibold tabular-nums mt-0.5">
@@ -179,7 +179,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             <div>
               <h2
                 id="pdp-modal-title"
-                className="font-kage uppercase text-2xl sm:text-3xl text-[#111111] leading-[0.98]"
+                className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#111111] leading-[0.98]"
               >
                 {product.name}
               </h2>
@@ -264,7 +264,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             {/* Customization */}
             <div className="pt-4 border-t-2 border-[#111111]/12 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="font-krisha text-sm font-bold uppercase tracking-[0.08em] text-[#111111]">
+                <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.08em] text-[#111111]">
                   Customization Specs
                 </h3>
                 <span className="text-[11px] font-mono text-[#555555]">
@@ -409,7 +409,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     />
                   </div>
                   <div className="min-w-0">
-                    <div className="font-krisha font-bold text-sm uppercase text-[#111111] truncate">
+                    <div className="font-sugo font-bold text-sm uppercase text-[#111111] truncate">
                       {rel.name}
                     </div>
                     <div className="font-mono text-xs text-[#123D32]">

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
 import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
+import { ABOUT_FAQ_ITEMS } from '../lib/seo';
 import { submitContactMessage } from '../services/firestoreService';
 import { SiteSettings } from '../types/domain';
 
@@ -14,7 +15,7 @@ export const AboutPage: React.FC = () => {
           CUSTOM MERCHANDISE FOR EVERY INSTITUTION
         </span>
         <h1
-          className="font-kage uppercase text-[#111111] leading-[0.94] text-balance max-w-4xl"
+          className="font-bauhaus uppercase text-[#111111] leading-[0.94] text-balance max-w-4xl"
           style={{ fontSize: 'clamp(2.3rem, 5.2vw, 4.4rem)' }}
         >
           ACCESSIBLE CUSTOM{' '}
@@ -24,14 +25,14 @@ export const AboutPage: React.FC = () => {
         </h1>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2">
           <p className="text-sm sm:text-base text-[#111111]/85 leading-relaxed font-medium">
-            THE LAST BENCH is a student-focused custom merchandise brand that helps schools,
-            colleges, universities, medical colleges, engineering institutions, student communities,
-            and organizations create their own customized apparel and merchandise.
+            THE LAST BENCH is a student lifestyle and custom merchandise brand in Bangladesh that
+            helps schools, colleges, universities, medical colleges, engineering institutions,
+            student communities, and organizations create customized apparel and keepsakes.
           </p>
           <p className="text-sm sm:text-base text-[#111111]/80 leading-relaxed">
             Our goal is to make high-quality, customized institutional merchandise accessible to
-            everyone—from a small student batch to large institutional orders, turning your
-            creative ideas into garments built to represent pride and identity.
+            everyone—from school batch hoodies, college farewell hoodies, and custom varsity jackets
+            to batch reunion merchandise built to represent pride and identity.
           </p>
         </div>
       </div>
@@ -42,7 +43,7 @@ export const AboutPage: React.FC = () => {
           <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
             WHAT WE DO
           </div>
-          <h2 className="font-kage uppercase text-2xl sm:text-3xl text-[#111111]">
+          <h2 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#111111]">
             CUSTOM MERCHANDISE BUILT AROUND YOUR IDEA
           </h2>
           <p className="text-sm text-[#111111]/80 leading-relaxed">
@@ -78,7 +79,7 @@ export const AboutPage: React.FC = () => {
             <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
               WHO CAN ORDER?
             </div>
-            <h2 className="font-krisha uppercase text-2xl sm:text-3xl font-bold text-[#111111]">
+            <h2 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#111111]">
               ANYONE CAN APPROACH THE LAST BENCH.
             </h2>
             <p className="text-sm text-[#111111]/80 leading-relaxed">
@@ -124,7 +125,7 @@ export const AboutPage: React.FC = () => {
               className="rounded-2xl border-2 border-[#111111]/20 bg-[#F2EEDB] p-5 space-y-1.5"
             >
               <span className="font-mono text-xs font-bold text-[#123D32]">{pillar.num}</span>
-              <h3 className="font-krisha uppercase text-lg font-bold text-[#111111]">
+              <h3 className="font-sugo uppercase text-lg font-bold text-[#111111]">
                 {pillar.title}
               </h3>
               <p className="text-xs text-[#555555] leading-relaxed">{pillar.desc}</p>
@@ -137,7 +138,7 @@ export const AboutPage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
         <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-7 space-y-2.5">
           <span className="font-atomic text-lg text-[#123D32]">01</span>
-          <h2 className="font-krisha uppercase text-xl font-bold text-[#111111]">
+          <h2 className="font-sugo uppercase text-xl font-bold text-[#111111]">
             FLEXIBLE DESIGN SERVICES
           </h2>
           <p className="text-sm text-[#555555] leading-relaxed">
@@ -147,7 +148,7 @@ export const AboutPage: React.FC = () => {
         </div>
         <div className="rounded-3xl bg-[#E7E1CC] playful-card p-6 sm:p-7 space-y-2.5">
           <span className="font-atomic text-lg text-[#123D32]">02</span>
-          <h2 className="font-krisha uppercase text-xl font-bold text-[#111111]">
+          <h2 className="font-sugo uppercase text-xl font-bold text-[#111111]">
             AMBASSADOR PROGRAM
           </h2>
           <p className="text-sm text-[#555555] leading-relaxed">
@@ -157,15 +158,41 @@ export const AboutPage: React.FC = () => {
         </div>
         <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-7 space-y-2.5">
           <span className="font-atomic text-lg text-[#123D32]">03</span>
-          <h2 className="font-krisha uppercase text-xl font-bold text-[#111111]">
+          <h2 className="font-sugo uppercase text-xl font-bold text-[#111111]">
             OUR NATIONWIDE VISION
           </h2>
           <p className="text-sm text-[#555555] leading-relaxed">
-            Building a trusted nationwide custom merchandise brand where any institution or
-            community can turn creative ideas into lasting products.
+            Building a trusted nationwide student clothing brand in Bangladesh where any institution
+            or community can turn creative ideas into lasting products.
           </p>
         </div>
       </div>
+
+      {/* Frequently Asked Questions (aligned with FAQPage JSON-LD) */}
+      <section className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-10 space-y-6">
+        <div className="space-y-2">
+          <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
+            FREQUENTLY ASKED QUESTIONS
+          </div>
+          <h2 className="font-bauhaus uppercase text-2xl sm:text-4xl text-[#111111]">
+            ORDERING, DESIGN &amp; QUALITY ANSWERS
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {ABOUT_FAQ_ITEMS.map((item) => (
+            <div
+              key={item.question}
+              className="rounded-2xl border-2 border-[#111111]/20 bg-[#F2EEDB] p-5 space-y-2"
+            >
+              <h3 className="font-sugo uppercase text-base sm:text-lg font-bold text-[#111111]">
+                {item.question}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#111111]/80 leading-relaxed">{item.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };
@@ -250,7 +277,7 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
                     href={`https://wa.me/${cleanWhatsapp}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-block mt-1 font-krisha text-xs uppercase font-bold text-[#123D32] underline"
+                    className="inline-block mt-1 font-sugo text-xs uppercase font-bold text-[#123D32] underline"
                   >
                     Message on WhatsApp →
                   </a>
@@ -277,7 +304,7 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
         <div className="lg:col-span-7 rounded-3xl bg-[#FAF7EC] playful-card p-5 sm:p-8">
           {sent ? (
             <div className="space-y-4 py-6">
-              <div className="flex items-center gap-2 text-[#123D32] font-kage uppercase text-2xl">
+              <div className="flex items-center gap-2 text-[#123D32] font-bauhaus uppercase text-2xl">
                 <CheckCircle2 className="w-5 h-5" />
                 <span>Message Received</span>
               </div>

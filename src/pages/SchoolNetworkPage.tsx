@@ -126,7 +126,7 @@ export const SchoolNetworkPage: React.FC = () => {
               <div className="w-11 h-11 rounded-2xl border-2 border-[#111111] bg-[#F2EEDB] flex items-center justify-center shadow-[2px_2px_0px_#111111]">
                 <Icon className="w-5 h-5 text-[#123D32]" aria-hidden="true" />
               </div>
-              <h2 className="font-krisha uppercase text-lg font-bold text-[#111111]">
+              <h2 className="font-sugo uppercase text-lg font-bold text-[#111111]">
                 {item.title}
               </h2>
               <p className="text-xs text-[#555555] leading-relaxed">{item.desc}</p>
@@ -138,7 +138,7 @@ export const SchoolNetworkPage: React.FC = () => {
       {/* Live Registered Partner Directory (Real Firestore Records Only) */}
       <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-8 space-y-5">
         <div>
-          <h2 className="font-kage uppercase text-2xl sm:text-3xl text-[#111111]">
+          <h2 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#111111]">
             ACTIVE SCHOOL NETWORK DIRECTORY
           </h2>
           <p className="text-xs text-[#555555] mt-1">
@@ -163,7 +163,7 @@ export const SchoolNetworkPage: React.FC = () => {
                 <div className="font-sugo text-xs font-bold text-[#123D32] uppercase tracking-wider">
                   {sch.institutionType}
                 </div>
-                <div className="font-krisha uppercase text-lg font-bold text-[#111111] mt-1">
+                <div className="font-sugo uppercase text-lg font-bold text-[#111111] mt-1">
                   {sch.name}
                 </div>
                 <div className="text-xs text-[#555555] mt-1">
@@ -178,7 +178,7 @@ export const SchoolNetworkPage: React.FC = () => {
       {/* Partnership Inquiry Form */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div className="lg:col-span-5 space-y-4">
-          <h2 className="font-kage uppercase text-3xl sm:text-4xl text-[#111111] leading-[0.96]">
+          <h2 className="font-bauhaus uppercase text-3xl sm:text-4xl text-[#111111] leading-[0.96]">
             APPLY FOR SCHOOL NETWORK PARTNERSHIP
           </h2>
           <p className="text-sm text-[#111111]/75 leading-relaxed">
@@ -195,7 +195,7 @@ export const SchoolNetworkPage: React.FC = () => {
         <div className="lg:col-span-7 rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-8">
           {submitted ? (
             <div className="space-y-4 py-4">
-              <div className="flex items-center gap-2 text-[#123D32] font-kage uppercase text-2xl">
+              <div className="flex items-center gap-2 text-[#123D32] font-bauhaus uppercase text-2xl">
                 <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
                 <span>Partnership Inquiry Submitted</span>
               </div>

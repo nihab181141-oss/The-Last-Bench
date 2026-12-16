@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useFirebase } from '../contexts/FirebaseContext';
+import { routeToPath, SeoRouteId } from '../lib/seo';
 import { SiteSettings } from '../types/domain';
 import { TlbBenchLogoSvg } from './TlbBenchLogoSvg';
 import { TlbDeskLockupSvg } from './TlbDeskLockupSvg';
@@ -21,7 +22,7 @@ export type AppRoute =
   | 'admin';
 
 interface LayoutProps {
-  route: AppRoute;
+  route: SeoRouteId;
   onNavigate: (route: AppRoute) => void;
   cartCount: number;
   onOpenCart: () => void;
@@ -72,6 +73,12 @@ export const Layout: React.FC<LayoutProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, target: AppRoute) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    handleNav(target);
+  };
+
   return (
     /* Thick Black Outer Website Frame — Flush at viewport edge */
     <div className="min-h-screen w-full border-[5px] sm:border-[10px] border-[#000000] paper-texture text-[#111111] flex flex-col">
@@ -80,9 +87,9 @@ export const Layout: React.FC<LayoutProps> = ({
         {/* Top Slim Sticky Utility Bar */}
         <div className="sticky top-0 z-40 bg-[#F2EEDB]/95 backdrop-blur-sm border-b-2 border-[#111111]/25 mb-2 sm:mb-3 flex items-center justify-between gap-2 py-1.5 px-1.5 sm:px-2 text-[11px] font-sugo font-bold uppercase tracking-[0.08em]">
           <div className="flex items-center gap-3 sm:gap-5 min-w-0">
-            <button
-              type="button"
-              onClick={() => handleNav('home')}
+            <a
+              href={routeToPath('home')}
+              onClick={(e) => handleLinkClick(e, 'home')}
               className="min-h-[36px] inline-flex items-center gap-2 font-bold text-[#111111] hover:text-[#123D32] transition-colors cursor-pointer min-w-0"
             >
               <TlbStackedCrestSvg className="w-6 h-6 shrink-0 text-[#123D32]" />
@@ -93,10 +100,10 @@ export const Layout: React.FC<LayoutProps> = ({
                   · MADE FOR EVERY MEMORY
                 </span>
               </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNav('schools')}
+            </a>
+            <a
+              href={routeToPath('schools')}
+              onClick={(e) => handleLinkClick(e, 'schools')}
               className={`hidden md:inline-block whitespace-nowrap transition-colors cursor-pointer ${
                 route === 'schools'
                   ? 'text-[#123D32] font-bold underline underline-offset-4'
@@ -104,10 +111,10 @@ export const Layout: React.FC<LayoutProps> = ({
               }`}
             >
               SCHOOLS
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNav('ambassadors')}
+            </a>
+            <a
+              href={routeToPath('ambassadors')}
+              onClick={(e) => handleLinkClick(e, 'ambassadors')}
               className={`hidden md:inline-block whitespace-nowrap transition-colors cursor-pointer ${
                 route === 'ambassadors'
                   ? 'text-[#123D32] font-bold underline underline-offset-4'
@@ -115,13 +122,13 @@ export const Layout: React.FC<LayoutProps> = ({
               }`}
             >
               AMBASSADORS
-            </button>
+            </a>
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-            <button
-              type="button"
-              onClick={() => handleNav('track')}
+            <a
+              href={routeToPath('track')}
+              onClick={(e) => handleLinkClick(e, 'track')}
               className={`hidden sm:inline-block whitespace-nowrap px-3 py-1.5 rounded-full transition-colors cursor-pointer ${
                 route === 'track'
                   ? 'bg-[#111111] text-[#F2EEDB]'
@@ -129,12 +136,13 @@ export const Layout: React.FC<LayoutProps> = ({
               }`}
             >
               TRACK ORDER
-            </button>
+            </a>
 
             {isAdmin && (
-              <button
-                type="button"
-                onClick={() => handleNav('admin')}
+              <a
+                href={routeToPath('admin')}
+                rel="nofollow"
+                onClick={(e) => handleLinkClick(e, 'admin')}
                 className={`hidden md:inline-block whitespace-nowrap px-3 py-1.5 rounded-full border-2 border-[#111111]/35 transition-colors cursor-pointer ${
                   route === 'admin'
                     ? 'bg-[#111111] text-[#F2EEDB]'
@@ -142,7 +150,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 }`}
               >
                 ADMIN
-              </button>
+              </a>
             )}
 
             {user ? (
@@ -180,9 +188,9 @@ export const Layout: React.FC<LayoutProps> = ({
         <header className="space-y-2.5">
           {/* Giant Black-Framed Masthead Block */}
           <div className="ink-texture text-[#F2EEDB] rounded-2xl sm:rounded-3xl min-h-[140px] sm:min-h-[210px] md:min-h-[270px] lg:min-h-[330px] px-3.5 sm:px-7 md:px-10 lg:px-12 py-6 sm:py-9 md:py-11 lg:py-12 shadow-sm flex items-center justify-between gap-2.5 sm:gap-5 md:gap-7">
-            <button
-              type="button"
-              onClick={() => handleNav('home')}
+            <a
+              href={routeToPath('home')}
+              onClick={(e) => handleLinkClick(e, 'home')}
               className="flex-1 min-w-0 flex items-center gap-2 sm:gap-4 md:gap-6 text-left cursor-pointer group focus-visible:outline-none"
               aria-label="THE LAST BENCH Home"
             >
@@ -194,7 +202,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 preserveAspectRatio="none"
                 className="flex-1 min-w-0 w-full h-[52px] sm:h-[96px] md:h-[132px] lg:h-[176px] xl:h-[224px] block text-[#F2EEDB] group-hover:text-[#D6B99A] transition-colors select-none"
               />
-            </button>
+            </a>
 
             <button
               type="button"
@@ -212,18 +220,18 @@ export const Layout: React.FC<LayoutProps> = ({
             aria-label="Primary Navigation"
           >
             {primaryNav.map((item) => (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => handleNav(item.id)}
-                className={`min-h-[48px] py-3 px-3 text-center font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap ${
+                href={routeToPath(item.id)}
+                onClick={(e) => handleLinkClick(e, item.id)}
+                className={`min-h-[48px] py-3 px-3 text-center font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap flex items-center justify-center ${
                   route === item.id
                     ? 'bg-[#123D32] text-[#F2EEDB]'
                     : 'text-[#F2EEDB]/95 hover:bg-[#F2EEDB] hover:text-[#111111]'
                 }`}
               >
                 {item.label}
-              </button>
+              </a>
             ))}
           </nav>
 
@@ -237,18 +245,18 @@ export const Layout: React.FC<LayoutProps> = ({
               { id: 'collections' as AppRoute, label: 'COLLECTIONS' },
               { id: 'custom-order' as AppRoute, label: 'CUSTOM ORDERS' },
             ].map((item) => (
-              <button
+              <a
                 key={item.id}
-                type="button"
-                onClick={() => handleNav(item.id)}
-                className={`min-h-[44px] py-2.5 px-2 text-center font-sugo text-xs font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer truncate ${
+                href={routeToPath(item.id)}
+                onClick={(e) => handleLinkClick(e, item.id)}
+                className={`min-h-[44px] py-2.5 px-2 text-center font-sugo text-xs font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer truncate flex items-center justify-center ${
                   route === item.id
                     ? 'bg-[#123D32] text-[#F2EEDB]'
                     : 'text-[#F2EEDB]/95'
                 }`}
               >
                 {item.label}
-              </button>
+              </a>
             ))}
           </nav>
         </header>
@@ -288,30 +296,31 @@ export const Layout: React.FC<LayoutProps> = ({
 
                   <nav className="p-4 space-y-1.5" aria-label="Full Site Navigation">
                     {allNav.map((item) => (
-                      <button
+                      <a
                         key={item.id}
-                        type="button"
-                        onClick={() => handleNav(item.id)}
-                        className={`w-full min-h-[44px] text-left px-4 py-2.5 rounded-2xl font-sans text-base sm:text-lg font-bold uppercase tracking-[0.05em] transition-colors cursor-pointer ${
+                        href={routeToPath(item.id)}
+                        rel={item.id === 'admin' ? 'nofollow' : undefined}
+                        onClick={(e) => handleLinkClick(e, item.id)}
+                        className={`w-full min-h-[44px] text-left px-4 py-2.5 rounded-2xl font-sans text-base sm:text-lg font-bold uppercase tracking-[0.05em] transition-colors cursor-pointer flex items-center ${
                           route === item.id
                             ? 'bg-[#123D32] text-[#F2EEDB]'
                             : 'text-[#111111] hover:bg-[#111111]/10'
                         }`}
                       >
                         {item.label}
-                      </button>
+                      </a>
                     ))}
                   </nav>
                 </div>
 
                 <div className="p-4 sm:p-5 border-t-2 border-[#111111]/20 space-y-2.5 bg-[#FAF7EC]">
-                  <button
-                    type="button"
-                    onClick={() => handleNav('custom-order')}
-                    className="w-full min-h-[44px] py-3 px-5 rounded-full bg-[#123D32] hover:bg-[#0D2E25] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer"
+                  <a
+                    href={routeToPath('custom-order')}
+                    onClick={(e) => handleLinkClick(e, 'custom-order')}
+                    className="w-full min-h-[44px] py-3 px-5 rounded-full bg-[#123D32] hover:bg-[#0D2E25] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer flex items-center justify-center"
                   >
                     START YOUR CUSTOM ORDER →
-                  </button>
+                  </a>
                   {user ? (
                     <button
                       type="button"
@@ -350,25 +359,26 @@ export const Layout: React.FC<LayoutProps> = ({
         <div className="max-w-[1440px] mx-auto px-5 sm:px-10 md:px-14 pt-10 sm:pt-14 pb-8 space-y-10">
           <div className="grid grid-cols-2 md:grid-cols-12 gap-8 lg:gap-10">
             <div className="col-span-2 md:col-span-5 space-y-3">
-              <button
-                type="button"
-                onClick={() => handleNav('home')}
+              <a
+                href={routeToPath('home')}
+                onClick={(e) => handleLinkClick(e, 'home')}
                 aria-label="THE LAST BENCH Home"
                 className="block text-left cursor-pointer group"
               >
                 <TlbDeskLockupSvg className="w-44 sm:w-56 h-auto text-[#F2EEDB] group-hover:text-[#D6B99A] transition-colors" />
-              </button>
+              </a>
               <p className="font-ethnocentric text-[11px] uppercase tracking-[0.12em] text-[#D6B99A]">
                 MADE FOR EVERY MEMORY.
               </p>
               <p className="text-sm text-[#F2EEDB]/80 leading-relaxed max-w-sm">
-                Student lifestyle apparel and custom batch merchandise crafted in Dhaka for
-                graduating classes, school clubs, and campus crews across Bangladesh.
+                Student lifestyle apparel and custom institutional merchandise crafted in Bangladesh
+                for schools, colleges, universities, medical and engineering institutions, clubs,
+                and campus crews.
               </p>
             </div>
 
             <div className="col-span-1 md:col-span-2 space-y-2.5">
-              <h3 className="font-kage text-base uppercase tracking-[0.06em] text-[#D6B99A]">
+              <h3 className="font-sugo text-base font-bold uppercase tracking-[0.06em] text-[#D6B99A]">
                 Navigation
               </h3>
               <div className="space-y-1">
@@ -378,20 +388,20 @@ export const Layout: React.FC<LayoutProps> = ({
                   { id: 'collections' as AppRoute, label: 'Collections' },
                   { id: 'custom-order' as AppRoute, label: 'Custom Orders' },
                 ].map((link) => (
-                  <button
+                  <a
                     key={link.id}
-                    type="button"
-                    onClick={() => handleNav(link.id)}
+                    href={routeToPath(link.id)}
+                    onClick={(e) => handleLinkClick(e, link.id)}
                     className="block py-1 font-sugo text-sm tracking-[0.04em] text-[#F2EEDB]/85 hover:text-[#D6B99A] transition-colors cursor-pointer text-left"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
 
             <div className="col-span-1 md:col-span-2 space-y-2.5">
-              <h3 className="font-kage text-base uppercase tracking-[0.06em] text-[#D6B99A]">
+              <h3 className="font-sugo text-base font-bold uppercase tracking-[0.06em] text-[#D6B99A]">
                 Network
               </h3>
               <div className="space-y-1">
@@ -401,20 +411,20 @@ export const Layout: React.FC<LayoutProps> = ({
                   { id: 'track' as AppRoute, label: 'Track Order' },
                   { id: 'contact' as AppRoute, label: 'Contact' },
                 ].map((link) => (
-                  <button
+                  <a
                     key={link.id}
-                    type="button"
-                    onClick={() => handleNav(link.id)}
+                    href={routeToPath(link.id)}
+                    onClick={(e) => handleLinkClick(e, link.id)}
                     className="block py-1 font-sugo text-sm tracking-[0.04em] text-[#F2EEDB]/85 hover:text-[#D6B99A] transition-colors cursor-pointer text-left"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
 
             <div className="col-span-2 md:col-span-3 space-y-3 text-sm">
-              <h3 className="font-kage text-base uppercase tracking-[0.06em] text-[#D6B99A]">
+              <h3 className="font-sugo text-base font-bold uppercase tracking-[0.06em] text-[#D6B99A]">
                 Studio Desk
               </h3>
               <div className="space-y-1 text-[#F2EEDB]/80">
@@ -424,13 +434,13 @@ export const Layout: React.FC<LayoutProps> = ({
                 )}
                 <p className="text-xs text-[#F2EEDB]/60">Dhaka, Bangladesh</p>
               </div>
-              <button
-                type="button"
-                onClick={() => handleNav('custom-order')}
-                className="mt-2 w-full min-h-[44px] py-3 px-5 rounded-full bg-[#123D32] hover:bg-[#195243] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] border-2 border-[#D6B99A]/40 transition-colors cursor-pointer"
+              <a
+                href={routeToPath('custom-order')}
+                onClick={(e) => handleLinkClick(e, 'custom-order')}
+                className="mt-2 w-full min-h-[44px] py-3 px-5 rounded-full bg-[#123D32] hover:bg-[#195243] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] border-2 border-[#D6B99A]/40 transition-colors cursor-pointer flex items-center justify-center"
               >
                 START YOUR CUSTOM ORDER →
-              </button>
+              </a>
             </div>
           </div>
 

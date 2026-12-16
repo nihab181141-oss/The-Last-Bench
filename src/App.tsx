@@ -3,6 +3,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppRoute, Layout } from './components/Layout';
 import { FirebaseProvider } from './contexts/FirebaseContext';
 import { DEFAULT_SITE_SETTINGS } from './data/foundingCatalog';
+import { applyRouteSeo, routeToPath, SeoRouteId } from './lib/seo';
 import { HomePage } from './pages/HomePage';
 import {
   fetchActiveCampaigns,
@@ -47,6 +48,9 @@ const ContactPage = lazy(() =>
 const AdminDashboardPage = lazy(() =>
   import('./pages/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage })),
 );
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
+);
 const ProductModal = lazy(() =>
   import('./components/ProductModal').then((m) => ({ default: m.ProductModal })),
 );
@@ -67,11 +71,22 @@ const VALID_ROUTES: AppRoute[] = [
   'admin',
 ];
 
-function parseRouteFromLocation(): AppRoute {
+function parseRouteFromLocation(): SeoRouteId {
   const hash = window.location.hash.replace('#', '').trim() as AppRoute;
-  if (VALID_ROUTES.includes(hash)) return hash;
-  const pathRoute = window.location.pathname.replace(/^\/+|\/+$/g, '') as AppRoute;
-  return VALID_ROUTES.includes(pathRoute) ? pathRoute : 'home';
+  if (hash && VALID_ROUTES.includes(hash)) {
+    return hash;
+  }
+  const cleanPath = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  if (!cleanPath || cleanPath === 'home') return 'home';
+  if (VALID_ROUTES.includes(cleanPath as AppRoute)) {
+    return cleanPath as AppRoute;
+  }
+  return 'not-found';
+}
+
+function parseSearchQueryFromLocation(): string {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('q') || '';
 }
 
 function RouteFallback() {
@@ -83,7 +98,7 @@ function RouteFallback() {
 }
 
 function TheLastBenchApp() {
-  const [route, setRoute] = useState<AppRoute>(parseRouteFromLocation);
+  const [route, setRoute] = useState<SeoRouteId>(parseRouteFromLocation);
   const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<CategoryRecord[]>([]);
@@ -92,6 +107,7 @@ function TheLastBenchApp() {
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
 
   const [shopCategory, setShopCategory] = useState<string>('All');
+  const [shopSearch, setShopSearch] = useState<string>(parseSearchQueryFromLocation);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [customOrderProduct, setCustomOrderProduct] = useState<Product | null>(null);
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -124,23 +140,46 @@ function TheLastBenchApp() {
     void loadStorefront();
   }, [loadStorefront]);
 
+  // Normalize legacy hash URLs (e.g. /#shop -> /shop) and sync popstate/hashchange
   useEffect(() => {
-    const onHashChange = () => setRoute(parseRouteFromLocation());
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    const hash = window.location.hash.replace('#', '').trim() as AppRoute;
+    if (hash && VALID_ROUTES.includes(hash)) {
+      window.history.replaceState(null, '', routeToPath(hash));
+    }
+
+    const syncFromLocation = () => {
+      setRoute(parseRouteFromLocation());
+      setShopSearch(parseSearchQueryFromLocation());
+    };
+    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncFromLocation);
+      window.removeEventListener('hashchange', syncFromLocation);
+    };
   }, []);
 
+  // Update document title, meta tags, canonical URL, OpenGraph, Twitter Card, and JSON-LD
+  useEffect(() => {
+    applyRouteSeo({ route, settings, selectedProduct });
+  }, [route, settings, selectedProduct]);
+
   const navigate = useCallback((next: AppRoute) => {
-    window.location.hash = next;
+    const targetPath = routeToPath(next);
+    if (window.location.pathname !== targetPath || window.location.search || window.location.hash) {
+      window.history.pushState(null, '', targetPath);
+    }
     setRoute(next);
     if (next === 'shop') {
       setShopCategory('All');
+      setShopSearch('');
     }
   }, []);
 
   const navigateWithCategory = useCallback((category: string) => {
     setShopCategory(category || 'All');
-    window.location.hash = 'shop';
+    setShopSearch('');
+    window.history.pushState(null, '', routeToPath('shop'));
     setRoute('shop');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
@@ -201,6 +240,7 @@ function TheLastBenchApp() {
             loadingCatalog={loadingCatalog}
             campaigns={campaigns}
             initialCategory={shopCategory}
+            initialSearch={shopSearch}
             onSelectProduct={setSelectedProduct}
             onGoToCustomOrder={() => navigate('custom-order')}
           />
@@ -223,6 +263,8 @@ function TheLastBenchApp() {
         {route === 'admin' && (
           <AdminDashboardPage settings={settings} onRefreshStorefront={loadStorefront} />
         )}
+
+        {route === 'not-found' && <NotFoundPage onNavigate={navigate} />}
 
         {selectedProduct && (
           <ProductModal

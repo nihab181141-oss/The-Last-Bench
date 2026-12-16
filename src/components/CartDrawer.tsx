@@ -182,7 +182,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           {confirmedOrder ? (
             <div className="rounded-3xl bg-[#F2EEDB] playful-card p-6 space-y-4">
               <TlbDeskLockupSvg className="w-36 h-auto text-[#123D32]" />
-              <div className="flex items-center gap-2 text-[#123D32] font-kage uppercase text-2xl">
+              <div className="flex items-center gap-2 text-[#123D32] font-bauhaus uppercase text-2xl">
                 <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
                 <span>Order Reservation Logged</span>
               </div>
@@ -247,7 +247,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-krisha font-bold uppercase text-base text-[#111111] truncate">
+                        <h3 className="font-sugo font-bold uppercase text-base text-[#111111] truncate">
                           {item.productName}
                         </h3>
                         <button

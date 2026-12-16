@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { ResilientImage } from '../components/ResilientImage';
 import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
+import { routeToPath } from '../lib/seo';
 import { Campaign, Product, PRODUCT_CATEGORIES } from '../types/domain';
 
 interface ShopPageProps {
@@ -9,6 +10,7 @@ interface ShopPageProps {
   loadingCatalog?: boolean;
   campaigns: Campaign[];
   initialCategory?: string;
+  initialSearch?: string;
   onSelectProduct: (product: Product) => void;
   onGoToCustomOrder: () => void;
 }
@@ -36,15 +38,20 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   loadingCatalog = false,
   campaigns,
   initialCategory = 'All',
+  initialSearch = '',
   onSelectProduct,
   onGoToCustomOrder,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
 
   useEffect(() => {
     setSelectedCategory(initialCategory || 'All');
   }, [initialCategory]);
+
+  useEffect(() => {
+    setSearchQuery(initialSearch || '');
+  }, [initialSearch]);
 
   const filtered = useMemo(() => {
     return products.filter((p) => {
@@ -79,8 +86,8 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             </span>
           </h1>
           <p className="text-sm sm:text-base text-[#111111]/80 max-w-2xl font-medium">
-            Configure single orders or unlock bulk tier savings for graduating batches, clubs, and
-            school events.
+            Shop student merchandise in Bangladesh: configure single orders or unlock bulk tiers for
+            school batch hoodies, custom college jackets, oversized tees, and farewell apparel.
           </p>
         </div>
 
@@ -93,6 +100,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               />
               <input
                 type="search"
+                aria-label="Search student merchandise products"
                 placeholder="Search products..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -100,13 +108,16 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               />
             </div>
           )}
-          <button
-            type="button"
-            onClick={onGoToCustomOrder}
-            className="min-h-[44px] px-6 py-2.5 rounded-full font-newmotor text-xs font-bold uppercase tracking-[0.08em] bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] playful-btn cursor-pointer whitespace-nowrap"
+          <a
+            href={routeToPath('custom-order')}
+            onClick={(e) => {
+              e.preventDefault();
+              onGoToCustomOrder();
+            }}
+            className="min-h-[44px] px-6 py-2.5 rounded-full font-newmotor text-xs font-bold uppercase tracking-[0.08em] bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] playful-btn cursor-pointer whitespace-nowrap inline-flex items-center justify-center"
           >
             BULK QUOTE →
-          </button>
+          </a>
         </div>
       </div>
 
@@ -122,7 +133,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                 <div className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#D6B99A]">
                   {camp.season}
                 </div>
-                <div className="font-kage uppercase text-2xl sm:text-3xl mt-1.5">{camp.title}</div>
+                <div className="font-bauhaus uppercase text-2xl sm:text-3xl mt-1.5">{camp.title}</div>
                 <p className="text-xs text-[#F2EEDB]/80 mt-1">{camp.description}</p>
               </div>
               {camp.discountNote && (
@@ -176,7 +187,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
             LIVE STOREFRONT CATALOG
           </div>
-          <h2 className="font-kage uppercase text-2xl sm:text-4xl text-[#111111]">
+          <h2 className="font-bauhaus uppercase text-2xl sm:text-4xl text-[#111111]">
             NO PRODUCTS PUBLISHED YET.
           </h2>
           <p className="text-sm text-[#111111]/80 max-w-lg mx-auto leading-relaxed">
@@ -184,13 +195,16 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             custom batch apparel now? Request a tailored studio quote.
           </p>
           <div className="pt-2">
-            <button
-              type="button"
-              onClick={onGoToCustomOrder}
-              className="min-h-[48px] px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer whitespace-nowrap"
+            <a
+              href={routeToPath('custom-order')}
+              onClick={(e) => {
+                e.preventDefault();
+                onGoToCustomOrder();
+              }}
+              className="min-h-[48px] px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer whitespace-nowrap inline-flex items-center justify-center"
             >
               START CUSTOM BATCH QUOTE →
-            </button>
+            </a>
           </div>
         </div>
       ) : filtered.length === 0 ? (
@@ -211,7 +225,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-          {filtered.map((product) => {
+          {filtered.map((product, idx) => {
             const maxDiscount = product.bulkTiers.reduce(
               (max, t) => Math.max(max, t.discountPercent),
               0,
@@ -228,7 +242,8 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   >
                     <ResilientImage
                       src={product.imageUrl}
-                      alt={product.name}
+                      alt={`${product.name} — ${product.category} by THE LAST BENCH Bangladesh`}
+                      priority={idx < 3}
                       className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                     />
                     {maxDiscount > 0 && (
@@ -259,7 +274,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                       <button
                         type="button"
                         onClick={() => onSelectProduct(product)}
-                        className="text-left font-krisha text-lg sm:text-xl uppercase font-bold text-[#111111] group-hover:text-[#123D32] transition-colors cursor-pointer min-w-0 truncate"
+                        className="text-left font-sugo text-lg sm:text-xl uppercase font-bold text-[#111111] group-hover:text-[#123D32] transition-colors cursor-pointer min-w-0 truncate"
                       >
                         {product.name}
                       </button>

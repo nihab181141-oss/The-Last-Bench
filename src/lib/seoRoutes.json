@@ -1,0 +1,14 @@
+{
+  "defaultOrigin": "https://thelastbenchbd.vercel.app",
+  "publicRoutes": [
+    { "id": "home", "path": "/", "changefreq": "weekly", "priority": "1.0" },
+    { "id": "shop", "path": "/shop", "changefreq": "daily", "priority": "0.9" },
+    { "id": "collections", "path": "/collections", "changefreq": "weekly", "priority": "0.8" },
+    { "id": "custom-order", "path": "/custom-order", "changefreq": "weekly", "priority": "0.9" },
+    { "id": "schools", "path": "/schools", "changefreq": "weekly", "priority": "0.8" },
+    { "id": "ambassadors", "path": "/ambassadors", "changefreq": "weekly", "priority": "0.8" },
+    { "id": "about", "path": "/about", "changefreq": "monthly", "priority": "0.7" },
+    { "id": "contact", "path": "/contact", "changefreq": "monthly", "priority": "0.7" },
+    { "id": "track", "path": "/track", "changefreq": "monthly", "priority": "0.6" }
+  ]
+}

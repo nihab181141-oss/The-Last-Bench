@@ -118,7 +118,7 @@ export const TrackOrderPage: React.FC = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b-2 border-[#111111]/15">
               <div>
                 <div className="font-mono text-xs text-[#555555]">{tracking.referenceCode}</div>
-                <h2 className="font-kage uppercase text-2xl sm:text-3xl text-[#111111] mt-0.5">
+                <h2 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#111111] mt-0.5">
                   {tracking.schoolName}
                 </h2>
                 <p className="text-xs text-[#111111]/80 mt-1">
@@ -176,7 +176,7 @@ export const TrackOrderPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <PackageCheck className="w-5 h-5 text-[#123D32]" aria-hidden="true" />
-            <h2 className="font-krisha uppercase text-xl font-bold text-[#111111]">
+            <h2 className="font-sugo uppercase text-xl font-bold text-[#111111]">
               YOUR ACCOUNT ORDERS &amp; QUOTATIONS
             </h2>
           </div>

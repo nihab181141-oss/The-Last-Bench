@@ -142,7 +142,7 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
             </span>
           </div>
           <h1
-            className="font-kage uppercase text-[#111111] leading-[0.94]"
+            className="font-bauhaus uppercase text-[#111111] leading-[0.94]"
             style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4.4rem)' }}
           >
             REPRESENT{' '}
@@ -383,7 +383,7 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
           {ambassadorProfile.status === 'approved' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="lg:col-span-5 rounded-3xl bg-[#FAF7EC] playful-card p-6 space-y-4">
-                <h3 className="font-krisha uppercase text-xl font-bold text-[#111111]">
+                <h3 className="font-sugo uppercase text-xl font-bold text-[#111111]">
                   SUBMIT BULK ORDER LEAD
                 </h3>
                 <p className="text-xs text-[#555555]">
@@ -456,7 +456,7 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
 
               <div className="lg:col-span-7 space-y-6">
                 <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6">
-                  <h3 className="font-krisha uppercase text-lg font-bold text-[#111111] mb-3">
+                  <h3 className="font-sugo uppercase text-lg font-bold text-[#111111] mb-3">
                     AMBASSADOR ANNOUNCEMENTS
                   </h3>
                   {announcements.length === 0 ? (
@@ -480,7 +480,7 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                 </div>
 
                 <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6">
-                  <h3 className="font-krisha uppercase text-lg font-bold text-[#111111] mb-3">
+                  <h3 className="font-sugo uppercase text-lg font-bold text-[#111111] mb-3">
                     REFERRAL &amp; LEAD HISTORY
                   </h3>
                   {loadingPortal ? (
@@ -526,7 +526,7 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                 </div>
 
                 <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6">
-                  <h3 className="font-krisha uppercase text-lg font-bold text-[#111111] mb-3">
+                  <h3 className="font-sugo uppercase text-lg font-bold text-[#111111] mb-3">
                     ADMIN-VERIFIED COMMISSION LEDGER
                   </h3>
                   {commissions.length === 0 ? (
@@ -572,7 +572,7 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                 <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6">
                   <div className="flex items-center gap-2 mb-3">
                     <Award className="w-4 h-4 text-[#123D32]" aria-hidden="true" />
-                    <h3 className="font-krisha uppercase text-lg font-bold text-[#111111]">
+                    <h3 className="font-sugo uppercase text-lg font-bold text-[#111111]">
                       AMBASSADOR PERFORMANCE LEADERBOARD
                     </h3>
                   </div>

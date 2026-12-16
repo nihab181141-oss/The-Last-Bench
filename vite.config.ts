@@ -12,11 +12,10 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Copies src/assets into dist/ and generates up-to-date sitemap.xml & robots.txt
+      // from src/lib/seoRoutes.json on every production build.
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'copy-unbundled-src-assets-and-seo',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
@@ -27,6 +26,34 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+
+          const routesPath = path.resolve(rootDir, 'src/lib/seoRoutes.json');
+          if (fs.existsSync(distDir) && fs.existsSync(routesPath)) {
+            const seoConfig = JSON.parse(fs.readFileSync(routesPath, 'utf-8')) as {
+              defaultOrigin: string;
+              publicRoutes: Array<{
+                id: string;
+                path: string;
+                changefreq: string;
+                priority: string;
+              }>;
+            };
+            const origin = (
+              process.env.VITE_SITE_URL?.trim() || seoConfig.defaultOrigin
+            ).replace(/\/+$/, '');
+            const today = new Date().toISOString().slice(0, 10);
+            const urlsXml = seoConfig.publicRoutes
+              .map(
+                (r) =>
+                  `  <url>\n    <loc>${origin}${r.path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`,
+              )
+              .join('\n');
+            const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlsXml}\n</urlset>\n`;
+            fs.writeFileSync(path.resolve(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+
+            const robotsTxt = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin/\n\nUser-agent: Googlebot\nAllow: /\nDisallow: /admin\nDisallow: /admin/\n\nUser-agent: Bingbot\nAllow: /\nDisallow: /admin\nDisallow: /admin/\n\nSitemap: ${origin}/sitemap.xml\n`;
+            fs.writeFileSync(path.resolve(distDir, 'robots.txt'), robotsTxt, 'utf-8');
           }
         },
       },

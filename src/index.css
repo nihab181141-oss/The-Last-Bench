@@ -6,8 +6,6 @@
     --font-atomic: 'Atomic Beers', 'Bagel Fat One', 'Bauhaus 93', sans-serif;
     --font-newmotor: 'New MOTOR', 'Sugo', sans-serif;
     --font-ethnocentric: 'Ethnocentric Rg', 'Bauhaus 93', sans-serif;
-    --font-kage: 'KAGE_DEMO_FONT', 'Kage', Georgia, serif;
-    --font-krisha: 'Krisha', 'Sugo', sans-serif;
     --font-sugo: 'Sugo', 'Sugo Pro Display', 'Sugo Pro Classic', sans-serif;
     --font-display: var(--font-bauhaus);
     --font-heading: var(--font-sugo);
@@ -65,18 +63,6 @@
     font-family: var(--font-ethnocentric);
     font-weight: 700;
     letter-spacing: 0.07em;
-  }
-
-  .font-kage {
-    font-family: var(--font-kage);
-    font-weight: 900;
-    letter-spacing: -0.015em;
-  }
-
-  .font-krisha {
-    font-family: var(--font-krisha);
-    font-weight: 700;
-    letter-spacing: 0.02em;
   }
 
   .font-sugo {
