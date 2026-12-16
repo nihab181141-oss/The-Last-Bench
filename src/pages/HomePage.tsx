@@ -78,57 +78,70 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="space-y-12 sm:space-y-16 pt-5 sm:pt-8">
       {/* =====================================================================
-          HERO SECTION — Bold, Playful Centered Bauhaus + Atomic Beers Stage
+          HERO SECTION — Editorial Left Copy + Right Campaign Models (54% Desktop)
       ===================================================================== */}
-      <section className="py-12 sm:py-20 md:py-28 lg:py-36 px-2 sm:px-6 lg:px-10 min-h-[420px] sm:min-h-[520px] lg:min-h-[600px] flex items-center justify-center text-center">
-        <div className="w-full max-w-4xl mx-auto flex flex-col items-center space-y-5 sm:space-y-7">
-          <div className="inline-flex items-center justify-center gap-3.5 sm:gap-4 text-[#123D32]">
-            <TlbStackedCrestSvg className="w-12 h-12 sm:w-16 sm:h-16 shrink-0 text-[#123D32]" />
-            <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
-              THE LAST BENCH · OFFICIAL STORE
-            </span>
+      <section className="py-8 sm:py-12 md:py-14 lg:py-16 px-2 sm:px-4 lg:px-6 min-h-[420px] sm:min-h-[500px] lg:min-h-[580px] flex items-center">
+        <div className="w-full grid grid-cols-1 md:grid-cols-[minmax(0,47%)_minmax(0,53%)] lg:grid-cols-[minmax(0,46%)_minmax(0,54%)] gap-8 md:gap-6 lg:gap-10 items-center">
+          <div className="min-w-0 text-center md:text-left flex flex-col items-center md:items-start space-y-5 sm:space-y-6 lg:space-y-7">
+            <div className="inline-flex items-center justify-center md:justify-start gap-3.5 sm:gap-4 text-[#123D32]">
+              <TlbStackedCrestSvg className="w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 shrink-0 text-[#123D32]" />
+              <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
+                THE LAST BENCH · OFFICIAL STORE
+              </span>
+            </div>
+
+            <h1
+              className="font-bauhaus uppercase text-[#111111] leading-[0.9] tracking-[-0.02em] text-balance"
+              style={{ fontSize: 'clamp(2.4rem, 5vw, 5.6rem)' }}
+            >
+              SCHOOL DAYS.
+              <br />
+              <span className="font-atomic text-[#123D32] inline-block -rotate-1 origin-center md:origin-left">
+                FOREVER.
+              </span>
+            </h1>
+
+            <p className="text-base sm:text-lg lg:text-xl text-[#111111]/85 leading-[1.7] max-w-xl font-medium">
+              {settings.heroSubheadline ||
+                'From the last bench to lifelong memories. Discover custom merchandise crafted for your batch, your crew, and every unforgettable moment.'}
+            </p>
+
+            <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row lg:flex-wrap xl:flex-nowrap items-stretch sm:items-center md:items-stretch lg:items-center justify-center md:justify-start gap-3.5 w-full sm:w-auto md:w-full lg:w-auto">
+              <button
+                type="button"
+                onClick={() => onNavigate('custom-order')}
+                className="w-full sm:w-auto md:w-full lg:w-auto min-h-[54px] sm:min-h-[58px] py-4 px-6 xl:px-8 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-3 playful-btn cursor-pointer whitespace-nowrap"
+              >
+                <span>START CUSTOM ORDER</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('shop')}
+                className="w-full sm:w-auto md:w-full lg:w-auto min-h-[54px] sm:min-h-[58px] py-4 px-6 xl:px-8 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] text-[#111111] font-sugo text-sm sm:text-base font-bold uppercase tracking-[0.1em] inline-flex items-center justify-center gap-2 playful-btn cursor-pointer whitespace-nowrap"
+              >
+                <span>BROWSE STORE</span>
+              </button>
+            </div>
+
+            <div className="pt-5 border-t-2 border-[#111111]/15 w-full max-w-xl flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#111111]/70">
+              <span>Heavyweight Fleece</span>
+              <span aria-hidden="true">·</span>
+              <span>Custom School Crests</span>
+              <span aria-hidden="true">·</span>
+              <span>Bangladesh Delivery</span>
+            </div>
           </div>
 
-          <h1
-            className="font-bauhaus uppercase text-[#111111] leading-[0.9] tracking-[-0.02em] text-balance"
-            style={{ fontSize: 'clamp(3.3rem, 8.2vw, 7.2rem)' }}
-          >
-            SCHOOL DAYS.
-            <br />
-            <span className="font-atomic text-[#123D32] inline-block -rotate-1 origin-center">
-              FOREVER.
-            </span>
-          </h1>
-
-          <p className="text-base sm:text-lg lg:text-xl text-[#111111]/85 leading-[1.7] max-w-xl mx-auto font-medium">
-            {settings.heroSubheadline ||
-              'From the last bench to lifelong memories. Discover custom merchandise crafted for your batch, your crew, and every unforgettable moment.'}
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={() => onNavigate('custom-order')}
-              className="w-full sm:w-auto min-h-[54px] sm:min-h-[58px] py-4 px-8 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-3 playful-btn cursor-pointer whitespace-nowrap"
-            >
-              <span>START CUSTOM ORDER</span>
-              <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('shop')}
-              className="w-full sm:w-auto min-h-[54px] sm:min-h-[58px] py-4 px-8 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] text-[#111111] font-sugo text-sm sm:text-base font-bold uppercase tracking-[0.1em] inline-flex items-center justify-center gap-2 playful-btn cursor-pointer whitespace-nowrap"
-            >
-              <span>BROWSE STORE</span>
-            </button>
-          </div>
-
-          <div className="pt-5 border-t-2 border-[#111111]/15 w-full max-w-xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#111111]/70">
-            <span>Heavyweight Fleece</span>
-            <span aria-hidden="true">·</span>
-            <span>Custom School Crests</span>
-            <span aria-hidden="true">·</span>
-            <span>Bangladesh Delivery</span>
+          <div className="min-w-0 w-full flex items-end justify-center self-end">
+            <img
+              src="/assets/tlb-hero-models.png"
+              alt="THE LAST BENCH campaign models wearing a black hoodie and oversized cream batch t-shirt"
+              className="w-full h-auto max-h-[420px] sm:max-h-[500px] md:max-h-[520px] lg:max-h-[640px] object-contain object-bottom block select-none"
+              style={{ objectFit: 'contain', objectPosition: 'center bottom' }}
+              loading="eager"
+              decoding="async"
+            />
           </div>
         </div>
       </section>
@@ -143,8 +156,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               01 / STOREFRONT MERCHANDISE
             </div>
             <h2
-              className="font-kage uppercase text-[#111111] leading-[0.98] mt-1.5"
-              style={{ fontSize: 'clamp(2rem, 4.4vw, 3.6rem)' }}
+              className="font-sugo font-bold uppercase text-[#111111] leading-[0.94] mt-1.5 tracking-[0.03em]"
+              style={{ fontSize: 'clamp(2.3rem, 5vw, 4.1rem)' }}
             >
               THE CLASSICS NEVER LEAVE.
             </h2>
@@ -303,7 +316,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               02 / BRAND STORY
             </div>
             <h2
-              className="font-kage uppercase text-[#111111] leading-[0.98]"
+              className="font-bauhaus uppercase text-[#111111] leading-[0.94]"
               style={{ fontSize: 'clamp(2rem, 4.2vw, 3.5rem)' }}
             >
               EVERY LAST BENCH HAS A STORY.
