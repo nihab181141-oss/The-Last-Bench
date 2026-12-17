@@ -21,6 +21,11 @@ interface RouteSeoMeta {
   noindex?: boolean;
 }
 
+export const OFFICIAL_SOCIAL_LINKS = {
+  facebook: 'https://www.facebook.com/thelastbench.bd.store',
+  instagram: 'https://www.instagram.com/thelastbench.bd.store',
+} as const;
+
 export const ABOUT_FAQ_ITEMS = [
   {
     question: 'Who can order custom merchandise from THE LAST BENCH in Bangladesh?',
@@ -231,12 +236,14 @@ export function applyRouteSeo(options: {
   const organizationSchema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': `${origin}/#organization`,
     name: 'THE LAST BENCH',
     alternateName: 'TLB',
     description:
       'Student Lifestyle & Merchandise Brand in Bangladesh creating custom school hoodies, college batch hoodies, varsity jackets, oversized t-shirts, and institutional apparel.',
     url: origin,
     logo: logoUrl,
+    sameAs: [OFFICIAL_SOCIAL_LINKS.facebook, OFFICIAL_SOCIAL_LINKS.instagram],
     areaServed: {
       '@type': 'Country',
       name: 'Bangladesh',
@@ -247,10 +254,14 @@ export function applyRouteSeo(options: {
   const websiteSchema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${origin}/#website`,
     name: 'THE LAST BENCH',
     alternateName: 'TLB',
     url: origin,
     inLanguage: 'en',
+    publisher: {
+      '@id': `${origin}/#organization`,
+    },
     potentialAction: {
       '@type': 'SearchAction',
       target: {

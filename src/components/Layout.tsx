@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Menu, ShoppingBag, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useFirebase } from '../contexts/FirebaseContext';
-import { routeToPath, SeoRouteId } from '../lib/seo';
+import { OFFICIAL_SOCIAL_LINKS, routeToPath, SeoRouteId } from '../lib/seo';
 import { SiteSettings } from '../types/domain';
 import { TlbBenchLogoSvg } from './TlbBenchLogoSvg';
 import { TlbDeskLockupSvg } from './TlbDeskLockupSvg';
@@ -381,6 +381,34 @@ export const Layout: React.FC<LayoutProps> = ({
                 for schools, colleges, universities, medical and engineering institutions, clubs,
                 and campus crews.
               </p>
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <a
+                  href={OFFICIAL_SOCIAL_LINKS.facebook}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label="THE LAST BENCH on Facebook"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#F2EEDB]/35 hover:border-[#D6B99A] hover:bg-[#123D32] text-[#F2EEDB] font-sugo text-xs font-bold uppercase tracking-[0.06em] transition-colors"
+                >
+                  <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13v-1.5c0-.28.22-.5.5-.5Z" />
+                  </svg>
+                  <span>Facebook</span>
+                </a>
+                <a
+                  href={OFFICIAL_SOCIAL_LINKS.instagram}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label="THE LAST BENCH on Instagram"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#F2EEDB]/35 hover:border-[#D6B99A] hover:bg-[#123D32] text-[#F2EEDB] font-sugo text-xs font-bold uppercase tracking-[0.06em] transition-colors"
+                >
+                  <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+              </div>
             </div>
 
             <div className="col-span-1 md:col-span-2 space-y-2.5">
