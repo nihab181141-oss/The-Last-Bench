@@ -207,6 +207,10 @@ export function applyRouteSeo(options: {
   upsertMeta('property', 'og:description', activeDescription);
   upsertMeta('property', 'og:url', canonicalUrl || `${origin}/`);
   upsertMeta('property', 'og:image', ogImageUrl);
+  upsertMeta('property', 'og:image:secure_url', ogImageUrl);
+  upsertMeta('property', 'og:image:type', 'image/jpeg');
+  upsertMeta('property', 'og:image:width', '1376');
+  upsertMeta('property', 'og:image:height', '768');
   upsertMeta(
     'property',
     'og:image:alt',
