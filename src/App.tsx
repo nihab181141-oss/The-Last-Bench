@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, MotionConfig } from 'motion/react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppRoute, Layout } from './components/Layout';
 import { FirebaseProvider } from './contexts/FirebaseContext';
@@ -92,7 +93,7 @@ function parseSearchQueryFromLocation(): string {
 function RouteFallback() {
   return (
     <div className="py-16 flex items-center justify-center">
-      <div className="h-8 w-8 rounded-full border-2 border-[#123D32] border-t-transparent animate-spin" />
+      <div className="h-8 w-8 rounded-full border-2 border-[#073D30] border-t-transparent animate-spin" />
     </div>
   );
 }
@@ -282,32 +283,37 @@ function TheLastBenchApp() {
 
         {route === 'not-found' && <NotFoundPage onNavigate={navigate} />}
 
-        {selectedProduct && (
-          <ProductModal
-            key={selectedProduct.id}
-            product={selectedProduct}
-            allProducts={products}
-            settings={settings}
-            onClose={() => setSelectedProduct(null)}
-            onSelectProduct={setSelectedProduct}
-            onAddToCart={handleAddToCart}
-            onRequestBulkQuote={(prod) => {
-              navigateToCustomOrder({ product: prod, category: prod.category });
-            }}
-          />
-        )}
+        <AnimatePresence>
+          {selectedProduct && (
+            <ProductModal
+              key={selectedProduct.id}
+              product={selectedProduct}
+              allProducts={products}
+              settings={settings}
+              onClose={() => setSelectedProduct(null)}
+              onSelectProduct={setSelectedProduct}
+              onAddToCart={handleAddToCart}
+              onRequestBulkQuote={(prod) => {
+                navigateToCustomOrder({ product: prod, category: prod.category });
+              }}
+            />
+          )}
+        </AnimatePresence>
 
-        {cartOpen && (
-          <CartDrawer
-            open={cartOpen}
-            items={cart}
-            settings={settings}
-            onClose={() => setCartOpen(false)}
-            onUpdateQty={handleUpdateQty}
-            onRemoveItem={handleRemoveItem}
-            onClearCart={() => setCart([])}
-          />
-        )}
+        <AnimatePresence>
+          {cartOpen && (
+            <CartDrawer
+              key="tlb-cart-drawer"
+              open={cartOpen}
+              items={cart}
+              settings={settings}
+              onClose={() => setCartOpen(false)}
+              onUpdateQty={handleUpdateQty}
+              onRemoveItem={handleRemoveItem}
+              onClearCart={() => setCart([])}
+            />
+          )}
+        </AnimatePresence>
       </Suspense>
     </Layout>
   );
@@ -316,9 +322,11 @@ function TheLastBenchApp() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <FirebaseProvider>
-        <TheLastBenchApp />
-      </FirebaseProvider>
+      <MotionConfig reducedMotion="user">
+        <FirebaseProvider>
+          <TheLastBenchApp />
+        </FirebaseProvider>
+      </MotionConfig>
     </ErrorBoundary>
   );
 }

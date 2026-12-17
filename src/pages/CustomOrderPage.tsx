@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Upload } from 'lucide-react';
+import {
+  LiquidFillBar,
+  ProgressSubmitButton,
+  SquashToggle,
+} from '../components/motion/PremiumInteractions';
 import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
 import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
 import { useFirebase } from '../contexts/FirebaseContext';
@@ -38,6 +43,7 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
       setProductCategory(preselectedCategory);
     }
   }, [preselectedProduct, preselectedCategory]);
+
   const [designService, setDesignService] = useState<
     'ready-made' | 'hire-designer' | 'existing-collection'
   >('hire-designer');
@@ -156,45 +162,43 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
 
   return (
     <div className="pt-8 sm:pt-10 space-y-8">
-      <div className="border-b-2 border-[#111111]/20 pb-7 space-y-2.5">
+      <div className="tlb-surface-mint p-6 sm:p-10 space-y-4">
         <div className="inline-flex items-center gap-2.5">
-          <TlbStackedCrestSvg className="w-10 h-10 shrink-0 text-[#123D32]" />
-          <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
+          <TlbStackedCrestSvg className="w-9 h-9 shrink-0 text-[#073D30]" />
+          <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#073D30]">
             THE LAST BENCH · CUSTOM MERCHANDISE STUDIO
           </span>
         </div>
         <h1
-          className="font-atomic uppercase text-[#111111] leading-[0.94]"
-          style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4.4rem)' }}
+          className="font-atomic uppercase text-[#0F1A16] leading-[0.96] text-balance"
+          style={{ fontSize: 'clamp(2.2rem, 4.8vw, 4.1rem)' }}
         >
           YOUR IDEA.{' '}
-          <span className="font-bauhaus text-[#123D32] inline-block -rotate-1 origin-left">
-            YOUR MERCH.
-          </span>
+          <span className="font-bauhaus text-[#073D30] inline-block">YOUR MERCH.</span>
         </h1>
-        <p className="text-sm sm:text-base text-[#111111]/80 leading-relaxed max-w-2xl font-medium">
+        <p className="text-sm sm:text-base text-[#4D5E57] leading-relaxed max-w-2xl font-medium">
           Share your design ideas, choose your product, quantity, fabric, and customization options.
           Our team reviews your requirements, provides a quotation, and runs quality inspection
           before delivery. Confirmed hoodie orders over 150 pieces include free professional design.
         </p>
 
         {/* Quick 5-Step Process Overview */}
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-3">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2">
           {[
-            { num: '1', label: 'Share Idea & Refs' },
-            { num: '2', label: 'Pick Specs & Sizes' },
-            { num: '3', label: 'Get Studio Quote' },
-            { num: '4', label: 'Approve Production' },
-            { num: '5', label: 'QC & Delivery' },
+            { num: '01', label: 'Share Idea & Refs' },
+            { num: '02', label: 'Pick Specs & Sizes' },
+            { num: '03', label: 'Get Studio Quote' },
+            { num: '04', label: 'Approve Production' },
+            { num: '05', label: 'QC & Delivery' },
           ].map((step) => (
             <div
               key={step.num}
-              className="rounded-2xl border-2 border-[#111111]/20 bg-[#FAF7EC] px-3 py-2 flex items-center gap-2 text-xs"
+              className="rounded-xl border border-[#D4E5DC] bg-[#FFFFFF] px-3.5 py-2.5 flex items-center gap-2.5 text-xs"
             >
-              <span className="w-5 h-5 rounded-full bg-[#123D32] text-[#F2EEDB] font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+              <span className="font-mono text-[11px] font-bold text-[#073D30] shrink-0 tabular-nums">
                 {step.num}
               </span>
-              <span className="font-sugo font-bold uppercase text-[#111111] truncate">
+              <span className="font-sugo font-bold uppercase text-[#0F1A16] truncate">
                 {step.label}
               </span>
             </div>
@@ -203,41 +207,38 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
       </div>
 
       {submittedRef ? (
-        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-8 sm:p-10 max-w-2xl space-y-5">
-          <TlbDeskLockupSvg className="w-36 h-auto text-[#123D32]" />
-          <div className="flex items-center gap-2.5 text-[#123D32] font-bauhaus uppercase text-2xl">
+        <div className="tlb-card p-8 sm:p-10 max-w-2xl space-y-5">
+          <TlbDeskLockupSvg className="w-36 h-auto text-[#073D30]" />
+          <div className="flex items-center gap-2.5 text-[#073D30] font-bauhaus uppercase text-2xl">
             <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
             <span>Quotation Request Received</span>
           </div>
-          <p className="text-sm text-[#111111]/80 leading-relaxed">
+          <p className="text-sm text-[#4D5E57] leading-relaxed">
             Your custom batch specification is logged with THE LAST BENCH production desk. Save your
             reference code below for mockup follow-up.
           </p>
-          <div className="rounded-2xl border-2 border-[#111111] bg-[#F2EEDB] p-4 flex items-center justify-between text-sm">
-            <span className="font-sugo font-bold text-[#555555]">Quotation Reference Code</span>
-            <span className="font-mono font-bold text-[#111111]">{submittedRef}</span>
+          <div className="rounded-2xl border border-[#D4E5DC] bg-[#E1F6EA] p-4 flex items-center justify-between text-sm">
+            <span className="font-sugo font-bold text-[#4D5E57]">Quotation Reference Code</span>
+            <span className="font-mono font-bold text-[#073D30] tabular-nums">{submittedRef}</span>
           </div>
           <button
             type="button"
             onClick={() => setSubmittedRef('')}
-            className="px-6 py-3 rounded-full bg-[#111111] text-[#F2EEDB] hover:bg-[#123D32] font-newmotor text-xs font-bold uppercase tracking-wider playful-btn cursor-pointer"
+            className="min-h-[44px] px-6 py-3 rounded-full tlb-btn-primary font-newmotor text-xs font-bold uppercase tracking-wider cursor-pointer"
           >
             SUBMIT ANOTHER QUOTATION →
           </button>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-          <form
-            onSubmit={handleSubmit}
-            className="lg:col-span-8 rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-9 space-y-8"
-          >
+          <form onSubmit={handleSubmit} className="lg:col-span-8 tlb-card p-6 sm:p-9 space-y-8">
             <div>
-              <h2 className="font-bauhaus text-xl sm:text-2xl uppercase text-[#111111] mb-4 pb-2 border-b-2 border-[#111111]/15">
+              <h2 className="font-bauhaus text-xl sm:text-2xl uppercase text-[#0F1A16] mb-4 pb-2.5 border-b border-[#D4E5DC]">
                 01. INSTITUTION &amp; ORGANIZER DETAILS
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0F1A16] mb-1.5">
                     School / College / University / Club / Org Name *
                   </label>
                   <input
@@ -246,11 +247,11 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                     value={schoolName}
                     onChange={(e) => setSchoolName(e.target.value)}
                     placeholder="e.g. BUET CSE, Dhaka Medical College, or School Name"
-                    className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111] focus:border-[#123D32] focus:outline-none"
+                    className="w-full px-4 py-2.5 text-sm tlb-input"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0F1A16] mb-1.5">
                     Campus / Institution Location (Area &amp; City) *
                   </label>
                   <input
@@ -259,11 +260,11 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                     value={schoolLocation}
                     onChange={(e) => setSchoolLocation(e.target.value)}
                     placeholder="e.g. Shahbagh, Dhaka"
-                    className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111] focus:border-[#123D32] focus:outline-none"
+                    className="w-full px-4 py-2.5 text-sm tlb-input"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0F1A16] mb-1.5">
                     Contact Person Name *
                   </label>
                   <input
@@ -271,11 +272,11 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                     required
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
-                    className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111] focus:border-[#123D32] focus:outline-none"
+                    className="w-full px-4 py-2.5 text-sm tlb-input"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0F1A16] mb-1.5">
                     Phone / WhatsApp Number *
                   </label>
                   <input
@@ -284,11 +285,11 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                     value={contactPhone}
                     onChange={(e) => setContactPhone(e.target.value)}
                     placeholder="+8801..."
-                    className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111] focus:border-[#123D32] focus:outline-none"
+                    className="w-full px-4 py-2.5 text-sm tlb-input"
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0F1A16] mb-1.5">
                     Email Address *
                   </label>
                   <input
@@ -296,25 +297,25 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                     required
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
-                    className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111] focus:border-[#123D32] focus:outline-none"
+                    className="w-full px-4 py-2.5 text-sm tlb-input"
                   />
                 </div>
               </div>
             </div>
 
             <div>
-              <h2 className="font-bauhaus text-xl sm:text-2xl uppercase text-[#111111] mb-4 pb-2 border-b-2 border-[#111111]/15">
+              <h2 className="font-bauhaus text-xl sm:text-2xl uppercase text-[#0F1A16] mb-4 pb-2.5 border-b border-[#D4E5DC]">
                 02. MERCHANDISE CATEGORY &amp; SIZE DISTRIBUTION
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0F1A16] mb-1.5">
                     Product Category *
                   </label>
                   <select
                     value={productCategory}
                     onChange={(e) => setProductCategory(e.target.value)}
-                    className="w-full px-4 py-2.5 text-sm rounded-xl border-2 border-[#111111]/20 bg-white text-[#111111]"
+                    className="w-full px-4 py-2.5 text-sm tlb-input"
                   >
                     {PRODUCT_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -324,7 +325,7 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0F1A16] mb-1.5">
                     Preferred Design / Style *
                   </label>
                   <input
@@ -332,15 +333,18 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                     required
                     value={preferredDesign}
                     onChange={(e) => setPreferredDesign(e.target.value)}
-                    className="w-full px-4 py-2.5 text-sm rounded-xl border-2 border-[#111111]/20 bg-white text-[#111111]"
+                    className="w-full px-4 py-2.5 text-sm tlb-input"
                   />
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <label className="block text-xs font-semibold text-[#111111]/80">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <label className="block text-xs font-semibold text-[#0F1A16]">
                   Estimated Size Distribution (Total:{' '}
-                  <span className="font-mono font-bold text-[#123D32]">{totalSizeQty} units</span>)
+                  <span className="font-mono font-bold text-[#073D30] tabular-nums">
+                    {totalSizeQty} units
+                  </span>
+                  )
                 </label>
                 <div className="flex flex-wrap items-center gap-1.5">
                   {[
@@ -354,7 +358,7 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                       key={preset.label}
                       type="button"
                       onClick={() => setSizes(preset.dist)}
-                      className="px-2.5 py-1 rounded-full border border-[#111111]/30 bg-[#F2EEDB] hover:bg-[#123D32] hover:text-[#F2EEDB] font-sugo text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                      className="px-3 py-1 rounded-full border border-[#D4E5DC] bg-[#F2FBF6] hover:bg-[#E1F6EA] hover:border-[#073D30]/40 hover:text-[#073D30] text-[#0F1A16] font-sugo text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
                     >
                       {preset.label}
                     </button>
@@ -363,8 +367,8 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
               </div>
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
                 {Object.keys(sizes).map((sz) => (
-                  <div key={sz} className="p-3 rounded-2xl border-2 border-[#111111]/20 bg-[#F2EEDB]">
-                    <div className="font-sugo text-xs font-bold text-[#111111] mb-1">{sz}</div>
+                  <div key={sz} className="p-3 rounded-2xl border border-[#D4E5DC] bg-[#E1F6EA]/60">
+                    <div className="font-sugo text-xs font-bold text-[#0F1A16] mb-1">{sz}</div>
                     <input
                       type="number"
                       min={0}
@@ -376,23 +380,23 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                           [sz]: Math.max(0, Number(e.target.value) || 0),
                         }))
                       }
-                      className="w-full px-2.5 py-1.5 text-sm rounded-xl bg-white border border-[#111111]/20 font-mono tabular-nums text-[#111111]"
+                      className="w-full px-2.5 py-1.5 text-sm tlb-input font-mono tabular-nums"
                     />
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="space-y-4">
-              <h2 className="font-bauhaus text-xl sm:text-2xl uppercase text-[#111111] pb-2 border-b-2 border-[#111111]/15">
+            <div className="space-y-5">
+              <h2 className="font-bauhaus text-xl sm:text-2xl uppercase text-[#0F1A16] pb-2.5 border-b border-[#D4E5DC]">
                 03. DESIGN SERVICES, FABRIC &amp; CUSTOMIZATION
               </h2>
 
               <div>
-                <label className="block text-xs font-semibold text-[#111111]/80 mb-2">
+                <label className="block text-xs font-semibold text-[#0F1A16] mb-2">
                   Choose Your Design Service Option *
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {[
                     {
                       id: 'ready-made' as const,
@@ -416,16 +420,16 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                       key={opt.id}
                       type="button"
                       onClick={() => setDesignService(opt.id)}
-                      className={`p-3.5 rounded-2xl text-left border-2 transition-all cursor-pointer ${
+                      className={`p-4 rounded-2xl text-left border transition-colors cursor-pointer ${
                         designService === opt.id
-                          ? 'border-[#123D32] bg-[#123D32] text-[#F2EEDB] shadow-[2px_2px_0px_#111111]'
-                          : 'border-[#111111]/20 bg-white text-[#111111] hover:border-[#111111]'
+                          ? 'border-[#073D30] bg-[#073D30] text-[#FFFFFF]'
+                          : 'border-[#D4E5DC] bg-[#FFFFFF] text-[#0F1A16] hover:bg-[#E1F6EA]/60'
                       }`}
                     >
                       <div className="font-sugo uppercase text-sm font-bold">{opt.title}</div>
                       <div
                         className={`text-xs mt-0.5 ${
-                          designService === opt.id ? 'text-[#D6B99A]' : 'text-[#555555]'
+                          designService === opt.id ? 'text-[#D2EFE0]' : 'text-[#4D5E57]'
                         }`}
                       >
                         {opt.desc}
@@ -437,42 +441,48 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
 
               {isHoodieOrder && (
                 <div
-                  className={`rounded-2xl border-2 p-4 text-xs leading-relaxed ${
+                  className={`rounded-2xl border p-4 text-xs leading-relaxed space-y-2.5 transition-colors duration-200 ${
                     qualifiesFreeDesigner
-                      ? 'border-[#123D32] bg-[#123D32] text-[#F2EEDB]'
-                      : 'border-[#111111]/25 bg-[#F2EEDB] text-[#111111]/85'
+                      ? 'border-[#073D30] bg-[#073D30] text-[#FFFFFF]'
+                      : 'border-[#D4E5DC] bg-[#E1F6EA] text-[#0F1A16]'
                   }`}
                 >
-                  {qualifiesFreeDesigner ? (
-                    <>
-                      <span className="font-bold uppercase tracking-wider text-[#D6B99A]">
-                        Free Designer Offer Unlocked:
-                      </span>{' '}
-                      Your hoodie order ({totalSizeQty} pcs) exceeds 150 pieces—professional design
-                      services are provided free of charge once confirmed, with no separate designer
-                      fee.
-                    </>
-                  ) : (
-                    <>
-                      <span className="font-bold uppercase tracking-wider text-[#123D32]">
-                        Free Designer Offer:
-                      </span>{' '}
-                      Confirmed hoodie orders exceeding 150 pieces include professional design
-                      services free of charge ({151 - totalSizeQty} more pieces to qualify).
-                    </>
-                  )}
+                  <div>
+                    {qualifiesFreeDesigner ? (
+                      <>
+                        <span className="font-bold uppercase tracking-wider text-[#D2EFE0]">
+                          Free Designer Offer Unlocked:
+                        </span>{' '}
+                        Your hoodie order ({totalSizeQty} pcs) exceeds 150 pieces—professional design
+                        services are provided free of charge once confirmed, with no separate
+                        designer fee.
+                      </>
+                    ) : (
+                      <>
+                        <span className="font-bold uppercase tracking-wider text-[#073D30]">
+                          Free Designer Offer:
+                        </span>{' '}
+                        Confirmed hoodie orders exceeding 150 pieces include professional design
+                        services free of charge ({151 - totalSizeQty} more pieces to qualify).
+                      </>
+                    )}
+                  </div>
+                  <LiquidFillBar
+                    percent={(totalSizeQty / 151) * 100}
+                    inverted={qualifiesFreeDesigner}
+                  />
                 </div>
               )}
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0F1A16] mb-1.5">
                     Fabric Preference *
                   </label>
                   <select
                     value={fabricPreference}
                     onChange={(e) => setFabricPreference(e.target.value)}
-                    className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111]"
+                    className="w-full px-4 py-2.5 text-sm tlb-input"
                   >
                     <option value="Heavyweight Brushed Fleece (400+ GSM)">
                       Heavyweight Brushed Fleece (400+ GSM)
@@ -490,7 +500,7 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0F1A16] mb-1.5">
                     Batch / Department / Event Name *
                   </label>
                   <input
@@ -498,11 +508,11 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                     required
                     value={batchNameYear}
                     onChange={(e) => setBatchNameYear(e.target.value)}
-                    className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111]"
+                    className="w-full px-4 py-2.5 text-sm tlb-input"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0F1A16] mb-1.5">
                     Color Preferences *
                   </label>
                   <input
@@ -510,13 +520,13 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                     required
                     value={colorPreference}
                     onChange={(e) => setColorPreference(e.target.value)}
-                    className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111]"
+                    className="w-full px-4 py-2.5 text-sm tlb-input"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#111111]/80 mb-2">
+                <label className="block text-xs font-semibold text-[#0F1A16] mb-2">
                   Decoration Techniques
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -531,10 +541,10 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                       key={m}
                       type="button"
                       onClick={() => toggleMethod(m)}
-                      className={`px-4 py-2 rounded-full font-sugo text-xs sm:text-sm font-bold uppercase tracking-wider transition-all cursor-pointer border-2 border-[#111111] ${
+                      className={`px-4 py-2 rounded-full font-sugo text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors cursor-pointer border ${
                         printMethods.includes(m)
-                          ? 'bg-[#111111] text-[#F2EEDB] shadow-[2px_2px_0px_#123D32]'
-                          : 'bg-white text-[#111111] hover:bg-[#E7E1CC]'
+                          ? 'bg-[#073D30] text-[#FFFFFF] border-[#073D30]'
+                          : 'bg-[#FFFFFF] text-[#0F1A16] border-[#D4E5DC] hover:bg-[#E1F6EA]'
                       }`}
                     >
                       {m}
@@ -543,19 +553,24 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                 </div>
               </div>
 
-              <label className="flex items-center gap-2.5 text-sm text-[#111111] cursor-pointer">
-                <input
-                  type="checkbox"
+              <div className="flex items-center gap-3 text-sm text-[#0F1A16]">
+                <SquashToggle
+                  id="tlb-individual-names-toggle"
                   checked={individualNames}
-                  onChange={(e) => setIndividualNames(e.target.checked)}
-                  className="accent-[#123D32]"
+                  onChange={setIndividualNames}
+                  label="Include individual student names or roll numbers on garments"
                 />
-                <span>Include individual student names / roll numbers on garments</span>
-              </label>
+                <label
+                  htmlFor="tlb-individual-names-toggle"
+                  className="cursor-pointer select-none font-medium"
+                >
+                  Include individual student names / roll numbers on garments
+                </label>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0F1A16] mb-1.5">
                     Expected Delivery Date *
                   </label>
                   <input
@@ -563,11 +578,11 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                     required
                     value={expectedDeliveryDate}
                     onChange={(e) => setExpectedDeliveryDate(e.target.value)}
-                    className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111]"
+                    className="w-full px-4 py-2.5 text-sm tlb-input"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
+                  <label className="block text-xs font-semibold text-[#0F1A16] mb-1.5">
                     Ambassador Referral Code (Optional)
                   </label>
                   <input
@@ -575,14 +590,14 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                     value={referralCode}
                     onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
                     placeholder="e.g. TLB-XXXXX"
-                    className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white font-mono uppercase text-[#111111]"
+                    className="w-full px-4 py-2.5 text-sm tlb-input font-mono uppercase"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="flex items-center gap-2.5 px-4 py-3.5 rounded-2xl border border-dashed border-[#111111]/30 bg-white text-xs text-[#111111]/80 cursor-pointer hover:border-[#123D32]">
-                  <Upload className="w-4 h-4 text-[#123D32] shrink-0" aria-hidden="true" />
+                <label className="flex items-center gap-2.5 px-4 py-3.5 rounded-2xl border border-dashed border-[#073D30]/35 bg-[#FFFFFF] text-xs text-[#4D5E57] cursor-pointer hover:border-[#073D30] hover:bg-[#E1F6EA]/30 transition-colors">
+                  <Upload className="w-4 h-4 text-[#073D30] shrink-0" aria-hidden="true" />
                   <span className="truncate">
                     {artworkFileName
                       ? `Validated artwork reference: ${artworkFileName}`
@@ -599,7 +614,7 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-[#111111]/80 mb-1.5">
+                <label className="block text-xs font-semibold text-[#0F1A16] mb-1.5">
                   Additional Notes
                 </label>
                 <textarea
@@ -607,56 +622,59 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Share farewell theme, crest placement notes, or sample request..."
-                  className="w-full px-4 py-2.5 text-sm rounded-xl border border-[#111111]/20 bg-white text-[#111111]"
+                  className="w-full px-4 py-2.5 text-sm tlb-input"
                 />
               </div>
             </div>
 
             {errorMsg && <p className="text-xs text-red-600 font-medium">{errorMsg}</p>}
 
-            <button
+            <ProgressSubmitButton
               type="submit"
-              disabled={submitting}
-              className="w-full py-4 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] playful-btn disabled:opacity-60 cursor-pointer"
+              loading={submitting}
+              loadingLabel="SUBMITTING QUOTATION..."
+              className="w-full min-h-[52px] py-4 rounded-full tlb-btn-primary font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] disabled:opacity-60 cursor-pointer"
             >
-              {submitting ? 'SUBMITTING QUOTATION...' : 'SUBMIT BULK QUOTATION REQUEST →'}
-            </button>
+              SUBMIT BULK QUOTATION REQUEST →
+            </ProgressSubmitButton>
           </form>
 
           {/* Sticky Live Batch Summary Card */}
-          <aside className="lg:col-span-4 ink-texture text-[#F2EEDB] rounded-3xl p-6 sm:p-8 space-y-5 lg:sticky lg:top-16 border-2 border-[#000000] shadow-[6px_6px_0px_#123D32]">
+          <aside className="lg:col-span-4 tlb-surface-green p-6 sm:p-8 space-y-5 lg:sticky lg:top-20">
             <div>
-              <div className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#D6B99A]">
+              <div className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#D2EFE0]">
                 LIVE BATCH SUMMARY
               </div>
-              <h2 className="font-bauhaus uppercase text-3xl mt-1.5">{productCategory}</h2>
+              <h2 className="font-bauhaus uppercase text-3xl mt-1.5 text-[#FFFFFF]">
+                {productCategory}
+              </h2>
             </div>
 
-            <div className="space-y-3 text-sm border-y border-white/20 py-5">
+            <div className="space-y-3 text-sm border-y border-[#FFFFFF]/15 py-5">
               <div className="flex justify-between gap-3">
-                <span className="text-[#F2EEDB]/70">Allocated Quantity</span>
+                <span className="text-[#D2EFE0]">Allocated Quantity</span>
                 <span className="font-mono tabular-nums font-semibold">{totalSizeQty} units</span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-[#F2EEDB]/70">Catalog Base Rate</span>
+                <span className="text-[#D2EFE0]">Catalog Base Rate</span>
                 <span className="font-mono tabular-nums">
                   {baseUnit !== null ? `৳${baseUnit.toLocaleString()}` : 'Custom Studio Quote'}
                 </span>
               </div>
               {baseUnit !== null && (
                 <div className="flex justify-between gap-3">
-                  <span className="text-[#F2EEDB]/70">Estimated Tier Discount</span>
-                  <span className="font-mono tabular-nums text-[#D6B99A]">{estDiscount}%</span>
+                  <span className="text-[#D2EFE0]">Estimated Tier Discount</span>
+                  <span className="font-mono tabular-nums text-[#FFFFFF]">{estDiscount}%</span>
                 </div>
               )}
-              <div className="flex justify-between gap-3 pt-3 border-t border-white/20 text-base font-bold">
+              <div className="flex justify-between gap-3 pt-3 border-t border-[#FFFFFF]/15 text-base font-bold">
                 <span>Est. Unit Price</span>
                 <span className="font-mono tabular-nums">
                   {estUnitBdt !== null ? `৳${estUnitBdt.toLocaleString()}` : 'Quoted After Review'}
                 </span>
               </div>
               {estUnitBdt !== null && (
-                <div className="flex justify-between gap-3 text-xs text-[#F2EEDB]/70">
+                <div className="flex justify-between gap-3 text-xs text-[#D2EFE0]">
                   <span>Estimated Batch Total</span>
                   <span className="font-mono tabular-nums">
                     ৳{(estUnitBdt * totalSizeQty).toLocaleString()}
@@ -664,8 +682,8 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                 </div>
               )}
               <div className="flex justify-between gap-3 text-xs">
-                <span className="text-[#F2EEDB]/70">Design Fee Status</span>
-                <span className="font-mono font-semibold text-[#D6B99A]">
+                <span className="text-[#D2EFE0]">Design Fee Status</span>
+                <span className="font-mono font-semibold text-[#FFFFFF]">
                   {qualifiesFreeDesigner
                     ? 'FREE (150+ Hoodies)'
                     : designService === 'ready-made'
@@ -675,12 +693,12 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-white/10 p-3.5 space-y-1.5 text-xs">
-              <div className="font-sugo uppercase tracking-wider text-[#D6B99A] font-bold">
+            <div className="rounded-2xl bg-[#FFFFFF]/10 p-4 space-y-2 text-xs">
+              <div className="font-sugo uppercase tracking-wider text-[#D2EFE0] font-bold">
                 Quick Readiness Check
               </div>
               <div className="flex justify-between">
-                <span className="text-[#F2EEDB]/75">Institution &amp; Contact</span>
+                <span className="text-[#D2EFE0]">Institution &amp; Contact</span>
                 <span className="font-mono">
                   {schoolName.trim() && contactName.trim() && contactPhone.trim()
                     ? 'Ready'
@@ -688,16 +706,18 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#F2EEDB]/75">Sizes Allocated</span>
-                <span className="font-mono">{totalSizeQty > 0 ? `${totalSizeQty} pcs` : 'Add qty'}</span>
+                <span className="text-[#D2EFE0]">Sizes Allocated</span>
+                <span className="font-mono tabular-nums">
+                  {totalSizeQty > 0 ? `${totalSizeQty} pcs` : 'Add qty'}
+                </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#F2EEDB]/75">Target Delivery Date</span>
+                <span className="text-[#D2EFE0]">Target Delivery Date</span>
                 <span className="font-mono">{expectedDeliveryDate || 'Select date'}</span>
               </div>
             </div>
 
-            <p className="text-xs text-[#F2EEDB]/75 leading-relaxed">
+            <p className="text-xs text-[#E1F6EA]/80 leading-relaxed">
               Every order goes through review, quotation, production after approval, and full
               quality inspection before delivery. Confirmed hoodie orders exceeding 150 pieces
               receive professional design services free of charge.

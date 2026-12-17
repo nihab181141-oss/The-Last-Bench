@@ -2,6 +2,17 @@
 
 @layer base {
   :root {
+    --tlb-bg-primary: #F2FBF6;
+    --tlb-bg-secondary: #E1F6EA;
+    --tlb-green: #073D30;
+    --tlb-green-hover: #0B5241;
+    --tlb-text-primary: #0F1A16;
+    --tlb-text-secondary: #4D5E57;
+    --tlb-soft-green: #D2EFE0;
+    --tlb-card: #FFFFFF;
+    --tlb-border: #D4E5DC;
+    --tlb-white: #FFFFFF;
+
     --font-bauhaus: 'Bauhaus Hv BT', 'Bauhaus 93', 'Bauhaus', sans-serif;
     --font-atomic: 'Atomic Beers', 'Bagel Fat One', 'Bauhaus 93', sans-serif;
     --font-newmotor: 'New MOTOR', 'Sugo', sans-serif;
@@ -15,8 +26,8 @@
 
   html {
     font-family: var(--font-sans);
-    background-color: #F2EEDB;
-    color: #111111;
+    background-color: var(--tlb-bg-primary);
+    color: var(--tlb-text-primary);
     scroll-behavior: smooth;
     overflow-x: clip;
   }
@@ -24,6 +35,8 @@
   body {
     overflow-x: clip;
     font-weight: 500;
+    background-color: var(--tlb-bg-primary);
+    color: var(--tlb-text-primary);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
@@ -38,13 +51,13 @@
   .font-heading {
     font-family: var(--font-heading);
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
   }
 
   .font-bauhaus {
     font-family: var(--font-bauhaus);
     font-weight: 900;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
 
   .font-atomic {
@@ -68,7 +81,7 @@
   .font-sugo {
     font-family: var(--font-sugo);
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
   }
 
   .font-mono,
@@ -78,50 +91,186 @@
   }
 }
 
-/* Bold playful poster card & button accents */
-.playful-card {
-  border: 2px solid #111111;
-  box-shadow: 4px 4px 0px #111111;
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+/* ============================================================================
+   THE LAST BENCH — Editorial Design System Surfaces & Controls
+============================================================================ */
+
+.tlb-card {
+  background-color: var(--tlb-card);
+  border: 1px solid var(--tlb-border);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(21, 23, 19, 0.03);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
 }
 
-.playful-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px #123D32;
+.tlb-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: #9FD1B8;
+  box-shadow: 0 8px 24px -10px rgba(7, 61, 48, 0.14);
 }
 
-.playful-btn {
-  border: 2px solid #111111;
-  box-shadow: 3px 3px 0px #111111;
-  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+.tlb-surface-mint {
+  background-color: var(--tlb-bg-secondary);
+  border: 1px solid var(--tlb-border);
+  border-radius: 20px;
 }
 
-.playful-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0px #111111;
+.tlb-surface-green {
+  background-color: var(--tlb-green);
+  color: var(--tlb-white);
+  border: 1px solid #063227;
+  border-radius: 20px;
 }
 
-.playful-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #111111;
+/* Primary & Secondary Button System */
+.tlb-btn-primary {
+  background-color: var(--tlb-green);
+  color: var(--tlb-white);
+  border: 1px solid var(--tlb-green);
+  transition:
+    background-color 150ms ease,
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 150ms ease;
 }
 
-/* Vintage cream paper matte surface */
+.tlb-btn-primary:hover:not(:disabled) {
+  background-color: var(--tlb-green-hover);
+  border-color: var(--tlb-green-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px rgba(7, 61, 48, 0.35);
+}
+
+.tlb-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.tlb-btn-secondary {
+  background-color: var(--tlb-white);
+  color: var(--tlb-green);
+  border: 1px solid rgba(7, 61, 48, 0.25);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tlb-btn-secondary:hover:not(:disabled) {
+  background-color: var(--tlb-bg-secondary);
+  border-color: var(--tlb-green);
+  transform: translateY(-1px);
+}
+
+.tlb-input {
+  background-color: var(--tlb-white);
+  color: var(--tlb-text-primary);
+  border: 1px solid var(--tlb-border);
+  border-radius: 12px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.tlb-input:focus {
+  outline: none;
+  border-color: var(--tlb-green);
+  box-shadow: 0 0 0 3px rgba(7, 61, 48, 0.1);
+}
+
+/* Signature Brand Surfaces */
 .paper-texture {
-  background-color: #F2EEDB;
+  background-color: var(--tlb-bg-primary);
 }
 
 .ink-texture {
-  background-color: #111111;
+  background-color: #033724;
 }
 
 .vintage-photo {
-  filter: contrast(1.04) saturate(0.95);
+  filter: contrast(1.02) saturate(0.96);
+}
+
+/* ============================================================================
+   GPU-Composited Micro-Interaction Keyframes
+   ============================================================================ */
+
+@keyframes tlb-shimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.tlb-shimmer-bar {
+  position: relative;
+  overflow: hidden;
+  background-color: #E1F6EA;
+}
+
+.tlb-shimmer-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: tlb-shimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+@keyframes tlb-wave {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tlb-liquid-wave {
+  animation: tlb-wave 2.6s linear infinite;
+  will-change: transform;
+}
+
+@keyframes tlb-progress-slide {
+  0% {
+    transform: translate3d(-100%, 0, 0) scaleX(0.45);
+  }
+  50% {
+    transform: translate3d(25%, 0, 0) scaleX(0.7);
+  }
+  100% {
+    transform: translate3d(135%, 0, 0) scaleX(0.45);
+  }
+}
+
+.tlb-progress-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.tlb-progress-runner {
+  animation: tlb-progress-slide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  .tlb-shimmer-bar::after,
+  .tlb-liquid-wave,
+  .tlb-progress-runner {
+    animation: none !important;
+  }
 }
+

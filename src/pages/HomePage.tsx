@@ -1,9 +1,17 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { LayoutGroup, motion } from 'motion/react';
 import { AppRoute } from '../components/Layout';
+import {
+  CatalogSkeletonGrid,
+  LiquidHeartButton,
+  MagneticLink,
+  ProgressSubmitButton,
+} from '../components/motion/PremiumInteractions';
 import { ResilientImage } from '../components/ResilientImage';
 import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
 import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
+import { useSavedProducts } from '../hooks/useSavedProducts';
 import { routeToPath } from '../lib/seo';
 import { submitReviewForModeration } from '../services/firestoreService';
 import { Product, PRODUCT_CATEGORIES, Review, SiteSettings } from '../types/domain';
@@ -19,21 +27,21 @@ interface HomePageProps {
 }
 
 const SWATCH_COLORS: Record<string, string> = {
-  'Forest Green': '#123D32',
-  'Forest Green / Cream': '#123D32',
-  'Forest / Gold': '#123D32',
-  'Cream / Forest': '#EFE9D1',
-  'Vintage Cream': '#EFE9D1',
-  'Bone Cream': '#EFE9D1',
-  'Ink Black': '#141414',
-  'Ink Black / Bone': '#141414',
-  'Ink Black / Tan': '#141414',
-  'Ink Black / Brass': '#141414',
+  'Forest Green': '#073D30',
+  'Forest Green / Cream': '#073D30',
+  'Forest / Gold': '#073D30',
+  'Cream / Forest': '#F5F4E9',
+  'Vintage Cream': '#F5F4E9',
+  'Bone Cream': '#F5F4E9',
+  'Ink Black': '#151713',
+  'Ink Black / Bone': '#151713',
+  'Ink Black / Tan': '#151713',
+  'Ink Black / Brass': '#151713',
   'Washed Black': '#2B2B2B',
-  'Black / Tan': '#141414',
+  'Black / Tan': '#151713',
   'Vintage Tan': '#D6B99A',
   'Vintage Tan / Black': '#D6B99A',
-  'Forest Green / Gold': '#123D32',
+  'Forest Green / Gold': '#073D30',
 };
 
 export const HomePage: React.FC<HomePageProps> = ({
@@ -45,11 +53,13 @@ export const HomePage: React.FC<HomePageProps> = ({
   onSelectProduct,
   onOrderCategory,
 }) => {
+  const { isSaved, toggleSaved } = useSavedProducts();
   const [activeTab, setActiveTab] = useState<string>('All');
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [revName, setRevName] = useState('');
   const [revSchool, setRevSchool] = useState('');
   const [revQuote, setRevQuote] = useState('');
+  const [revSubmitting, setRevSubmitting] = useState(false);
   const [revSent, setRevSent] = useState(false);
 
   const availableCategories = useMemo(() => {
@@ -66,88 +76,100 @@ export const HomePage: React.FC<HomePageProps> = ({
   const handleReviewSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!revName.trim() || !revSchool.trim() || !revQuote.trim()) return;
-    await submitReviewForModeration({
-      authorName: revName,
-      roleSchool: revSchool,
-      rating: 5,
-      quote: revQuote,
-    });
-    setRevSent(true);
-    setRevName('');
-    setRevSchool('');
-    setRevQuote('');
+    setRevSubmitting(true);
+    try {
+      await submitReviewForModeration({
+        authorName: revName,
+        roleSchool: revSchool,
+        rating: 5,
+        quote: revQuote,
+      });
+      setRevSent(true);
+      setRevName('');
+      setRevSchool('');
+      setRevQuote('');
+    } finally {
+      setRevSubmitting(false);
+    }
   };
 
   return (
-    <div className="space-y-8 sm:space-y-10 pt-2 sm:pt-3">
+    <div className="space-y-12 sm:space-y-16 pt-6 sm:pt-8">
       {/* =====================================================================
-          HERO SECTION
+          HERO SECTION — Gusto-Inspired Airy Editorial Surface
       ===================================================================== */}
-      <section className="py-3 sm:py-5 md:py-6 px-1 sm:px-3 lg:px-4 flex items-center">
-        <div className="w-full max-w-4xl">
-          <div className="min-w-0 text-center md:text-left flex flex-col items-center md:items-start space-y-3.5 sm:space-y-4 lg:space-y-5">
-            <div className="inline-flex items-center justify-center md:justify-start gap-3 text-[#123D32]">
-              <TlbStackedCrestSvg className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 text-[#123D32]" />
-              <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
-                CUSTOM MERCHANDISE FOR EVERY INSTITUTION
-              </span>
-            </div>
+      <section className="tlb-surface-mint px-6 sm:px-10 md:px-14 py-10 sm:py-14 lg:py-16">
+        <div className="max-w-4xl mx-auto md:mx-0 text-center md:text-left flex flex-col items-center md:items-start space-y-5 sm:space-y-6">
+          <div className="inline-flex items-center justify-center md:justify-start gap-3 text-[#073D30]">
+            <TlbStackedCrestSvg className="w-9 h-9 sm:w-11 sm:h-11 shrink-0 text-[#073D30]" />
+            <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#073D30]">
+              CUSTOM MERCHANDISE FOR EVERY INSTITUTION
+            </span>
+          </div>
 
-            <h1
-              className="font-bauhaus uppercase text-[#111111] leading-[0.9] tracking-[-0.02em] text-balance"
-              style={{ fontSize: 'clamp(2.4rem, 5vw, 5.4rem)' }}
+          <h1
+            className="font-bauhaus uppercase text-[#0F1A16] leading-[0.94] tracking-[-0.02em] text-balance"
+            style={{ fontSize: 'clamp(2.5rem, 5vw, 5.25rem)' }}
+          >
+            CUSTOM MERCH.
+            <br />
+            <span className="font-atomic text-[#073D30] inline-block">
+              EVERY CAMPUS.
+            </span>
+          </h1>
+
+          <p className="text-sm sm:text-base lg:text-lg text-[#4D5E57] leading-[1.65] max-w-2xl font-medium">
+            {settings.heroSubheadline ||
+              'THE LAST BENCH is a student lifestyle and custom merchandise brand in Bangladesh helping schools, colleges, universities, medical and engineering institutions, and student clubs create batch hoodies, varsity jackets, and custom apparel.'}
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3.5 w-full sm:w-auto pt-1">
+            <MagneticLink
+              href={routeToPath('custom-order')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('custom-order');
+              }}
+              wrapperClassName="w-full sm:w-auto"
+              className="w-full sm:w-auto min-h-[48px] sm:min-h-[52px] py-3.5 px-7 rounded-full tlb-btn-primary font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.07em] inline-flex items-center justify-center gap-2.5 cursor-pointer whitespace-nowrap"
             >
-              CUSTOM MERCH.
-              <br />
-              <span className="font-atomic text-[#123D32] inline-block -rotate-1 origin-center md:origin-left">
-                EVERY CAMPUS.
-              </span>
-            </h1>
+              <span>START CUSTOM ORDER</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            </MagneticLink>
+            <MagneticLink
+              href={routeToPath('shop')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('shop');
+              }}
+              strength={3.5}
+              labelStrength={6}
+              wrapperClassName="w-full sm:w-auto"
+              className="w-full sm:w-auto min-h-[48px] sm:min-h-[52px] py-3.5 px-7 rounded-full tlb-btn-secondary font-sugo text-sm sm:text-base font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+            >
+              <span>BROWSE STORE</span>
+            </MagneticLink>
+          </div>
 
-            <p className="text-sm sm:text-base lg:text-lg text-[#111111]/85 leading-[1.6] max-w-2xl font-medium">
-              {settings.heroSubheadline ||
-                'THE LAST BENCH is a student lifestyle and custom merchandise brand in Bangladesh helping schools, colleges, universities, medical and engineering institutions, and student clubs create batch hoodies, varsity jackets, and custom apparel.'}
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-start gap-3 w-full sm:w-auto">
-              <a
-                href={routeToPath('custom-order')}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('custom-order');
-                }}
-                className="w-full sm:w-auto min-h-[48px] sm:min-h-[52px] py-3.5 px-6 xl:px-7 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-3 playful-btn cursor-pointer whitespace-nowrap"
-              >
-                <span>START CUSTOM ORDER</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-              </a>
-              <a
-                href={routeToPath('shop')}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('shop');
-                }}
-                className="w-full sm:w-auto min-h-[48px] sm:min-h-[52px] py-3.5 px-6 xl:px-7 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] text-[#111111] font-sugo text-sm sm:text-base font-bold uppercase tracking-[0.1em] inline-flex items-center justify-center gap-2 playful-btn cursor-pointer whitespace-nowrap"
-              >
-                <span>BROWSE STORE</span>
-              </a>
-            </div>
-
-            <div className="pt-3.5 border-t-2 border-[#111111]/15 w-full max-w-xl flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1 font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#111111]/70">
-              <span>Quality Fabrics</span>
-              <span aria-hidden="true">·</span>
-              <span>Embroidery &amp; Printing</span>
-              <span aria-hidden="true">·</span>
-              <span>Free Design on 150+ Hoodies</span>
-            </div>
+          {/* Refined Horizontal Editorial Benefit Strip */}
+          <div className="pt-5 mt-2 border-t border-[#D4E5DC] w-full flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] text-[#4D5E57]">
+            <span className="text-[#0F1A16]">Quality Fabrics</span>
+            <span className="text-[#073D30]" aria-hidden="true">
+              ·
+            </span>
+            <span className="text-[#0F1A16]">Embroidery &amp; Printing</span>
+            <span className="text-[#073D30]" aria-hidden="true">
+              ·
+            </span>
+            <span className="text-[#073D30]">Free Design on 150+ Hoodies</span>
           </div>
         </div>
       </section>
 
       {/* =====================================================================
-          QUICK GUIDE — FIND WHAT YOU NEED IN ONE CLICK
+          QUICK ACTION CARDS — Refined 4-Column System
       ===================================================================== */}
-      <section aria-label="Quick Visitor Guide" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <section aria-label="Quick Visitor Guide" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {[
           {
             step: '01',
@@ -155,7 +177,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             desc: 'Get a quote for school, college, club, or event apparel.',
             route: 'custom-order' as AppRoute,
             cta: 'Start Quote →',
-            highlight: true,
+            variant: 'green' as const,
           },
           {
             step: '02',
@@ -163,7 +185,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             desc: 'Browse ready pieces and view batch tier discounts.',
             route: 'shop' as AppRoute,
             cta: 'Browse Store →',
-            highlight: false,
+            variant: 'mint' as const,
           },
           {
             step: '03',
@@ -171,7 +193,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             desc: 'Check live production, QC inspection & dispatch status.',
             route: 'track' as AppRoute,
             cta: 'Check Status →',
-            highlight: false,
+            variant: 'ivory' as const,
           },
           {
             step: '04',
@@ -179,64 +201,71 @@ export const HomePage: React.FC<HomePageProps> = ({
             desc: 'Onboard your institution or earn campus commissions.',
             route: 'ambassadors' as AppRoute,
             cta: 'Explore Program →',
-            highlight: false,
+            variant: 'soft' as const,
           },
-        ].map((card) => (
-          <a
-            key={card.step}
-            href={routeToPath(card.route)}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate(card.route);
-            }}
-            className={`rounded-2xl p-5 flex flex-col justify-between gap-3 playful-card cursor-pointer ${
-              card.highlight
-                ? 'bg-[#123D32] text-[#F2EEDB]'
-                : 'bg-[#FAF7EC] text-[#111111]'
-            }`}
-          >
-            <div className="space-y-1.5">
-              <div
-                className={`font-mono text-[11px] font-bold ${
-                  card.highlight ? 'text-[#D6B99A]' : 'text-[#123D32]'
-                }`}
-              >
-                {card.step}
-              </div>
-              <div className="font-sugo uppercase text-lg font-bold leading-tight">
-                {card.title}
-              </div>
-              <p
-                className={`text-xs leading-relaxed ${
-                  card.highlight ? 'text-[#F2EEDB]/85' : 'text-[#111111]/75'
-                }`}
-              >
-                {card.desc}
-              </p>
-            </div>
-            <div
-              className={`font-newmotor text-[11px] font-bold uppercase tracking-[0.08em] ${
-                card.highlight ? 'text-[#D6B99A]' : 'text-[#123D32]'
-              }`}
+        ].map((card) => {
+          const surfaceClass =
+            card.variant === 'green'
+              ? 'bg-[#073D30] text-[#FFFFFF] border border-[#063227] hover:bg-[#0B5241]'
+              : card.variant === 'mint'
+                ? 'bg-[#E1F6EA] text-[#0F1A16] border border-[#D4E5DC] hover:border-[#073D30]/40'
+                : card.variant === 'soft'
+                  ? 'bg-[#D2EFE0]/60 text-[#0F1A16] border border-[#B9E4CC] hover:border-[#073D30]/40'
+                  : 'bg-[#FFFFFF] text-[#0F1A16] border border-[#D4E5DC] hover:border-[#073D30]/40';
+
+          return (
+            <a
+              key={card.step}
+              href={routeToPath(card.route)}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(card.route);
+              }}
+              className={`rounded-[20px] p-6 flex flex-col justify-between gap-5 transition-all duration-150 hover:-translate-y-0.5 cursor-pointer ${surfaceClass}`}
             >
-              {card.cta}
-            </div>
-          </a>
-        ))}
+              <div className="space-y-2">
+                <div
+                  className={`font-mono text-xs font-semibold tabular-nums ${
+                    card.variant === 'green' ? 'text-[#D2EFE0]' : 'text-[#073D30]'
+                  }`}
+                >
+                  {card.step}
+                </div>
+                <div className="font-sugo uppercase text-lg font-bold leading-snug">
+                  {card.title}
+                </div>
+                <p
+                  className={`text-sm leading-relaxed ${
+                    card.variant === 'green' ? 'text-[#E1F6EA]/85' : 'text-[#4D5E57]'
+                  }`}
+                >
+                  {card.desc}
+                </p>
+              </div>
+              <div
+                className={`font-newmotor text-xs font-bold uppercase tracking-[0.07em] ${
+                  card.variant === 'green' ? 'text-[#FFFFFF]' : 'text-[#073D30]'
+                }`}
+              >
+                {card.cta}
+              </div>
+            </a>
+          );
+        })}
       </section>
 
       {/* =====================================================================
           SECTION 01 — LIVE STOREFRONT MERCHANDISE
       ===================================================================== */}
-      <section className="border-t-2 border-[#111111]/20 pt-8 sm:pt-12 space-y-6 sm:space-y-7">
+      <section className="border-t border-[#D4E5DC] pt-10 sm:pt-14 space-y-6 sm:space-y-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div>
-            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
-              01 / STOREFRONT MERCHANDISE
+          <div className="space-y-1.5">
+            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#073D30]">
+              01 · STOREFRONT MERCHANDISE
             </div>
             <h2
-              className="font-sugo font-bold uppercase text-[#111111] leading-[0.94] mt-1.5 tracking-[0.03em]"
-              style={{ fontSize: 'clamp(2.3rem, 5vw, 4.1rem)' }}
+              className="font-sugo font-bold uppercase text-[#0F1A16] leading-[0.98] tracking-[0.02em] text-balance"
+              style={{ fontSize: 'clamp(2.1rem, 4.4vw, 3.6rem)' }}
             >
               THE CLASSICS NEVER LEAVE.
             </h2>
@@ -249,7 +278,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 e.preventDefault();
                 onNavigate('shop');
               }}
-              className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] playful-btn cursor-pointer self-start lg:self-auto whitespace-nowrap inline-flex items-center"
+              className="min-h-[44px] px-6 py-2.5 rounded-full tlb-btn-secondary font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.08em] cursor-pointer self-start lg:self-auto whitespace-nowrap inline-flex items-center"
             >
               SHOP ALL ({products.length}) →
             </a>
@@ -257,97 +286,135 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {loadingCatalog ? (
-          <div className="rounded-3xl bg-[#FAF7EC] playful-card p-8 text-sm font-sugo text-[#555555]">
-            Loading live storefront catalog...
-          </div>
+          <CatalogSkeletonGrid count={3} />
         ) : products.length === 0 ? (
-          <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-xl">
-              <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
+          <div className="tlb-card p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="space-y-3 max-w-2xl">
+              <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#073D30]">
                 CATALOG UPDATE IN PROGRESS
               </div>
-              <h3 className="font-atomic uppercase text-2xl sm:text-3xl text-[#111111]">
+              <h3 className="font-atomic uppercase text-2xl sm:text-3xl text-[#0F1A16] leading-tight">
                 NO PRODUCTS LISTED YET.
               </h3>
-              <p className="text-sm text-[#111111]/80 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#4D5E57] leading-relaxed">
                 Ready-to-ship storefront items will appear here once published. You can place a
                 custom merchandise order for school batch hoodies, college hoodies, oversized or
                 regular t-shirts, varsity jackets, sweatshirts, or club and farewell apparel anytime.
               </p>
             </div>
-            <a
-              href={routeToPath('custom-order')}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('custom-order');
-              }}
-              className="min-h-[48px] px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer whitespace-nowrap shrink-0 self-start md:self-auto inline-flex items-center justify-center"
-            >
-              START CUSTOM ORDER →
-            </a>
+            <div className="flex flex-wrap gap-3 shrink-0">
+              <a
+                href={routeToPath('custom-order')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('custom-order');
+                }}
+                className="min-h-[48px] px-7 py-3.5 rounded-full tlb-btn-primary font-newmotor text-xs font-bold uppercase tracking-[0.08em] cursor-pointer whitespace-nowrap inline-flex items-center justify-center"
+              >
+                START CUSTOM ORDER →
+              </a>
+              <a
+                href={routeToPath('collections')}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('collections');
+                }}
+                className="min-h-[48px] px-6 py-3.5 rounded-full tlb-btn-secondary font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.08em] cursor-pointer whitespace-nowrap inline-flex items-center justify-center"
+              >
+                VIEW CATEGORIES
+              </a>
+            </div>
           </div>
         ) : (
-          <>
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.25 }}
+            className="space-y-6"
+          >
             {availableCategories.length > 1 && (
-              <div className="flex items-center gap-2.5 overflow-x-auto pb-2 -mx-1 px-1">
-                {availableCategories.map((tab) => (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => setActiveTab(tab)}
-                    className={`min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.08em] whitespace-nowrap shrink-0 transition-all cursor-pointer border-2 border-[#111111] ${
-                      activeTab === tab
-                        ? 'bg-[#111111] text-[#F2EEDB] shadow-[2px_2px_0px_#123D32]'
-                        : 'bg-[#FAF7EC] text-[#111111] hover:bg-[#E7E1CC]'
-                    }`}
-                  >
-                    {tab === 'All' ? 'ALL CLASSICS' : tab}
-                  </button>
-                ))}
-              </div>
+              <LayoutGroup id="tlb-home-tabs">
+                <div className="flex items-center gap-2 overflow-x-auto pb-2 -mx-1 px-1">
+                  {availableCategories.map((tab) => {
+                    const isActive = activeTab === tab;
+                    return (
+                      <button
+                        key={tab}
+                        type="button"
+                        onClick={() => setActiveTab(tab)}
+                        aria-pressed={isActive}
+                        className={`relative min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.06em] whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
+                          isActive
+                            ? 'text-[#FFFFFF] border-transparent'
+                            : 'bg-[#FFFFFF] text-[#0F1A16] border-[#D4E5DC] hover:border-[#073D30]/40 hover:bg-[#E1F6EA]'
+                        }`}
+                      >
+                        {isActive && (
+                          <motion.span
+                            layoutId="tlb-home-cat-pill"
+                            transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.78 }}
+                            className="absolute inset-0 rounded-full bg-[#073D30]"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <span className="relative z-10">
+                          {tab === 'All' ? 'ALL CLASSICS' : tab}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </LayoutGroup>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {displayedProducts.map((product, idx) => {
                 const maxDiscount = product.bulkTiers.reduce(
                   (max, t) => Math.max(max, t.discountPercent),
                   0,
                 );
+                const saved = isSaved(product.id);
                 return (
                   <article
                     key={product.id}
-                    className="group rounded-3xl bg-[#FAF7EC] playful-card p-4 sm:p-5 flex flex-col justify-between"
+                    className="group tlb-card tlb-card-hover p-5 flex flex-col justify-between"
                   >
                     <div>
                       <div
                         onClick={() => onSelectProduct(product)}
-                        className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#E7E1CC] border-2 border-[#111111] cursor-pointer"
+                        className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#E1F6EA] border border-[#D4E5DC] cursor-pointer"
                       >
                         <ResilientImage
                           src={product.imageUrl}
                           alt={`${product.name} — ${product.category} by THE LAST BENCH Bangladesh`}
                           priority={idx < 3}
-                          className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                         />
-                        {maxDiscount > 0 && (
-                          <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#123D32] text-[#F2EEDB] border border-[#111111] font-ethnocentric text-[9px] uppercase tracking-wider -rotate-2">
-                            Up to {maxDiscount}% Off
-                          </span>
-                        )}
+                        <div className="absolute top-3 right-3 z-10">
+                          <LiquidHeartButton
+                            saved={saved}
+                            label={saved ? `Remove ${product.name} from saved` : `Save ${product.name}`}
+                            onToggle={(e) => {
+                              e.stopPropagation();
+                              toggleSaved(product.id);
+                            }}
+                          />
+                        </div>
                       </div>
 
-                      <div className="pt-4 px-1 space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-sugo text-xs font-bold uppercase tracking-[0.12em] text-[#555555] truncate">
+                      <div className="pt-4 space-y-2">
+                        <div className="flex items-center justify-between gap-2 text-xs text-[#4D5E57]">
+                          <span className="font-sugo font-bold uppercase tracking-[0.08em] truncate">
                             {product.category}
+                            {maxDiscount > 0 ? ` · Up to ${maxDiscount}% Off Bulk` : ''}
                           </span>
                           <div className="flex items-center gap-1.5 shrink-0">
                             {product.colors.slice(0, 3).map((c) => (
                               <span
                                 key={c}
                                 title={c}
-                                className="w-3.5 h-3.5 rounded-full border-2 border-[#111111]"
-                                style={{ backgroundColor: SWATCH_COLORS[c] || '#123D32' }}
+                                className="w-3 h-3 rounded-full border border-[#0F1A16]/30"
+                                style={{ backgroundColor: SWATCH_COLORS[c] || '#073D30' }}
                               />
                             ))}
                           </div>
@@ -357,29 +424,29 @@ export const HomePage: React.FC<HomePageProps> = ({
                           <button
                             type="button"
                             onClick={() => onSelectProduct(product)}
-                            className="text-left font-sugo text-lg sm:text-xl uppercase font-bold text-[#111111] group-hover:text-[#123D32] transition-colors cursor-pointer min-w-0 truncate"
+                            className="text-left font-sugo text-lg sm:text-xl uppercase font-bold text-[#0F1A16] group-hover:text-[#073D30] transition-colors cursor-pointer min-w-0 truncate"
                           >
                             {product.name}
                           </button>
-                          <span className="font-mono text-sm font-bold text-[#111111] tabular-nums shrink-0">
+                          <span className="font-mono text-sm font-bold text-[#0F1A16] tabular-nums shrink-0">
                             ৳{product.basePriceBdt.toLocaleString()}
                           </span>
                         </div>
 
-                        <p className="text-xs text-[#111111]/75 line-clamp-2 leading-relaxed">
+                        <p className="text-xs sm:text-sm text-[#4D5E57] line-clamp-2 leading-relaxed">
                           {product.description}
                         </p>
                       </div>
                     </div>
 
-                    <div className="pt-4 mt-4 px-1 border-t-2 border-[#111111]/12 flex items-center justify-between gap-3">
-                      <span className="font-sugo text-xs font-bold text-[#555555]">
+                    <div className="pt-4 mt-4 border-t border-[#D4E5DC] flex items-center justify-between gap-3">
+                      <span className="font-mono text-xs font-semibold text-[#4D5E57] tabular-nums">
                         MOQ {product.moq} PCS
                       </span>
                       <button
                         type="button"
                         onClick={() => onSelectProduct(product)}
-                        className="min-h-[40px] px-5 py-2 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-[11px] font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer whitespace-nowrap"
+                        className="min-h-[40px] px-5 py-2 rounded-full tlb-btn-primary font-newmotor text-[11px] font-bold uppercase tracking-[0.07em] cursor-pointer whitespace-nowrap"
                       >
                         CUSTOMIZE &amp; BUY
                       </button>
@@ -388,73 +455,75 @@ export const HomePage: React.FC<HomePageProps> = ({
                 );
               })}
             </div>
-          </>
+          </motion.div>
         )}
       </section>
 
       {/* =====================================================================
           SECTION 02 — HOW IT WORKS & DESIGN SERVICES
       ===================================================================== */}
-      <section className="border-t-2 border-[#111111]/20 pt-8 sm:pt-12 space-y-6">
-        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-10 lg:p-12 space-y-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+      <section className="border-t border-[#D4E5DC] pt-10 sm:pt-14 space-y-6">
+        <div className="tlb-card p-6 sm:p-10 lg:p-12 space-y-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-5 space-y-4">
-              <TlbDeskLockupSvg className="w-36 sm:w-48 h-auto text-[#123D32]" />
-              <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
-                02 / HOW IT WORKS
+              <TlbDeskLockupSvg className="w-36 sm:w-44 h-auto text-[#073D30]" />
+              <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#073D30]">
+                02 · HOW IT WORKS
               </div>
               <h2
-                className="font-bauhaus uppercase text-[#111111] leading-[0.94] text-balance"
-                style={{ fontSize: 'clamp(2rem, 4.2vw, 3.4rem)' }}
+                className="font-bauhaus uppercase text-[#0F1A16] leading-[0.96] text-balance"
+                style={{ fontSize: 'clamp(2rem, 4vw, 3.3rem)' }}
               >
                 FROM IDEA TO INSPECTION.
               </h2>
-            </div>
-
-            <div className="lg:col-span-7 space-y-4">
-              <p className="text-sm sm:text-base text-[#111111]/85 leading-relaxed font-medium">
+              <p className="text-sm sm:text-base text-[#4D5E57] leading-relaxed font-medium">
                 Whether you represent a school, college, university, medical college, engineering
                 institution, department, student club, organization, or simply have a custom
                 merchandise idea, we make high-quality institutional apparel accessible to everyone.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-5 gap-3 pt-2">
-                {[
-                  { step: '01', text: 'Share design ideas, references, or requirements' },
-                  { step: '02', text: 'Choose product, quantity, fabric & options' },
-                  { step: '03', text: 'Our team reviews & provides a quotation' },
-                  { step: '04', text: 'After approval, we arrange production' },
-                  { step: '05', text: 'Quality inspection before delivery' },
-                ].map((item) => (
-                  <div
-                    key={item.step}
-                    className="rounded-2xl border-2 border-[#111111]/20 bg-[#F2EEDB] p-3.5 space-y-1"
-                  >
-                    <div className="font-mono text-xs font-bold text-[#123D32]">{item.step}</div>
-                    <div className="text-xs text-[#111111]/85 leading-snug font-medium">
-                      {item.text}
-                    </div>
-                  </div>
-                ))}
+              <div className="pt-1">
+                <a
+                  href={routeToPath('about')}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('about');
+                  }}
+                  className="min-h-[44px] px-6 py-2.5 rounded-full tlb-btn-secondary font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.08em] cursor-pointer inline-flex items-center"
+                >
+                  EXPLORE OUR QUALITY &amp; STORY →
+                </a>
               </div>
-              <a
-                href={routeToPath('about')}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('about');
-                }}
-                className="min-h-[44px] px-6 py-3 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] playful-btn cursor-pointer inline-flex items-center"
-              >
-                EXPLORE OUR QUALITY &amp; STORY →
-              </a>
+            </div>
+
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              {[
+                { step: '01', text: 'Share design ideas, references, or requirements' },
+                { step: '02', text: 'Choose product, quantity, fabric & options' },
+                { step: '03', text: 'Our team reviews & provides a quotation' },
+                { step: '04', text: 'After approval, we arrange production' },
+                { step: '05', text: 'Quality inspection before delivery' },
+              ].map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-2xl border border-[#D4E5DC] bg-[#E1F6EA]/70 p-5 space-y-2 flex flex-col justify-between"
+                >
+                  <div className="font-mono text-xs font-bold text-[#073D30] tabular-nums">
+                    STEP {item.step}
+                  </div>
+                  <div className="text-sm text-[#0F1A16] leading-snug font-medium">
+                    {item.text}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
 
-          <div className="border-t-2 border-[#111111]/15 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <div className="lg:col-span-7 space-y-3">
-              <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
+          <div className="border-t border-[#D4E5DC] pt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#073D30]">
                 DESIGN SERVICES · THREE WAYS TO CREATE
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {[
                   {
                     title: 'Ready-Made Design',
@@ -471,26 +540,26 @@ export const HomePage: React.FC<HomePageProps> = ({
                 ].map((opt) => (
                   <div
                     key={opt.title}
-                    className="rounded-2xl border-2 border-[#111111]/20 bg-[#F2EEDB] p-4 space-y-1"
+                    className="rounded-2xl border border-[#D4E5DC] bg-[#F2FBF6] p-5 space-y-1.5"
                   >
-                    <div className="font-sugo uppercase text-sm font-bold text-[#111111]">
+                    <div className="font-sugo uppercase text-sm font-bold text-[#0F1A16]">
                       {opt.title}
                     </div>
-                    <p className="text-xs text-[#555555] leading-relaxed">{opt.desc}</p>
+                    <p className="text-xs text-[#4D5E57] leading-relaxed">{opt.desc}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl ink-texture text-[#F2EEDB] p-5 sm:p-6 flex flex-col justify-between border-2 border-[#000000] space-y-3">
-              <div className="space-y-1.5">
-                <div className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#D6B99A]">
+            <div className="lg:col-span-5 tlb-surface-green p-6 sm:p-7 flex flex-col justify-between space-y-4">
+              <div className="space-y-2">
+                <div className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#D2EFE0]">
                   FREE DESIGNER OFFER
                 </div>
-                <h3 className="font-bauhaus uppercase text-xl sm:text-2xl text-[#F2EEDB] leading-tight">
+                <h3 className="font-bauhaus uppercase text-xl sm:text-2xl text-[#FFFFFF] leading-tight">
                   150+ CONFIRMED HOODIES = FREE DESIGN.
                 </h3>
-                <p className="text-xs text-[#F2EEDB]/80 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#E1F6EA]/85 leading-relaxed">
                   For confirmed hoodie orders exceeding 150 pieces, professional design services are
                   provided free of charge with no separate designer fee.
                 </p>
@@ -501,7 +570,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   e.preventDefault();
                   onNavigate('custom-order');
                 }}
-                className="min-h-[42px] px-5 py-2.5 rounded-full bg-[#123D32] hover:bg-[#195243] text-[#F2EEDB] font-newmotor text-[11px] font-bold uppercase tracking-[0.08em] border border-[#D6B99A]/40 cursor-pointer self-start whitespace-nowrap inline-flex items-center"
+                className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#FFFFFF] hover:bg-[#E1F6EA] text-[#073D30] font-newmotor text-[11px] font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer self-start whitespace-nowrap inline-flex items-center"
               >
                 REQUEST A QUOTATION →
               </a>
@@ -513,31 +582,34 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           SECTION 03 & 04 — CUSTOM MERCHANDISE + AMBASSADOR PROGRAM
       ===================================================================== */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
-        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-10 flex flex-col justify-between gap-7">
-          <div className="space-y-3 sm:space-y-4">
-            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
-              03 / CUSTOM INSTITUTIONAL MERCHANDISE
+      <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="tlb-card p-6 sm:p-10 flex flex-col justify-between gap-7">
+          <div className="space-y-4">
+            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#073D30]">
+              03 · CUSTOM INSTITUTIONAL MERCHANDISE
             </div>
             <h2
-              className="font-atomic uppercase text-[#111111] leading-[0.96]"
-              style={{ fontSize: 'clamp(2rem, 4vw, 3.4rem)' }}
+              className="font-atomic uppercase text-[#0F1A16] leading-[0.98]"
+              style={{ fontSize: 'clamp(2rem, 3.8vw, 3.2rem)' }}
             >
               ANY BATCH. ANY INSTITUTION.
             </h2>
-            <p className="text-sm text-[#111111]/80 leading-relaxed">
+            <p className="text-sm text-[#4D5E57] leading-relaxed">
               Click any merchandise type below to jump straight into a custom order quotation for your
               school, college, university, club, or batch:
             </p>
-            <div className="flex flex-wrap gap-2 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
               {PRODUCT_CATEGORIES.map((category) => (
                 <button
                   key={category}
                   type="button"
                   onClick={() => onOrderCategory(category)}
-                  className="px-3.5 py-2 rounded-full border-2 border-[#111111] bg-[#F2EEDB] hover:bg-[#123D32] hover:text-[#F2EEDB] font-sugo text-xs font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl border border-[#D4E5DC] bg-[#F2FBF6] hover:bg-[#E1F6EA] hover:border-[#073D30]/40 hover:text-[#073D30] text-[#0F1A16] font-sugo text-xs font-bold uppercase tracking-[0.05em] transition-colors cursor-pointer flex items-center justify-between text-left"
                 >
-                  {category} →
+                  <span className="truncate">{category}</span>
+                  <span className="text-[#073D30] ml-2 shrink-0" aria-hidden="true">
+                    →
+                  </span>
                 </button>
               ))}
             </div>
@@ -549,32 +621,59 @@ export const HomePage: React.FC<HomePageProps> = ({
               e.preventDefault();
               onNavigate('custom-order');
             }}
-            className="w-full min-h-[50px] py-4 px-6 sm:px-7 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] flex items-center justify-between playful-btn cursor-pointer"
+            className="w-full min-h-[50px] py-3.5 px-7 rounded-full tlb-btn-primary font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] flex items-center justify-between cursor-pointer"
           >
             <span>START YOUR CUSTOM ORDER</span>
             <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </a>
         </div>
 
-        <div className="rounded-3xl bg-[#E7E1CC] playful-card p-6 sm:p-10 flex flex-col justify-between gap-7">
-          <div className="space-y-3 sm:space-y-4">
-            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
-              04 / OUR AMBASSADOR PROGRAM
+        <div className="tlb-surface-mint p-6 sm:p-10 flex flex-col justify-between gap-7">
+          <div className="space-y-4">
+            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#073D30]">
+              04 · OUR AMBASSADOR PROGRAM
             </div>
             <h2
-              className="font-bauhaus uppercase text-[#111111] leading-[0.96]"
-              style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.5rem)' }}
+              className="font-bauhaus uppercase text-[#0F1A16] leading-[0.98]"
+              style={{ fontSize: 'clamp(2rem, 4vw, 3.3rem)' }}
             >
               REPRESENT YOUR INSTITUTION.
             </h2>
-            <p className="text-sm text-[#111111]/80 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#4D5E57] leading-relaxed">
               We welcome students across schools, colleges, universities, medical colleges, and
               engineering institutions to connect their communities with THE LAST BENCH and earn{' '}
-              <span className="font-bold">
+              <span className="font-bold text-[#073D30] font-mono tabular-nums">
                 {settings.starterCommissionRate}%–{settings.topPerformerCommissionRate}%
               </span>{' '}
               commission on eligible completed orders.
             </p>
+
+            <div className="grid grid-cols-3 gap-3 pt-2">
+              <div className="rounded-2xl bg-[#FFFFFF] border border-[#D4E5DC] p-4">
+                <div className="font-sugo text-[11px] uppercase font-bold text-[#4D5E57]">
+                  Starter
+                </div>
+                <div className="font-mono text-xl font-bold text-[#0F1A16] tabular-nums mt-1">
+                  {settings.starterCommissionRate}%
+                </div>
+              </div>
+              <div className="rounded-2xl bg-[#FFFFFF] border border-[#D4E5DC] p-4">
+                <div className="font-sugo text-[11px] uppercase font-bold text-[#073D30]">
+                  Active
+                </div>
+                <div className="font-mono text-xl font-bold text-[#073D30] tabular-nums mt-1">
+                  {settings.activeCommissionRate}%
+                </div>
+              </div>
+              <div className="rounded-2xl bg-[#073D30] text-[#FFFFFF] p-4">
+                <div className="font-sugo text-[11px] uppercase font-bold text-[#D2EFE0]">
+                  Top Tier
+                </div>
+                <div className="font-mono text-xl font-bold text-[#FFFFFF] tabular-nums mt-1">
+                  {settings.topPerformerCommissionRate}%
+                </div>
+              </div>
+            </div>
           </div>
 
           <a
@@ -583,7 +682,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               e.preventDefault();
               onNavigate('ambassadors');
             }}
-            className="w-full min-h-[50px] py-4 px-6 sm:px-7 rounded-full bg-[#111111] hover:bg-[#123D32] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] flex items-center justify-between playful-btn cursor-pointer"
+            className="w-full min-h-[50px] py-3.5 px-7 rounded-full tlb-btn-primary font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] flex items-center justify-between cursor-pointer"
           >
             <span>JOIN THE NETWORK</span>
             <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -594,20 +693,20 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* =====================================================================
           REAL VERIFIED FEEDBACK
       ===================================================================== */}
-      <section className="border-t-2 border-[#111111]/20 pt-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <section className="border-t border-[#D4E5DC] pt-10 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
+            <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#073D30]">
               COMMUNITY NOTES
             </div>
-            <h2 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#111111] mt-1">
+            <h2 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#0F1A16] mt-1">
               {reviews.length > 0 ? 'VERIFIED BATCH REVIEWS' : 'SHARE YOUR BATCH EXPERIENCE'}
             </h2>
           </div>
           <button
             type="button"
             onClick={() => setShowReviewForm((p) => !p)}
-            className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] font-sugo text-xs font-bold uppercase tracking-[0.1em] playful-btn cursor-pointer self-start"
+            className="min-h-[44px] px-6 py-2.5 rounded-full tlb-btn-secondary font-sugo text-xs font-bold uppercase tracking-[0.08em] cursor-pointer self-start"
           >
             {showReviewForm ? 'CLOSE FORM' : 'SUBMIT BATCH REVIEW'}
           </button>
@@ -616,17 +715,14 @@ export const HomePage: React.FC<HomePageProps> = ({
         {reviews.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {reviews.map((r) => (
-              <div
-                key={r.id}
-                className="rounded-3xl bg-[#FAF7EC] playful-card p-6 space-y-3"
-              >
-                <div className="font-mono text-xs text-[#123D32]">{'★'.repeat(r.rating)}</div>
-                <p className="text-sm text-[#111111]/85 leading-relaxed">“{r.quote}”</p>
-                <div className="pt-1">
-                  <div className="font-sugo text-sm uppercase font-bold text-[#111111]">
+              <div key={r.id} className="tlb-card p-6 space-y-3">
+                <div className="font-mono text-xs text-[#073D30]">{'★'.repeat(r.rating)}</div>
+                <p className="text-sm text-[#0F1A16] leading-relaxed">“{r.quote}”</p>
+                <div className="pt-2 border-t border-[#D4E5DC]">
+                  <div className="font-sugo text-sm uppercase font-bold text-[#0F1A16]">
                     {r.authorName}
                   </div>
-                  <div className="font-sugo text-xs text-[#555555]">{r.roleSchool}</div>
+                  <div className="font-sugo text-xs text-[#4D5E57]">{r.roleSchool}</div>
                 </div>
               </div>
             ))}
@@ -634,12 +730,9 @@ export const HomePage: React.FC<HomePageProps> = ({
         )}
 
         {showReviewForm && (
-          <form
-            onSubmit={handleReviewSubmit}
-            className="rounded-3xl bg-[#FAF7EC] playful-card p-6 sm:p-8 space-y-4 max-w-xl"
-          >
+          <form onSubmit={handleReviewSubmit} className="tlb-card p-6 sm:p-8 space-y-4 max-w-xl">
             {revSent ? (
-              <p className="text-sm font-medium text-[#123D32]">
+              <p className="text-sm font-medium text-[#073D30]">
                 Thank you! Your batch review has been submitted for verification.
               </p>
             ) : (
@@ -651,7 +744,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     placeholder="Your Name *"
                     value={revName}
                     onChange={(e) => setRevName(e.target.value)}
-                    className="px-4 py-2.5 text-sm rounded-xl border-2 border-[#111111]/25 bg-[#F2EEDB]"
+                    className="px-4 py-2.5 text-sm tlb-input"
                   />
                   <input
                     type="text"
@@ -659,7 +752,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     placeholder="School & Batch *"
                     value={revSchool}
                     onChange={(e) => setRevSchool(e.target.value)}
-                    className="px-4 py-2.5 text-sm rounded-xl border-2 border-[#111111]/25 bg-[#F2EEDB]"
+                    className="px-4 py-2.5 text-sm tlb-input"
                   />
                 </div>
                 <textarea
@@ -668,14 +761,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                   placeholder="Tell us about your batch order..."
                   value={revQuote}
                   onChange={(e) => setRevQuote(e.target.value)}
-                  className="w-full px-4 py-2.5 text-sm rounded-xl border-2 border-[#111111]/25 bg-[#F2EEDB]"
+                  className="w-full px-4 py-2.5 text-sm tlb-input"
                 />
-                <button
+                <ProgressSubmitButton
                   type="submit"
-                  className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#123D32] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer"
+                  loading={revSubmitting}
+                  loadingLabel="SUBMITTING..."
+                  className="min-h-[44px] px-6 py-2.5 rounded-full tlb-btn-primary font-newmotor text-xs font-bold uppercase tracking-[0.08em] cursor-pointer"
                 >
                   SUBMIT REVIEW
-                </button>
+                </ProgressSubmitButton>
               </>
             )}
           </form>
@@ -683,42 +778,43 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* =====================================================================
-          FINAL BRAND STATEMENT (ATOMIC BEERS + BAUHAUS)
+          FINAL BRAND STATEMENT
       ===================================================================== */}
-      <section className="ink-texture text-[#F2EEDB] rounded-3xl p-6 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-7 border-2 border-[#000000] shadow-[6px_6px_0px_#123D32]">
+      <section className="tlb-surface-green p-8 sm:p-12 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
         <div className="space-y-3">
-          <TlbDeskLockupSvg className="w-36 sm:w-48 h-auto text-[#F2EEDB]" />
-          <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.16em] text-[#D6B99A]">
+          <TlbDeskLockupSvg className="w-36 sm:w-44 h-auto text-[#FFFFFF]" />
+          <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.16em] text-[#D2EFE0]">
             MADE FOR EVERY MEMORY
           </div>
           <h2
-            className="font-atomic uppercase leading-[0.94] text-[#F2EEDB]"
-            style={{ fontSize: 'clamp(2.3rem, 5.4vw, 4.3rem)' }}
+            className="font-atomic uppercase leading-[0.96] text-[#FFFFFF]"
+            style={{ fontSize: 'clamp(2.2rem, 5vw, 4rem)' }}
           >
             SCHOOL DAYS END.
             <br />
-            <span className="font-bauhaus text-[#D6B99A]">MEMORIES DON&apos;T.</span>
+            <span className="font-bauhaus text-[#D2EFE0]">MEMORIES DON&apos;T.</span>
           </h2>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-3 shrink-0 w-full lg:w-auto">
-          <a
+        <div className="flex flex-col sm:flex-row gap-3.5 shrink-0 w-full lg:w-auto">
+          <MagneticLink
             href={routeToPath('custom-order')}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('custom-order');
             }}
-            className="min-h-[48px] px-6 sm:px-7 py-3.5 rounded-full bg-[#123D32] hover:bg-[#195243] text-[#F2EEDB] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] border-2 border-[#D6B99A]/40 transition-colors cursor-pointer whitespace-nowrap text-center inline-flex items-center justify-center"
+            wrapperClassName="w-full sm:w-auto"
+            className="min-h-[48px] px-7 py-3.5 rounded-full bg-[#FFFFFF] hover:bg-[#E1F6EA] text-[#073D30] font-newmotor text-xs sm:text-sm font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap text-center inline-flex items-center justify-center"
           >
             START YOUR CUSTOM ORDER →
-          </a>
+          </MagneticLink>
           <a
             href={routeToPath('shop')}
             onClick={(e) => {
               e.preventDefault();
               onNavigate('shop');
             }}
-            className="min-h-[48px] px-6 sm:px-7 py-3.5 rounded-full border-2 border-[#F2EEDB]/50 hover:bg-[#F2EEDB] hover:text-[#111111] text-[#F2EEDB] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.1em] transition-colors cursor-pointer whitespace-nowrap text-center inline-flex items-center justify-center"
+            className="min-h-[48px] px-7 py-3.5 rounded-full border border-[#D2EFE0]/50 hover:bg-[#FFFFFF]/10 text-[#FFFFFF] font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer whitespace-nowrap text-center inline-flex items-center justify-center"
           >
             BROWSE STORE
           </a>

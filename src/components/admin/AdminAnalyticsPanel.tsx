@@ -128,15 +128,17 @@ export const AdminAnalyticsPanel: React.FC<AdminAnalyticsPanelProps> = ({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-zinc-900">Business &amp; Profit Analytics</h2>
-          <p className="text-xs text-zinc-500">
+          <h2 className="font-bauhaus uppercase text-2xl text-[#0F1A16]">
+            Business &amp; Profit Analytics
+          </h2>
+          <p className="text-xs text-[#4D5E57] mt-0.5">
             Live metrics computed strictly from recorded Firestore orders, unit costs, and expenses
           </p>
         </div>
         <button
           type="button"
           onClick={handleExportReport}
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium border border-zinc-300 bg-white rounded-lg hover:border-zinc-900 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold tlb-btn-secondary rounded-full cursor-pointer shrink-0"
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
           Export Financial CSV
@@ -157,9 +159,9 @@ export const AdminAnalyticsPanel: React.FC<AdminAnalyticsPanelProps> = ({
           { label: 'Commission Liability', val: `৳${commissionLiabilities.toLocaleString()}` },
           { label: 'Refunds', val: `৳${totalRefunds.toLocaleString()}` },
         ].map((kpi) => (
-          <div key={kpi.label} className="bg-white border border-zinc-200 rounded-xl p-4">
-            <div className="text-xs text-zinc-500">{kpi.label}</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-zinc-900 mt-1">
+          <div key={kpi.label} className="tlb-card p-4">
+            <div className="text-xs text-[#4D5E57] font-medium">{kpi.label}</div>
+            <div className="text-lg font-bold font-mono tabular-nums text-[#0F1A16] mt-1">
               {kpi.val}
             </div>
           </div>
@@ -167,44 +169,44 @@ export const AdminAnalyticsPanel: React.FC<AdminAnalyticsPanelProps> = ({
       </div>
 
       {/* Profit Waterfall Distinction */}
-      <div className="bg-white border border-zinc-200 rounded-xl p-6">
-        <h3 className="text-sm font-bold text-zinc-900 mb-4">
+      <div className="tlb-card p-6">
+        <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.08em] text-[#0F1A16] mb-4">
           Unit Economics &amp; Profit Breakdown
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="p-4 rounded-lg bg-[#FAF9F6] border border-zinc-200">
-            <div className="text-xs text-zinc-500">Gross Revenue</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-zinc-900 mt-1">
+          <div className="p-4 rounded-[16px] bg-[#F2FBF6] border border-[#D4E5DC]">
+            <div className="text-xs text-[#4D5E57]">Gross Revenue</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#0F1A16] mt-1">
               ৳{totalRevenue.toLocaleString()}
             </div>
-            <div className="text-[11px] text-zinc-500 mt-1">
+            <div className="text-[11px] text-[#4D5E57] mt-1">
               Collected Eligible: ৳{collectedRevenue.toLocaleString()}
             </div>
           </div>
-          <div className="p-4 rounded-lg bg-[#FAF9F6] border border-zinc-200">
-            <div className="text-xs text-zinc-500">Gross Profit</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-zinc-900 mt-1">
+          <div className="p-4 rounded-[16px] bg-[#F2FBF6] border border-[#D4E5DC]">
+            <div className="text-xs text-[#4D5E57]">Gross Profit</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#0F1A16] mt-1">
               ৳{grossProfit.toLocaleString()}
             </div>
-            <div className="text-[11px] text-zinc-500 mt-1">
+            <div className="text-[11px] text-[#4D5E57] mt-1">
               After Est. Mfg (৳{estManufacturing.toLocaleString()})
             </div>
           </div>
-          <div className="p-4 rounded-lg bg-[#FAF9F6] border border-zinc-200">
-            <div className="text-xs text-zinc-500">Contribution Margin</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-[#0E4D37] mt-1">
+          <div className="p-4 rounded-[16px] bg-[#E1F6EA] border border-[#D2EFE0]">
+            <div className="text-xs text-[#073D30] font-medium">Contribution Margin</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#073D30] mt-1">
               ৳{contributionMargin.toLocaleString()}
             </div>
-            <div className="text-[11px] text-zinc-500 mt-1">
+            <div className="text-[11px] text-[#4D5E57] mt-1">
               After Pack/Delivery &amp; Commissions
             </div>
           </div>
-          <div className="p-4 rounded-lg bg-[#0B0D12] text-white">
-            <div className="text-xs text-zinc-400">Net Profit</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-[#E5B85C] mt-1">
+          <div className="p-4 rounded-[16px] tlb-surface-green">
+            <div className="text-xs text-[#D2EFE0]">Net Profit</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#FFFFFF] mt-1">
               ৳{netProfit.toLocaleString()}
             </div>
-            <div className="text-[11px] text-zinc-400 mt-1">
+            <div className="text-[11px] text-[#D2EFE0]/85 mt-1">
               After Ops Expenses (৳{operationalExpenses.toLocaleString()})
             </div>
           </div>
@@ -213,26 +215,28 @@ export const AdminAnalyticsPanel: React.FC<AdminAnalyticsPanelProps> = ({
 
       {/* Monthly Trend + Top Performers */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-6 bg-white border border-zinc-200 rounded-xl p-6">
-          <h3 className="text-sm font-bold text-zinc-900 mb-4">Monthly Sales Trend</h3>
+        <div className="lg:col-span-6 tlb-card p-6">
+          <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.08em] text-[#0F1A16] mb-4">
+            Monthly Sales Trend
+          </h3>
           {monthlySeries.length === 0 ? (
-            <p className="text-xs text-zinc-500 py-10 text-center">
+            <p className="text-xs text-[#4D5E57] py-10 text-center">
               No sales recorded yet. Revenue bars will appear here as orders are placed.
             </p>
           ) : (
-            <div className="flex items-end gap-4 h-44 pt-4 border-b border-zinc-200">
+            <div className="flex items-end gap-4 h-44 pt-4 border-b border-[#D4E5DC]">
               {monthlySeries.map(([month, val]) => {
                 const heightPct = Math.max(8, Math.round((val / maxMonthly) * 100));
                 return (
                   <div key={month} className="flex-1 flex flex-col items-center justify-end h-full">
-                    <span className="text-[10px] font-mono tabular-nums text-zinc-600 mb-1">
+                    <span className="text-[10px] font-mono tabular-nums text-[#4D5E57] mb-1">
                       ৳{Math.round(val / 1000)}k
                     </span>
                     <div
-                      className="w-full max-w-[44px] bg-[#0E4D37] rounded-t-md transition-all"
+                      className="w-full max-w-[44px] bg-[#073D30] rounded-t-lg transition-all"
                       style={{ height: `${heightPct}%` }}
                     />
-                    <span className="text-[11px] text-zinc-500 mt-2">{month}</span>
+                    <span className="text-[11px] text-[#4D5E57] mt-2">{month}</span>
                   </div>
                 );
               })}
@@ -240,16 +244,18 @@ export const AdminAnalyticsPanel: React.FC<AdminAnalyticsPanelProps> = ({
           )}
         </div>
 
-        <div className="lg:col-span-3 bg-white border border-zinc-200 rounded-xl p-6">
-          <h3 className="text-sm font-bold text-zinc-900 mb-3">Top-Performing Schools</h3>
+        <div className="lg:col-span-3 tlb-card p-6">
+          <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.08em] text-[#0F1A16] mb-3">
+            Top-Performing Schools
+          </h3>
           {topSchools.length === 0 ? (
-            <p className="text-xs text-zinc-500">No school orders yet.</p>
+            <p className="text-xs text-[#4D5E57]">No school orders yet.</p>
           ) : (
             <ul className="space-y-2.5 text-xs">
               {topSchools.map(([name, val]) => (
                 <li key={name} className="flex justify-between gap-2">
-                  <span className="truncate text-zinc-700">{name}</span>
-                  <span className="font-mono tabular-nums font-semibold">
+                  <span className="truncate text-[#0F1A16]">{name}</span>
+                  <span className="font-mono tabular-nums font-semibold text-[#073D30]">
                     ৳{val.toLocaleString()}
                   </span>
                 </li>
@@ -258,16 +264,18 @@ export const AdminAnalyticsPanel: React.FC<AdminAnalyticsPanelProps> = ({
           )}
         </div>
 
-        <div className="lg:col-span-3 bg-white border border-zinc-200 rounded-xl p-6">
-          <h3 className="text-sm font-bold text-zinc-900 mb-3">Top Ambassadors</h3>
+        <div className="lg:col-span-3 tlb-card p-6">
+          <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.08em] text-[#0F1A16] mb-3">
+            Top Ambassadors
+          </h3>
           {topAmbassadors.length === 0 ? (
-            <p className="text-xs text-zinc-500">No verified ambassador sales yet.</p>
+            <p className="text-xs text-[#4D5E57]">No verified ambassador sales yet.</p>
           ) : (
             <ul className="space-y-2.5 text-xs">
               {topAmbassadors.map((a) => (
                 <li key={a.uid} className="flex justify-between gap-2">
-                  <span className="truncate text-zinc-700">{a.fullName}</span>
-                  <span className="font-mono tabular-nums font-semibold">
+                  <span className="truncate text-[#0F1A16]">{a.fullName}</span>
+                  <span className="font-mono tabular-nums font-semibold text-[#073D30]">
                     ৳{a.verifiedSalesBdt.toLocaleString()}
                   </span>
                 </li>
@@ -278,40 +286,46 @@ export const AdminAnalyticsPanel: React.FC<AdminAnalyticsPanelProps> = ({
       </div>
 
       {/* Product Profitability Preview */}
-      <div className="bg-white border border-zinc-200 rounded-xl p-6">
-        <h3 className="text-sm font-bold text-zinc-900 mb-3">Catalog Unit Margin Overview</h3>
+      <div className="tlb-card p-6">
+        <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.08em] text-[#0F1A16] mb-3">
+          Catalog Unit Margin Overview
+        </h3>
         {products.length === 0 ? (
-          <p className="text-xs text-zinc-500">Initialize the founding catalog to view SKU margins.</p>
+          <p className="text-xs text-[#4D5E57]">
+            Initialize the founding catalog to view SKU margins.
+          </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="border-b border-zinc-200 text-zinc-500">
+              <thead className="border-b border-[#D4E5DC] text-[#4D5E57]">
                 <tr>
-                  <th className="py-2 pr-4 font-medium">Product</th>
-                  <th className="py-2 pr-4 font-medium">Base Price</th>
-                  <th className="py-2 pr-4 font-medium">Unit Mfg Cost</th>
-                  <th className="py-2 pr-4 font-medium">Gross Margin / Unit</th>
-                  <th className="py-2 text-right font-medium">Stock</th>
+                  <th className="py-2 pr-4 font-semibold">Product</th>
+                  <th className="py-2 pr-4 font-semibold">Base Price</th>
+                  <th className="py-2 pr-4 font-semibold">Unit Mfg Cost</th>
+                  <th className="py-2 pr-4 font-semibold">Gross Margin / Unit</th>
+                  <th className="py-2 text-right font-semibold">Stock</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-zinc-100">
+              <tbody className="divide-y divide-[#D4E5DC]">
                 {products.map((p) => {
                   const cost = productCosts.find((c) => c.productId === p.id);
                   const mfg = cost?.manufacturingCostBdt || 0;
                   const margin = p.basePriceBdt - mfg;
                   return (
                     <tr key={p.id}>
-                      <td className="py-2.5 pr-4 font-medium text-zinc-900">{p.name}</td>
-                      <td className="py-2.5 pr-4 font-mono tabular-nums">
+                      <td className="py-2.5 pr-4 font-semibold text-[#0F1A16]">{p.name}</td>
+                      <td className="py-2.5 pr-4 font-mono tabular-nums text-[#0F1A16]">
                         ৳{p.basePriceBdt.toLocaleString()}
                       </td>
-                      <td className="py-2.5 pr-4 font-mono tabular-nums">
+                      <td className="py-2.5 pr-4 font-mono tabular-nums text-[#4D5E57]">
                         {cost ? `৳${mfg.toLocaleString()}` : 'Not set'}
                       </td>
-                      <td className="py-2.5 pr-4 font-mono tabular-nums text-[#0E4D37] font-semibold">
+                      <td className="py-2.5 pr-4 font-mono tabular-nums text-[#073D30] font-semibold">
                         ৳{margin.toLocaleString()}
                       </td>
-                      <td className="py-2.5 text-right font-mono tabular-nums">{p.stockCount}</td>
+                      <td className="py-2.5 text-right font-mono tabular-nums text-[#0F1A16]">
+                        {p.stockCount}
+                      </td>
                     </tr>
                   );
                 })}

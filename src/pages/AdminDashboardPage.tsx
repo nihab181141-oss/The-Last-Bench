@@ -12,7 +12,15 @@ import {
   Trash2,
   Users,
 } from 'lucide-react';
+import { LayoutGroup, motion } from 'motion/react';
 import { AdminAnalyticsPanel } from '../components/admin/AdminAnalyticsPanel';
+import {
+  AdminSkeletonWorkspace,
+  HoldToConfirmButton,
+  ProgressSubmitButton,
+  SquashToggle,
+} from '../components/motion/PremiumInteractions';
+import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { BRAND_IMAGES } from '../data/foundingCatalog';
 import {
@@ -182,35 +190,51 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   }, [authReady, isAdmin, loadAll]);
 
   if (!authReady) {
-    return <div className="p-12 text-center text-sm text-zinc-500">Verifying credentials...</div>;
+    return (
+      <div className="p-12 text-center text-sm text-[#4D5E57]">Verifying credentials...</div>
+    );
   }
 
   if (!user) {
     return (
-      <div className="max-w-lg mx-auto px-4 py-20 text-center space-y-4">
-        <h1 className="font-display text-2xl font-bold text-zinc-900">Admin Console Sign-In</h1>
-        <p className="text-sm text-zinc-600">
-          Please sign in with an authorized administrator Google account.
-        </p>
-        <button
-          type="button"
-          onClick={() => void signInWithGoogle()}
-          className="px-5 py-2.5 bg-[#0E4D37] text-white text-sm font-semibold rounded-lg cursor-pointer"
-        >
-          Sign In with Google
-        </button>
+      <div className="max-w-lg mx-auto px-4 py-16">
+        <div className="tlb-card p-8 sm:p-10 text-center space-y-4">
+          <TlbStackedCrestSvg className="w-12 h-12 mx-auto text-[#073D30]" />
+          <p className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#073D30]">
+            Operations Console
+          </p>
+          <h1 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#0F1A16]">
+            Admin Console Sign-In
+          </h1>
+          <p className="text-sm text-[#4D5E57] leading-relaxed">
+            Please sign in with an authorized administrator Google account.
+          </p>
+          <button
+            type="button"
+            onClick={() => void signInWithGoogle()}
+            className="px-6 py-3 tlb-btn-primary text-xs font-newmotor font-bold uppercase tracking-wider rounded-full cursor-pointer"
+          >
+            Sign In with Google
+          </button>
+        </div>
       </div>
     );
   }
 
   if (!isAdmin) {
     return (
-      <div className="max-w-lg mx-auto px-4 py-20 text-center space-y-3">
-        <h1 className="font-display text-2xl font-bold text-zinc-900">Restricted Access</h1>
-        <p className="text-sm text-zinc-600">
-          Signed in as <span className="font-mono">{user.email}</span>. Administrator permissions
-          are required to manage orders, commissions, and catalog settings.
-        </p>
+      <div className="max-w-lg mx-auto px-4 py-16">
+        <div className="tlb-card p-8 sm:p-10 text-center space-y-3">
+          <TlbStackedCrestSvg className="w-12 h-12 mx-auto text-[#073D30]" />
+          <h1 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#0F1A16]">
+            Restricted Access
+          </h1>
+          <p className="text-sm text-[#4D5E57] leading-relaxed">
+            Signed in as <span className="font-mono text-[#0F1A16]">{user.email}</span>.
+            Administrator permissions are required to manage orders, commissions, and catalog
+            settings.
+          </p>
+        </div>
       </div>
     );
   }
@@ -228,7 +252,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
     }
   };
 
-  const navTabs: { id: AdminTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  const navTabs: {
+    id: AdminTab;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
     { id: 'overview', label: 'Overview & Analytics', icon: BarChart3 },
     { id: 'catalog', label: 'Catalog & Costing', icon: Package },
     { id: 'orders', label: 'Orders & Lifecycle', icon: ShoppingCart },
@@ -240,14 +268,19 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
       {/* Top Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-zinc-200 mb-6">
-        <div>
-          <p className="text-xs font-medium text-zinc-500">Operations / Control Center</p>
-          <h1 className="font-display uppercase text-2xl sm:text-3xl text-[#111111]">
-            THE LAST BENCH Admin Console
-          </h1>
+      <div className="tlb-surface-mint p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div className="flex items-center gap-4">
+          <TlbStackedCrestSvg className="w-11 h-11 text-[#073D30] shrink-0 hidden sm:block" />
+          <div>
+            <p className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#073D30]">
+              Operations / Control Center
+            </p>
+            <h1 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#0F1A16] mt-1">
+              THE LAST BENCH Admin Console
+            </h1>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -257,7 +290,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               onClick={() =>
                 void runAction('Initializing Founding Catalog...', initializeFoundingCatalog)
               }
-              className="px-3.5 py-2 text-xs font-semibold bg-[#0E4D37] text-white rounded-lg hover:bg-[#0B3D2C] cursor-pointer"
+              className="px-4 py-2.5 text-xs font-newmotor font-bold uppercase tracking-wider tlb-btn-primary rounded-full cursor-pointer"
             >
               Initialize Founding Catalog in Firestore
             </button>
@@ -265,46 +298,60 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           <button
             type="button"
             onClick={() => void loadAll()}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium border border-zinc-300 bg-white rounded-lg hover:border-zinc-900 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold tlb-btn-secondary rounded-full cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
             Refresh
           </button>
-          {busyMsg && <span className="text-xs font-medium text-[#0E4D37]">{busyMsg}</span>}
+          {busyMsg && (
+            <span className="text-xs font-semibold text-[#073D30] px-2">{busyMsg}</span>
+          )}
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Sidebar Navigation */}
-        <aside className="lg:col-span-3 bg-white border border-zinc-200 rounded-xl p-2 space-y-1">
-          {navTabs.map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setTab(item.id)}
-                className={`w-full flex items-center gap-2.5 px-3 py-2.5 text-xs font-medium rounded-lg text-left transition-colors cursor-pointer ${
-                  tab === item.id
-                    ? 'bg-zinc-900 text-white'
-                    : 'text-zinc-700 hover:bg-zinc-100'
-                }`}
-              >
-                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span className="truncate">{item.label}</span>
-              </button>
-            );
-          })}
-        </aside>
+        {/* Sidebar Navigation (scrollable pills on mobile, vertical sidebar on desktop) */}
+        <LayoutGroup id="tlb-admin-nav">
+          <aside className="lg:col-span-3 tlb-card p-2.5 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible lg:sticky lg:top-20">
+            {navTabs.map((item) => {
+              const Icon = item.icon;
+              const active = tab === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setTab(item.id)}
+                  className={`relative shrink-0 lg:w-full flex items-center gap-2.5 px-3.5 py-2.5 text-xs font-semibold rounded-[12px] text-left transition-colors cursor-pointer ${
+                    active ? 'text-[#FFFFFF]' : 'text-[#0F1A16] hover:bg-[#E1F6EA]/70'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="tlb-admin-tab-pill"
+                      transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.78 }}
+                      className="absolute inset-0 rounded-[12px] bg-[#073D30]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <Icon className="relative z-10 w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span className="relative z-10 truncate">{item.label}</span>
+                </button>
+              );
+            })}
+          </aside>
+        </LayoutGroup>
 
         {/* Main Workspace */}
         <div className="lg:col-span-9 space-y-6">
           {loading ? (
-            <div className="bg-white border border-zinc-200 rounded-xl p-12 text-center text-sm text-zinc-500">
-              Loading live Firestore operational data...
-            </div>
+            <AdminSkeletonWorkspace />
           ) : (
-            <>
+            <motion.div
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.22 }}
+              className="space-y-6"
+            >
               {/* 1. OVERVIEW & ANALYTICS */}
               {tab === 'overview' && (
                 <AdminAnalyticsPanel
@@ -323,8 +370,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               {tab === 'catalog' && (
                 <div className="space-y-6">
                   {/* Add Product */}
-                  <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-4">
-                    <h2 className="text-base font-bold text-zinc-900">Add New Product SKU</h2>
+                  <div className="tlb-card p-6 space-y-4">
+                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
+                      Add New Product SKU
+                    </h2>
                     <form
                       onSubmit={(e) => {
                         e.preventDefault();
@@ -375,12 +424,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         placeholder="Product Name *"
                         value={newProdName}
                         onChange={(e) => setNewProdName(e.target.value)}
-                        className="sm:col-span-2 px-3 py-2 text-xs border border-zinc-300 rounded-lg"
+                        className="sm:col-span-2 px-3.5 py-2 text-xs tlb-input"
                       />
                       <select
                         value={newProdCat}
                         onChange={(e) => setNewProdCat(e.target.value)}
-                        className="px-3 py-2 text-xs border border-zinc-300 rounded-lg bg-white"
+                        className="px-3.5 py-2 text-xs tlb-input"
                       >
                         {PRODUCT_CATEGORIES.map((c) => (
                           <option key={c} value={c}>
@@ -389,40 +438,44 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         ))}
                       </select>
                       <div>
-                        <label className="block text-[11px] text-zinc-500 mb-0.5">Price (BDT)</label>
+                        <label className="block text-[11px] text-[#4D5E57] mb-0.5">
+                          Price (BDT)
+                        </label>
                         <input
                           type="number"
                           value={newProdPrice}
                           onChange={(e) => setNewProdPrice(Number(e.target.value))}
-                          className="w-full px-3 py-2 text-xs border border-zinc-300 rounded-lg font-mono"
+                          className="w-full px-3.5 py-2 text-xs tlb-input font-mono tabular-nums"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] text-zinc-500 mb-0.5">Mfg Cost (BDT)</label>
+                        <label className="block text-[11px] text-[#4D5E57] mb-0.5">
+                          Mfg Cost (BDT)
+                        </label>
                         <input
                           type="number"
                           value={newProdMfgCost}
                           onChange={(e) => setNewProdMfgCost(Number(e.target.value))}
-                          className="w-full px-3 py-2 text-xs border border-zinc-300 rounded-lg font-mono"
+                          className="w-full px-3.5 py-2 text-xs tlb-input font-mono tabular-nums"
                         />
                       </div>
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <label className="block text-[11px] text-zinc-500 mb-0.5">MOQ</label>
+                          <label className="block text-[11px] text-[#4D5E57] mb-0.5">MOQ</label>
                           <input
                             type="number"
                             value={newProdMoq}
                             onChange={(e) => setNewProdMoq(Number(e.target.value))}
-                            className="w-full px-3 py-2 text-xs border border-zinc-300 rounded-lg font-mono"
+                            className="w-full px-3.5 py-2 text-xs tlb-input font-mono tabular-nums"
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] text-zinc-500 mb-0.5">Stock</label>
+                          <label className="block text-[11px] text-[#4D5E57] mb-0.5">Stock</label>
                           <input
                             type="number"
                             value={newProdStock}
                             onChange={(e) => setNewProdStock(Number(e.target.value))}
-                            className="w-full px-3 py-2 text-xs border border-zinc-300 rounded-lg font-mono"
+                            className="w-full px-3.5 py-2 text-xs tlb-input font-mono tabular-nums"
                           />
                         </div>
                       </div>
@@ -431,11 +484,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         placeholder="Short description..."
                         value={newProdDesc}
                         onChange={(e) => setNewProdDesc(e.target.value)}
-                        className="sm:col-span-2 px-3 py-2 text-xs border border-zinc-300 rounded-lg"
+                        className="sm:col-span-2 px-3.5 py-2 text-xs tlb-input"
                       />
                       <button
                         type="submit"
-                        className="px-4 py-2 bg-[#0E4D37] text-white text-xs font-semibold rounded-lg cursor-pointer"
+                        className="px-4 py-2 tlb-btn-primary text-xs font-newmotor font-bold uppercase tracking-wider rounded-full cursor-pointer"
                       >
                         Publish Product
                       </button>
@@ -443,27 +496,27 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   </div>
 
                   {/* Product Table */}
-                  <div className="bg-white border border-zinc-200 rounded-xl p-6">
-                    <h2 className="text-base font-bold text-zinc-900 mb-4">
+                  <div className="tlb-card p-6">
+                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16] mb-4">
                       Product Pricing &amp; Inventory ({products.length})
                     </h2>
                     <div className="overflow-x-auto">
                       <table className="w-full text-xs text-left">
-                        <thead className="border-b border-zinc-200 text-zinc-500">
+                        <thead className="border-b border-[#D4E5DC] text-[#4D5E57]">
                           <tr>
-                            <th className="py-2 pr-3 font-medium">Product</th>
-                            <th className="py-2 pr-3 font-medium">Category</th>
-                            <th className="py-2 pr-3 font-medium">Price (BDT)</th>
-                            <th className="py-2 pr-3 font-medium">Stock</th>
-                            <th className="py-2 pr-3 font-medium">Published</th>
-                            <th className="py-2 text-right font-medium">Actions</th>
+                            <th className="py-2 pr-3 font-semibold">Product</th>
+                            <th className="py-2 pr-3 font-semibold">Category</th>
+                            <th className="py-2 pr-3 font-semibold">Price (BDT)</th>
+                            <th className="py-2 pr-3 font-semibold">Stock</th>
+                            <th className="py-2 pr-3 font-semibold">Published</th>
+                            <th className="py-2 text-right font-semibold">Actions</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-zinc-100">
+                        <tbody className="divide-y divide-[#D4E5DC]">
                           {products.map((p) => (
                             <tr key={p.id}>
-                              <td className="py-2.5 pr-3 font-semibold text-zinc-900">{p.name}</td>
-                              <td className="py-2.5 pr-3 text-zinc-600">{p.category}</td>
+                              <td className="py-2.5 pr-3 font-semibold text-[#0F1A16]">{p.name}</td>
+                              <td className="py-2.5 pr-3 text-[#4D5E57]">{p.category}</td>
                               <td className="py-2.5 pr-3">
                                 <input
                                   type="number"
@@ -476,7 +529,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                       );
                                     }
                                   }}
-                                  className="w-24 px-2 py-1 border border-zinc-300 rounded font-mono tabular-nums"
+                                  className="w-24 px-2.5 py-1 tlb-input font-mono tabular-nums text-xs"
                                 />
                               </td>
                               <td className="py-2.5 pr-3">
@@ -491,37 +544,38 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                       );
                                     }
                                   }}
-                                  className="w-20 px-2 py-1 border border-zinc-300 rounded font-mono tabular-nums"
+                                  className="w-20 px-2.5 py-1 tlb-input font-mono tabular-nums text-xs"
                                 />
                               </td>
                               <td className="py-2.5 pr-3">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    void runAction('Updating status...', () =>
-                                      adminSaveProduct({ ...p, published: !p.published }),
-                                    )
-                                  }
-                                  className={`px-2 py-1 rounded text-[11px] font-medium ${
-                                    p.published
-                                      ? 'bg-[#0E4D37]/10 text-[#0E4D37]'
-                                      : 'bg-zinc-100 text-zinc-500'
-                                  }`}
-                                >
-                                  {p.published ? 'Published' : 'Draft'}
-                                </button>
+                                <div className="inline-flex items-center gap-2">
+                                  <SquashToggle
+                                    size="sm"
+                                    checked={p.published}
+                                    label={`Toggle published status for ${p.name}`}
+                                    onChange={(next) =>
+                                      void runAction('Updating status...', () =>
+                                        adminSaveProduct({ ...p, published: next }),
+                                      )
+                                    }
+                                  />
+                                  <span className="text-[11px] font-semibold text-[#0F1A16]">
+                                    {p.published ? 'Published' : 'Draft'}
+                                  </span>
+                                </div>
                               </td>
                               <td className="py-2.5 text-right">
-                                <button
-                                  type="button"
-                                  onClick={() =>
+                                <HoldToConfirmButton
+                                  variant="danger"
+                                  durationMs={850}
+                                  label="Hold Delete"
+                                  holdingLabel="Deleting..."
+                                  ariaLabel={`Hold to delete ${p.name}`}
+                                  icon={<Trash2 className="w-3.5 h-3.5" aria-hidden="true" />}
+                                  onConfirm={() =>
                                     void runAction('Deleting...', () => adminDeleteProduct(p.id))
                                   }
-                                  className="p-1 text-zinc-400 hover:text-red-600"
-                                  aria-label="Delete product"
-                                >
-                                  <Trash2 className="w-4 h-4" />
-                                </button>
+                                />
                               </td>
                             </tr>
                           ))}
@@ -531,8 +585,8 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   </div>
 
                   {/* Categories Management */}
-                  <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-4">
-                    <h2 className="text-base font-bold text-zinc-900">
+                  <div className="tlb-card p-6 space-y-4">
+                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
                       Product Categories ({categories.length})
                     </h2>
                     <form
@@ -552,7 +606,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           setNewCatDesc('');
                         });
                       }}
-                      className="flex flex-col sm:flex-row gap-2"
+                      className="flex flex-col sm:flex-row gap-2.5"
                     >
                       <input
                         type="text"
@@ -560,18 +614,18 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         placeholder="Category Name"
                         value={newCatName}
                         onChange={(e) => setNewCatName(e.target.value)}
-                        className="px-3 py-2 text-xs border border-zinc-300 rounded-lg"
+                        className="px-3.5 py-2 text-xs tlb-input"
                       />
                       <input
                         type="text"
                         placeholder="Category Description"
                         value={newCatDesc}
                         onChange={(e) => setNewCatDesc(e.target.value)}
-                        className="flex-1 px-3 py-2 text-xs border border-zinc-300 rounded-lg"
+                        className="flex-1 px-3.5 py-2 text-xs tlb-input"
                       />
                       <button
                         type="submit"
-                        className="px-4 py-2 bg-zinc-900 text-white text-xs font-medium rounded-lg"
+                        className="px-5 py-2 tlb-btn-primary text-xs font-newmotor font-bold uppercase tracking-wider rounded-full cursor-pointer"
                       >
                         Add Category
                       </button>
@@ -582,9 +636,9 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
               {/* 3. ORDERS, PRODUCTION LIFECYCLE, PAYMENTS & DELIVERY */}
               {tab === 'orders' && (
-                <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <h2 className="text-base font-bold text-zinc-900">
+                <div className="tlb-card p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
                       Order Lifecycle Management ({orders.length})
                     </h2>
                     <button
@@ -607,7 +661,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           })),
                         )
                       }
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-zinc-300 rounded-lg"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold tlb-btn-secondary rounded-full cursor-pointer"
                     >
                       <Download className="w-3.5 h-3.5" />
                       Export Orders CSV
@@ -615,7 +669,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   </div>
 
                   {orders.length === 0 ? (
-                    <p className="text-xs text-zinc-500 py-8 text-center">
+                    <p className="text-xs text-[#4D5E57] py-8 text-center">
                       No orders recorded yet.
                     </p>
                   ) : (
@@ -630,33 +684,33 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         return (
                           <div
                             key={ord.id}
-                            className="border border-zinc-200 rounded-lg p-4 space-y-3 bg-[#FAF9F6]"
+                            className="border border-[#D4E5DC] rounded-[16px] p-4 space-y-3 bg-[#F2FBF6]"
                           >
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                               <div>
-                                <span className="font-mono text-xs font-bold text-zinc-900">
+                                <span className="font-mono text-xs font-bold text-[#073D30]">
                                   {ord.referenceCode}
                                 </span>
-                                <span className="mx-2 text-zinc-400">·</span>
-                                <span className="text-xs font-semibold text-zinc-800">
+                                <span className="mx-2 text-[#4D5E57]/50">·</span>
+                                <span className="text-xs font-semibold text-[#0F1A16]">
                                   {ord.schoolName}
                                 </span>
-                                <span className="mx-2 text-zinc-400">·</span>
-                                <span className="text-xs text-zinc-500">
+                                <span className="mx-2 text-[#4D5E57]/50">·</span>
+                                <span className="text-xs text-[#4D5E57]">
                                   {ord.customerName} ({ord.customerPhone})
                                 </span>
                               </div>
-                              <div className="font-mono text-sm font-bold text-zinc-900 tabular-nums">
+                              <div className="font-mono text-sm font-bold text-[#0F1A16] tabular-nums">
                                 ৳{ord.totalBdt.toLocaleString()} ({ord.quantity} pcs)
                               </div>
                             </div>
 
-                            <div className="text-xs text-zinc-600">
+                            <div className="text-xs text-[#4D5E57]">
                               {ord.productSummary} | Sizes: {ord.sizeBreakdown} | Custom:{' '}
                               {ord.customizationDetails}
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 border-t border-zinc-200">
+                            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 border-t border-[#D4E5DC]">
                               <select
                                 value={ord.stage}
                                 onChange={(e) =>
@@ -666,7 +720,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                     }),
                                   )
                                 }
-                                className="px-2.5 py-1.5 text-xs border border-zinc-300 rounded bg-white"
+                                className="px-2.5 py-1.5 text-xs tlb-input"
                               >
                                 {[...ORDER_STAGES, 'Cancelled' as OrderStage].map((st) => (
                                   <option key={st} value={st}>
@@ -684,7 +738,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                     }),
                                   )
                                 }
-                                className="px-2.5 py-1.5 text-xs border border-zinc-300 rounded bg-white"
+                                className="px-2.5 py-1.5 text-xs tlb-input"
                               >
                                 <option value="pending">Payment: Pending</option>
                                 <option value="partial">Payment: Partial</option>
@@ -701,7 +755,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                     }),
                                   )
                                 }
-                                className="px-2.5 py-1.5 text-xs border border-zinc-300 rounded bg-white"
+                                className="px-2.5 py-1.5 text-xs tlb-input"
                               >
                                 <option value="pending">Delivery: Pending</option>
                                 <option value="packed">Delivery: Packed</option>
@@ -718,7 +772,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                     }),
                                   )
                                 }
-                                className="px-2.5 py-1.5 text-xs border border-zinc-300 rounded bg-white"
+                                className="px-2.5 py-1.5 text-xs tlb-input"
                               >
                                 <option value="">No Ambassador Linked</option>
                                 {ambassadors
@@ -732,14 +786,15 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                             </div>
 
                             {matchedAmb && (
-                              <div className="flex items-center justify-between text-xs pt-1">
-                                <span className="text-zinc-600">
-                                  Ambassador: <strong>{matchedAmb.fullName}</strong> (
-                                  {matchedAmb.commissionRate}% on eligible ৳
+                              <div className="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
+                                <span className="text-[#4D5E57]">
+                                  Ambassador:{' '}
+                                  <strong className="text-[#0F1A16]">{matchedAmb.fullName}</strong>{' '}
+                                  ({matchedAmb.commissionRate}% on eligible ৳
                                   {ord.eligibleNetBdt.toLocaleString()})
                                 </span>
                                 {existingComm ? (
-                                  <span className="text-[#0E4D37] font-semibold">
+                                  <span className="text-[#073D30] font-semibold">
                                     Commission Issued: ৳
                                     {existingComm.commissionAmountBdt.toLocaleString()} (
                                     {existingComm.status})
@@ -755,7 +810,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                         await adminVerifyAndIssueCommission(ord, matchedAmb);
                                       })
                                     }
-                                    className="px-3 py-1 bg-[#0E4D37] text-white rounded font-medium disabled:opacity-40 cursor-pointer"
+                                    className="px-3.5 py-1.5 tlb-btn-primary rounded-full text-xs font-semibold disabled:opacity-40 cursor-pointer"
                                   >
                                     Verify &amp; Issue Commission
                                   </button>
@@ -773,36 +828,37 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               {/* 4. QUOTATIONS, SCHOOL INQUIRIES, MESSAGES & CUSTOMERS */}
               {tab === 'quotations' && (
                 <div className="space-y-6">
-                  <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-4">
-                    <h2 className="text-base font-bold text-zinc-900">
+                  <div className="tlb-card p-6 space-y-4">
+                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
                       Bulk Order Quotations ({quotations.length})
                     </h2>
                     {quotations.length === 0 ? (
-                      <p className="text-xs text-zinc-500">No bulk quotations submitted yet.</p>
+                      <p className="text-xs text-[#4D5E57]">No bulk quotations submitted yet.</p>
                     ) : (
                       <div className="space-y-3">
                         {quotations.map((q) => (
                           <div
                             key={q.id}
-                            className="border border-zinc-200 rounded-lg p-4 bg-[#FAF9F6] space-y-2 text-xs"
+                            className="border border-[#D4E5DC] rounded-[16px] p-4 bg-[#F2FBF6] space-y-2 text-xs"
                           >
                             <div className="flex flex-wrap justify-between gap-2">
                               <div>
-                                <span className="font-mono font-bold text-zinc-900">
+                                <span className="font-mono font-bold text-[#073D30]">
                                   {q.referenceCode}
                                 </span>{' '}
-                                · <strong>{q.schoolName}</strong> ({q.schoolLocation})
+                                · <strong className="text-[#0F1A16]">{q.schoolName}</strong> (
+                                {q.schoolLocation})
                               </div>
-                              <span className="text-zinc-500">{toDateLabel(q.createdAt)}</span>
+                              <span className="text-[#4D5E57]">{toDateLabel(q.createdAt)}</span>
                             </div>
-                            <div className="text-zinc-600">
+                            <div className="text-[#4D5E57]">
                               {q.contactName} · {q.contactPhone} · {q.contactEmail}
                             </div>
-                            <div className="text-zinc-700">
+                            <div className="text-[#0F1A16]">
                               {q.productCategory} ({q.estimatedQuantity} units) · Sizes:{' '}
                               {q.sizeDistribution} · Delivery: {q.expectedDeliveryDate}
                             </div>
-                            <div className="text-zinc-600">{q.customizationSummary}</div>
+                            <div className="text-[#4D5E57]">{q.customizationSummary}</div>
                             <div className="flex flex-wrap items-center gap-3 pt-2">
                               <input
                                 type="number"
@@ -815,7 +871,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                     }),
                                   )
                                 }
-                                className="w-32 px-2.5 py-1.5 border border-zinc-300 rounded bg-white font-mono"
+                                className="w-32 px-2.5 py-1.5 tlb-input font-mono tabular-nums text-xs"
                               />
                               <select
                                 value={q.status}
@@ -826,7 +882,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                     }),
                                   )
                                 }
-                                className="px-2.5 py-1.5 border border-zinc-300 rounded bg-white"
+                                className="px-2.5 py-1.5 tlb-input text-xs"
                               >
                                 <option value="new">New</option>
                                 <option value="quoted">Quoted</option>
@@ -843,22 +899,25 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                   {/* School Partnership Inquiries & Contact Messages */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-3">
-                      <h3 className="text-sm font-bold text-zinc-900">
+                    <div className="tlb-card p-6 space-y-3">
+                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16]">
                         School Partnership Inquiries ({schoolInquiries.length})
                       </h3>
                       {schoolInquiries.length === 0 ? (
-                        <p className="text-xs text-zinc-500">No inquiries yet.</p>
+                        <p className="text-xs text-[#4D5E57]">No inquiries yet.</p>
                       ) : (
                         schoolInquiries.map((si) => (
-                          <div key={si.id} className="border border-zinc-200 rounded-lg p-3 text-xs space-y-1">
-                            <div className="font-semibold text-zinc-900">
+                          <div
+                            key={si.id}
+                            className="border border-[#D4E5DC] rounded-[14px] p-3.5 bg-[#F2FBF6] text-xs space-y-1"
+                          >
+                            <div className="font-semibold text-[#0F1A16]">
                               {si.schoolName} ({si.location})
                             </div>
-                            <div className="text-zinc-600">
+                            <div className="text-[#4D5E57]">
                               {si.contactName} · {si.roleTitle} · {si.contactPhone}
                             </div>
-                            <p className="text-zinc-500">{si.message}</p>
+                            <p className="text-[#4D5E57]">{si.message}</p>
                             <select
                               value={si.status}
                               onChange={(e) =>
@@ -869,7 +928,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                   ),
                                 )
                               }
-                              className="mt-1 px-2 py-1 border border-zinc-300 rounded bg-white"
+                              className="mt-1 px-2.5 py-1 tlb-input text-xs"
                             >
                               <option value="new">New</option>
                               <option value="reviewing">Reviewing</option>
@@ -881,20 +940,23 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       )}
                     </div>
 
-                    <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-3">
-                      <h3 className="text-sm font-bold text-zinc-900">
+                    <div className="tlb-card p-6 space-y-3">
+                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16]">
                         Contact &amp; Lead Messages ({messages.length})
                       </h3>
                       {messages.length === 0 ? (
-                        <p className="text-xs text-zinc-500">No messages yet.</p>
+                        <p className="text-xs text-[#4D5E57]">No messages yet.</p>
                       ) : (
                         messages.map((m) => (
-                          <div key={m.id} className="border border-zinc-200 rounded-lg p-3 text-xs space-y-1">
-                            <div className="font-semibold text-zinc-900">{m.subject}</div>
-                            <div className="text-zinc-600">
+                          <div
+                            key={m.id}
+                            className="border border-[#D4E5DC] rounded-[14px] p-3.5 bg-[#F2FBF6] text-xs space-y-1"
+                          >
+                            <div className="font-semibold text-[#0F1A16]">{m.subject}</div>
+                            <div className="text-[#4D5E57]">
                               {m.name} · {m.phone} · {m.email}
                             </div>
-                            <p className="text-zinc-500">{m.message}</p>
+                            <p className="text-[#4D5E57]">{m.message}</p>
                             <select
                               value={m.status}
                               onChange={(e) =>
@@ -905,7 +967,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                   ),
                                 )
                               }
-                              className="mt-1 px-2 py-1 border border-zinc-300 rounded bg-white"
+                              className="mt-1 px-2.5 py-1 tlb-input text-xs"
                             >
                               <option value="new">New</option>
                               <option value="replied">Replied</option>
@@ -918,27 +980,29 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   </div>
 
                   {/* Registered Customers */}
-                  <div className="bg-white border border-zinc-200 rounded-xl p-6">
-                    <h3 className="text-sm font-bold text-zinc-900 mb-3">
+                  <div className="tlb-card p-6">
+                    <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16] mb-3">
                       Registered Users &amp; Accounts ({users.length})
                     </h3>
                     <div className="overflow-x-auto">
                       <table className="w-full text-xs text-left">
-                        <thead className="border-b border-zinc-200 text-zinc-500">
+                        <thead className="border-b border-[#D4E5DC] text-[#4D5E57]">
                           <tr>
-                            <th className="py-2 pr-3 font-medium">Name</th>
-                            <th className="py-2 pr-3 font-medium">Email</th>
-                            <th className="py-2 pr-3 font-medium">Role</th>
-                            <th className="py-2 text-right font-medium">Joined</th>
+                            <th className="py-2 pr-3 font-semibold">Name</th>
+                            <th className="py-2 pr-3 font-semibold">Email</th>
+                            <th className="py-2 pr-3 font-semibold">Role</th>
+                            <th className="py-2 text-right font-semibold">Joined</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-zinc-100">
+                        <tbody className="divide-y divide-[#D4E5DC]">
                           {users.map((u) => (
                             <tr key={u.uid}>
-                              <td className="py-2 pr-3 font-medium">{u.displayName}</td>
-                              <td className="py-2 pr-3 text-zinc-600">{u.email}</td>
-                              <td className="py-2 pr-3 capitalize">{u.role}</td>
-                              <td className="py-2 text-right text-zinc-500">
+                              <td className="py-2.5 pr-3 font-semibold text-[#0F1A16]">
+                                {u.displayName}
+                              </td>
+                              <td className="py-2.5 pr-3 text-[#4D5E57]">{u.email}</td>
+                              <td className="py-2.5 pr-3 capitalize text-[#0F1A16]">{u.role}</td>
+                              <td className="py-2.5 text-right text-[#4D5E57] font-mono tabular-nums">
                                 {toDateLabel(u.createdAt)}
                               </td>
                             </tr>
@@ -953,27 +1017,30 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               {/* 5. AMBASSADORS, REFERRALS, COMMISSIONS & ANNOUNCEMENTS */}
               {tab === 'ambassadors' && (
                 <div className="space-y-6">
-                  <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-4">
-                    <h2 className="text-base font-bold text-zinc-900">
+                  <div className="tlb-card p-6 space-y-4">
+                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
                       Ambassador Applications &amp; Tier Management ({ambassadors.length})
                     </h2>
                     {ambassadors.length === 0 ? (
-                      <p className="text-xs text-zinc-500">No ambassador applications yet.</p>
+                      <p className="text-xs text-[#4D5E57]">No ambassador applications yet.</p>
                     ) : (
                       <div className="space-y-3">
                         {ambassadors.map((amb) => (
                           <div
                             key={amb.uid}
-                            className="border border-zinc-200 rounded-lg p-4 bg-[#FAF9F6] space-y-2 text-xs"
+                            className="border border-[#D4E5DC] rounded-[16px] p-4 bg-[#F2FBF6] space-y-2 text-xs"
                           >
                             <div className="flex flex-wrap justify-between gap-2">
                               <div>
-                                <span className="font-mono font-bold">{amb.ambassadorCode}</span> ·{' '}
-                                <strong>{amb.fullName}</strong> ({amb.schoolName} · {amb.classBatch})
+                                <span className="font-mono font-bold text-[#073D30]">
+                                  {amb.ambassadorCode}
+                                </span>{' '}
+                                · <strong className="text-[#0F1A16]">{amb.fullName}</strong> (
+                                {amb.schoolName} · {amb.classBatch})
                               </div>
-                              <div className="font-mono">Ref: {amb.referralCode}</div>
+                              <div className="font-mono text-[#0F1A16]">Ref: {amb.referralCode}</div>
                             </div>
-                            <div className="text-zinc-600">
+                            <div className="text-[#4D5E57]">
                               {amb.email} · {amb.phone} · Verified Sales: ৳
                               {amb.verifiedSalesBdt.toLocaleString()} · Balance: ৳
                               {amb.commissionBalanceBdt.toLocaleString()}
@@ -988,7 +1055,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                     }),
                                   )
                                 }
-                                className="px-2.5 py-1.5 border border-zinc-300 rounded bg-white"
+                                className="px-2.5 py-1.5 tlb-input text-xs"
                               >
                                 <option value="pending">Status: Pending</option>
                                 <option value="approved">Status: Approved</option>
@@ -1012,7 +1079,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                     }),
                                   );
                                 }}
-                                className="px-2.5 py-1.5 border border-zinc-300 rounded bg-white"
+                                className="px-2.5 py-1.5 tlb-input text-xs"
                               >
                                 <option value="Starter">Tier: Starter</option>
                                 <option value="Active">Tier: Active</option>
@@ -1030,7 +1097,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                     );
                                   }
                                 }}
-                                className="px-2.5 py-1.5 border border-zinc-300 rounded bg-white font-mono"
+                                className="px-2.5 py-1.5 tlb-input font-mono tabular-nums text-xs"
                                 title="Custom Commission Rate %"
                               />
                             </div>
@@ -1042,16 +1109,19 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                   {/* Referrals & Commissions */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-3">
-                      <h3 className="text-sm font-bold text-zinc-900">
+                    <div className="tlb-card p-6 space-y-3">
+                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16]">
                         Submitted Referrals ({referrals.length})
                       </h3>
                       {referrals.map((r) => (
-                        <div key={r.id} className="border border-zinc-200 rounded-lg p-3 text-xs space-y-1">
-                          <div className="font-semibold">
+                        <div
+                          key={r.id}
+                          className="border border-[#D4E5DC] rounded-[14px] p-3.5 bg-[#F2FBF6] text-xs space-y-1.5"
+                        >
+                          <div className="font-semibold text-[#0F1A16]">
                             {r.schoolName} · {r.productCategory} ({r.estimatedQuantity} pcs)
                           </div>
-                          <div className="text-zinc-600">
+                          <div className="text-[#4D5E57]">
                             By {r.ambassadorName} ({r.referralCode}) · Lead: {r.contactName}{' '}
                             {r.contactPhone}
                           </div>
@@ -1065,7 +1135,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                   }),
                                 )
                               }
-                              className="px-2 py-1 border border-zinc-300 rounded bg-white"
+                              className="px-2.5 py-1 tlb-input text-xs"
                             >
                               <option value="submitted">Submitted</option>
                               <option value="contacted">Contacted</option>
@@ -1083,28 +1153,31 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                   }),
                                 )
                               }
-                              className="w-28 px-2 py-1 border border-zinc-300 rounded font-mono"
+                              className="w-28 px-2.5 py-1 tlb-input font-mono tabular-nums text-xs"
                             />
                           </div>
                         </div>
                       ))}
                     </div>
 
-                    <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-3">
-                      <h3 className="text-sm font-bold text-zinc-900">
+                    <div className="tlb-card p-6 space-y-3">
+                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16]">
                         Commission Payouts ({commissions.length})
                       </h3>
                       {commissions.map((c) => {
                         const amb = ambassadors.find((a) => a.uid === c.ambassadorId);
                         return (
-                          <div key={c.id} className="border border-zinc-200 rounded-lg p-3 text-xs space-y-1">
+                          <div
+                            key={c.id}
+                            className="border border-[#D4E5DC] rounded-[14px] p-3.5 bg-[#F2FBF6] text-xs space-y-1.5"
+                          >
                             <div className="flex justify-between font-semibold">
-                              <span className="font-mono">{c.orderReference}</span>
-                              <span className="font-mono text-[#0E4D37]">
+                              <span className="font-mono text-[#0F1A16]">{c.orderReference}</span>
+                              <span className="font-mono text-[#073D30]">
                                 ৳{c.commissionAmountBdt.toLocaleString()} ({c.ratePercent}%)
                               </span>
                             </div>
-                            <div className="text-zinc-600">
+                            <div className="text-[#4D5E57]">
                               Ambassador: {amb?.fullName || c.ambassadorId} · Status: {c.status}
                             </div>
                             {c.status === 'approved' && amb && (
@@ -1112,10 +1185,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                 type="button"
                                 onClick={() =>
                                   void runAction('Marking payout complete...', () =>
-                                    adminMarkCommissionPaid(c, amb, `PAY-${Date.now().toString(36).toUpperCase()}`),
+                                    adminMarkCommissionPaid(
+                                      c,
+                                      amb,
+                                      `PAY-${Date.now().toString(36).toUpperCase()}`,
+                                    ),
                                   )
                                 }
-                                className="mt-1 px-3 py-1 bg-zinc-900 text-white rounded text-[11px] font-medium cursor-pointer"
+                                className="mt-1 px-3.5 py-1.5 tlb-btn-primary rounded-full text-[11px] font-semibold cursor-pointer"
                               >
                                 Mark Commission Paid
                               </button>
@@ -1127,8 +1204,8 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   </div>
 
                   {/* Publish Announcement */}
-                  <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-3">
-                    <h3 className="text-sm font-bold text-zinc-900">
+                  <div className="tlb-card p-6 space-y-3">
+                    <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16]">
                       Publish Ambassador Announcement ({announcements.length})
                     </h3>
                     <form
@@ -1152,7 +1229,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         placeholder="Announcement Title"
                         value={newAnnTitle}
                         onChange={(e) => setNewAnnTitle(e.target.value)}
-                        className="w-full px-3 py-2 text-xs border border-zinc-300 rounded-lg"
+                        className="w-full px-3.5 py-2 text-xs tlb-input"
                       />
                       <textarea
                         required
@@ -1160,11 +1237,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         placeholder="Message for approved school ambassadors..."
                         value={newAnnBody}
                         onChange={(e) => setNewAnnBody(e.target.value)}
-                        className="w-full px-3 py-2 text-xs border border-zinc-300 rounded-lg"
+                        className="w-full px-3.5 py-2 text-xs tlb-input"
                       />
                       <button
                         type="submit"
-                        className="px-4 py-2 bg-[#0E4D37] text-white text-xs font-medium rounded-lg"
+                        className="px-5 py-2 tlb-btn-primary text-xs font-newmotor font-bold uppercase tracking-wider rounded-full cursor-pointer"
                       >
                         Broadcast Announcement
                       </button>
@@ -1175,8 +1252,8 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
               {/* 6. SCHOOLS DATABASE */}
               {tab === 'schools' && (
-                <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-6">
-                  <h2 className="text-base font-bold text-zinc-900">
+                <div className="tlb-card p-6 space-y-6">
+                  <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
                     School Database ({schools.length})
                   </h2>
 
@@ -1201,7 +1278,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         setNewSchoolName('');
                       });
                     }}
-                    className="grid grid-cols-1 sm:grid-cols-5 gap-2"
+                    className="grid grid-cols-1 sm:grid-cols-5 gap-2.5"
                   >
                     <input
                       type="text"
@@ -1209,7 +1286,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       placeholder="School / Institution Name"
                       value={newSchoolName}
                       onChange={(e) => setNewSchoolName(e.target.value)}
-                      className="sm:col-span-2 px-3 py-2 text-xs border border-zinc-300 rounded-lg"
+                      className="sm:col-span-2 px-3.5 py-2 text-xs tlb-input"
                     />
                     <input
                       type="text"
@@ -1217,12 +1294,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       placeholder="City"
                       value={newSchoolCity}
                       onChange={(e) => setNewSchoolCity(e.target.value)}
-                      className="px-3 py-2 text-xs border border-zinc-300 rounded-lg"
+                      className="px-3.5 py-2 text-xs tlb-input"
                     />
                     <select
                       value={newSchoolType}
                       onChange={(e) => setNewSchoolType(e.target.value as School['institutionType'])}
-                      className="px-3 py-2 text-xs border border-zinc-300 rounded-lg bg-white"
+                      className="px-3.5 py-2 text-xs tlb-input"
                     >
                       <option value="School">School</option>
                       <option value="College">College</option>
@@ -1231,7 +1308,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                     </select>
                     <button
                       type="submit"
-                      className="px-4 py-2 bg-[#0E4D37] text-white text-xs font-semibold rounded-lg"
+                      className="px-4 py-2 tlb-btn-primary text-xs font-newmotor font-bold uppercase tracking-wider rounded-full cursor-pointer"
                     >
                       Add School
                     </button>
@@ -1239,23 +1316,23 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs text-left">
-                      <thead className="border-b border-zinc-200 text-zinc-500">
+                      <thead className="border-b border-[#D4E5DC] text-[#4D5E57]">
                         <tr>
-                          <th className="py-2 pr-3 font-medium">Institution</th>
-                          <th className="py-2 pr-3 font-medium">Location</th>
-                          <th className="py-2 pr-3 font-medium">Type</th>
-                          <th className="py-2 pr-3 font-medium">Status</th>
-                          <th className="py-2 text-right font-medium">Assigned Rep</th>
+                          <th className="py-2 pr-3 font-semibold">Institution</th>
+                          <th className="py-2 pr-3 font-semibold">Location</th>
+                          <th className="py-2 pr-3 font-semibold">Type</th>
+                          <th className="py-2 pr-3 font-semibold">Status</th>
+                          <th className="py-2 text-right font-semibold">Assigned Rep</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-zinc-100">
+                      <tbody className="divide-y divide-[#D4E5DC]">
                         {schools.map((sch) => (
                           <tr key={sch.id}>
-                            <td className="py-2.5 pr-3 font-semibold">{sch.name}</td>
-                            <td className="py-2.5 pr-3 text-zinc-600">
+                            <td className="py-2.5 pr-3 font-semibold text-[#0F1A16]">{sch.name}</td>
+                            <td className="py-2.5 pr-3 text-[#4D5E57]">
                               {sch.city}, {sch.district}
                             </td>
-                            <td className="py-2.5 pr-3">{sch.institutionType}</td>
+                            <td className="py-2.5 pr-3 text-[#0F1A16]">{sch.institutionType}</td>
                             <td className="py-2.5 pr-3">
                               <select
                                 value={sch.partnerStatus}
@@ -1267,7 +1344,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                     }),
                                   )
                                 }
-                                className="px-2 py-1 border border-zinc-300 rounded bg-white"
+                                className="px-2.5 py-1 tlb-input text-xs"
                               >
                                 <option value="prospect">Prospect</option>
                                 <option value="active">Active</option>
@@ -1282,7 +1359,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                     adminSaveSchool({ ...sch, assignedAmbassadorId: e.target.value }),
                                   )
                                 }
-                                className="px-2 py-1 border border-zinc-300 rounded bg-white"
+                                className="px-2.5 py-1 tlb-input text-xs"
                               >
                                 <option value="">Unassigned</option>
                                 {ambassadors
@@ -1306,8 +1383,8 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               {tab === 'marketing' && (
                 <div className="space-y-6">
                   {/* Coupons */}
-                  <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-4">
-                    <h2 className="text-base font-bold text-zinc-900">
+                  <div className="tlb-card p-6 space-y-4">
+                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
                       Discount &amp; Coupon Management ({coupons.length})
                     </h2>
                     <form
@@ -1326,7 +1403,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           setNewCouponDesc('');
                         });
                       }}
-                      className="grid grid-cols-1 sm:grid-cols-5 gap-2"
+                      className="grid grid-cols-1 sm:grid-cols-5 gap-2.5"
                     >
                       <input
                         type="text"
@@ -1334,12 +1411,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         placeholder="CODE (e.g. BATCH26)"
                         value={newCouponCode}
                         onChange={(e) => setNewCouponCode(e.target.value.toUpperCase())}
-                        className="px-3 py-2 text-xs border border-zinc-300 rounded-lg font-mono uppercase"
+                        className="px-3.5 py-2 text-xs tlb-input font-mono uppercase"
                       />
                       <select
                         value={newCouponType}
                         onChange={(e) => setNewCouponType(e.target.value as 'percent' | 'fixed')}
-                        className="px-3 py-2 text-xs border border-zinc-300 rounded-lg bg-white"
+                        className="px-3.5 py-2 text-xs tlb-input"
                       >
                         <option value="percent">% Off</option>
                         <option value="fixed">Fixed BDT</option>
@@ -1349,18 +1426,18 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         value={newCouponVal}
                         onChange={(e) => setNewCouponVal(Number(e.target.value))}
                         placeholder="Value"
-                        className="px-3 py-2 text-xs border border-zinc-300 rounded-lg font-mono"
+                        className="px-3.5 py-2 text-xs tlb-input font-mono tabular-nums"
                       />
                       <input
                         type="number"
                         value={newCouponMin}
                         onChange={(e) => setNewCouponMin(Number(e.target.value))}
                         placeholder="Min Order BDT"
-                        className="px-3 py-2 text-xs border border-zinc-300 rounded-lg font-mono"
+                        className="px-3.5 py-2 text-xs tlb-input font-mono tabular-nums"
                       />
                       <button
                         type="submit"
-                        className="px-4 py-2 bg-[#0E4D37] text-white text-xs font-semibold rounded-lg"
+                        className="px-4 py-2 tlb-btn-primary text-xs font-newmotor font-bold uppercase tracking-wider rounded-full cursor-pointer"
                       >
                         Save Coupon
                       </button>
@@ -1370,32 +1447,36 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       {coupons.map((cp) => (
                         <div
                           key={cp.code}
-                          className="border border-zinc-200 rounded-lg px-3 py-2 text-xs flex items-center gap-3"
+                          className="border border-[#D4E5DC] bg-[#F2FBF6] rounded-full px-4 py-2 text-xs flex items-center gap-3"
                         >
-                          <span className="font-mono font-bold">{cp.code}</span>
-                          <span>
+                          <span className="font-mono font-bold text-[#0F1A16]">{cp.code}</span>
+                          <span className="text-[#4D5E57]">
                             {cp.discountType === 'percent' ? `${cp.value}%` : `৳${cp.value}`} (Min
                             ৳{cp.minOrderBdt})
                           </span>
-                          <button
-                            type="button"
-                            onClick={() =>
-                              void runAction('Toggling coupon...', () =>
-                                adminSaveCoupon({ ...cp, active: !cp.active }),
-                              )
-                            }
-                            className="text-[#0E4D37] font-semibold"
-                          >
-                            {cp.active ? 'Active' : 'Paused'}
-                          </button>
+                          <div className="inline-flex items-center gap-2">
+                            <SquashToggle
+                              size="sm"
+                              checked={cp.active}
+                              label={`Toggle coupon ${cp.code}`}
+                              onChange={(next) =>
+                                void runAction('Toggling coupon...', () =>
+                                  adminSaveCoupon({ ...cp, active: next }),
+                                )
+                              }
+                            />
+                            <span className="text-[#073D30] font-semibold">
+                              {cp.active ? 'Active' : 'Paused'}
+                            </span>
+                          </div>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Campaigns */}
-                  <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-4">
-                    <h2 className="text-base font-bold text-zinc-900">
+                  <div className="tlb-card p-6 space-y-4">
+                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
                       Event &amp; Seasonal Campaigns ({campaigns.length})
                     </h2>
                     <form
@@ -1423,7 +1504,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         placeholder="Campaign Title (e.g. HSC Farewell Drop)"
                         value={newCampTitle}
                         onChange={(e) => setNewCampTitle(e.target.value)}
-                        className="px-3 py-2 text-xs border border-zinc-300 rounded-lg"
+                        className="px-3.5 py-2 text-xs tlb-input"
                       />
                       <input
                         type="text"
@@ -1431,7 +1512,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         placeholder="Season Label"
                         value={newCampSeason}
                         onChange={(e) => setNewCampSeason(e.target.value)}
-                        className="px-3 py-2 text-xs border border-zinc-300 rounded-lg"
+                        className="px-3.5 py-2 text-xs tlb-input"
                       />
                       <input
                         type="text"
@@ -1439,7 +1520,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         placeholder="Campaign Description"
                         value={newCampDesc}
                         onChange={(e) => setNewCampDesc(e.target.value)}
-                        className="px-3 py-2 text-xs border border-zinc-300 rounded-lg"
+                        className="px-3.5 py-2 text-xs tlb-input"
                       />
                       <div className="flex gap-2">
                         <input
@@ -1447,11 +1528,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           placeholder="Offer Tag (e.g. Free Mockups)"
                           value={newCampNote}
                           onChange={(e) => setNewCampNote(e.target.value)}
-                          className="flex-1 px-3 py-2 text-xs border border-zinc-300 rounded-lg"
+                          className="flex-1 px-3.5 py-2 text-xs tlb-input"
                         />
                         <button
                           type="submit"
-                          className="px-4 py-2 bg-zinc-900 text-white text-xs font-medium rounded-lg"
+                          className="px-5 py-2 tlb-btn-primary text-xs font-newmotor font-bold uppercase tracking-wider rounded-full cursor-pointer"
                         >
                           Publish
                         </button>
@@ -1461,22 +1542,25 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                   {/* Customer Feedback & Operational Expenses */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-3">
-                      <h3 className="text-sm font-bold text-zinc-900">
+                    <div className="tlb-card p-6 space-y-3">
+                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16]">
                         Customer Feedback Moderation ({reviews.length})
                       </h3>
                       {reviews.length === 0 ? (
-                        <p className="text-xs text-zinc-500">No submitted reviews yet.</p>
+                        <p className="text-xs text-[#4D5E57]">No submitted reviews yet.</p>
                       ) : (
                         reviews.map((rev) => (
-                          <div key={rev.id} className="border border-zinc-200 rounded-lg p-3 text-xs space-y-1">
-                            <div className="flex justify-between font-semibold">
+                          <div
+                            key={rev.id}
+                            className="border border-[#D4E5DC] rounded-[14px] p-3.5 bg-[#F2FBF6] text-xs space-y-1.5"
+                          >
+                            <div className="flex justify-between font-semibold text-[#0F1A16]">
                               <span>
                                 {rev.authorName} · {rev.roleSchool}
                               </span>
-                              <span>{'★'.repeat(rev.rating)}</span>
+                              <span className="text-[#073D30]">{'★'.repeat(rev.rating)}</span>
                             </div>
-                            <p className="text-zinc-600">{rev.quote}</p>
+                            <p className="text-[#4D5E57]">{rev.quote}</p>
                             <button
                               type="button"
                               onClick={() =>
@@ -1484,17 +1568,19 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                   adminUpdateReviewPublish(rev, !rev.published),
                                 )
                               }
-                              className="text-[#0E4D37] font-semibold"
+                              className="text-[#073D30] font-semibold cursor-pointer hover:underline"
                             >
-                              {rev.published ? 'Published (Click to Hide)' : 'Pending (Click to Publish)'}
+                              {rev.published
+                                ? 'Published (Click to Hide)'
+                                : 'Pending (Click to Publish)'}
                             </button>
                           </div>
                         ))
                       )}
                     </div>
 
-                    <div className="bg-white border border-zinc-200 rounded-xl p-6 space-y-3">
-                      <h3 className="text-sm font-bold text-zinc-900">
+                    <div className="tlb-card p-6 space-y-3">
+                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16]">
                         Operational Expenses Ledger ({expenses.length})
                       </h3>
                       <form
@@ -1518,12 +1604,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           placeholder="Expense Title"
                           value={newExpTitle}
                           onChange={(e) => setNewExpTitle(e.target.value)}
-                          className="flex-1 px-2.5 py-1.5 text-xs border border-zinc-300 rounded"
+                          className="flex-1 px-3 py-1.5 text-xs tlb-input"
                         />
                         <select
                           value={newExpCat}
                           onChange={(e) => setNewExpCat(e.target.value as Expense['category'])}
-                          className="px-2.5 py-1.5 text-xs border border-zinc-300 rounded bg-white"
+                          className="px-3 py-1.5 text-xs tlb-input"
                         >
                           <option value="Manufacturing">Manufacturing</option>
                           <option value="Packaging">Packaging</option>
@@ -1537,22 +1623,25 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           placeholder="BDT"
                           value={newExpAmt}
                           onChange={(e) => setNewExpAmt(Number(e.target.value))}
-                          className="w-24 px-2.5 py-1.5 text-xs border border-zinc-300 rounded font-mono"
+                          className="w-24 px-3 py-1.5 text-xs tlb-input font-mono tabular-nums"
                         />
                         <button
                           type="submit"
-                          className="px-3 py-1.5 bg-zinc-900 text-white text-xs rounded"
+                          className="px-4 py-1.5 tlb-btn-primary text-xs font-semibold rounded-full cursor-pointer"
                         >
                           Log
                         </button>
                       </form>
                       <div className="space-y-1.5">
                         {expenses.map((ex) => (
-                          <div key={ex.id} className="flex justify-between text-xs py-1 border-b border-zinc-100">
+                          <div
+                            key={ex.id}
+                            className="flex justify-between text-xs py-1.5 border-b border-[#D4E5DC] text-[#0F1A16]"
+                          >
                             <span>
-                              {ex.title} ({ex.category})
+                              {ex.title} <span className="text-[#4D5E57]">({ex.category})</span>
                             </span>
-                            <span className="font-mono tabular-nums font-semibold">
+                            <span className="font-mono tabular-nums font-semibold text-[#073D30]">
                               ৳{ex.amountBdt.toLocaleString()}
                             </span>
                           </div>
@@ -1570,13 +1659,13 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                     e.preventDefault();
                     void runAction('Saving CMS settings...', () => adminSaveSiteSettings(cmsDraft));
                   }}
-                  className="bg-white border border-zinc-200 rounded-xl p-6 space-y-6"
+                  className="tlb-card p-6 sm:p-8 space-y-6"
                 >
                   <div>
-                    <h2 className="text-base font-bold text-zinc-900">
+                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
                       Website CMS, Commission Rules &amp; Activation Flags
                     </h2>
-                    <p className="text-xs text-zinc-500">
+                    <p className="text-xs text-[#4D5E57] mt-1">
                       Manage storefront headlines, WhatsApp desk, commission rates, and pre-launch
                       activation without editing code.
                     </p>
@@ -1584,7 +1673,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-xs font-medium text-zinc-700 mb-1">
+                      <label className="block text-xs font-semibold text-[#0F1A16] mb-1">
                         Announcement Bar Text
                       </label>
                       <input
@@ -1593,11 +1682,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         onChange={(e) =>
                           setCmsDraft((p) => ({ ...p, announcementText: e.target.value }))
                         }
-                        className="w-full px-3.5 py-2 text-sm border border-zinc-300 rounded-lg"
+                        className="w-full px-3.5 py-2.5 text-sm tlb-input"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-zinc-700 mb-1">
+                      <label className="block text-xs font-semibold text-[#0F1A16] mb-1">
                         Hero Headline
                       </label>
                       <input
@@ -1606,11 +1695,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         onChange={(e) =>
                           setCmsDraft((p) => ({ ...p, heroHeadline: e.target.value }))
                         }
-                        className="w-full px-3.5 py-2 text-sm border border-zinc-300 rounded-lg"
+                        className="w-full px-3.5 py-2.5 text-sm tlb-input"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-zinc-700 mb-1">
+                      <label className="block text-xs font-semibold text-[#0F1A16] mb-1">
                         Hero Subheadline
                       </label>
                       <textarea
@@ -1619,13 +1708,13 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         onChange={(e) =>
                           setCmsDraft((p) => ({ ...p, heroSubheadline: e.target.value }))
                         }
-                        className="w-full px-3.5 py-2 text-sm border border-zinc-300 rounded-lg"
+                        className="w-full px-3.5 py-2.5 text-sm tlb-input"
                       />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-medium text-zinc-700 mb-1">
+                        <label className="block text-xs font-semibold text-[#0F1A16] mb-1">
                           WhatsApp Business Number
                         </label>
                         <input
@@ -1634,11 +1723,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           onChange={(e) =>
                             setCmsDraft((p) => ({ ...p, whatsappNumber: e.target.value }))
                           }
-                          className="w-full px-3.5 py-2 text-sm border border-zinc-300 rounded-lg"
+                          className="w-full px-3.5 py-2.5 text-sm tlb-input"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-medium text-zinc-700 mb-1">
+                        <label className="block text-xs font-semibold text-[#0F1A16] mb-1">
                           Contact Email
                         </label>
                         <input
@@ -1647,14 +1736,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           onChange={(e) =>
                             setCmsDraft((p) => ({ ...p, contactEmail: e.target.value }))
                           }
-                          className="w-full px-3.5 py-2 text-sm border border-zinc-300 rounded-lg"
+                          className="w-full px-3.5 py-2.5 text-sm tlb-input"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2">
                       <div>
-                        <label className="block text-[11px] font-medium text-zinc-700 mb-1">
+                        <label className="block text-[11px] font-semibold text-[#4D5E57] mb-1">
                           Starter Rate %
                         </label>
                         <input
@@ -1667,11 +1756,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                               starterCommissionRate: Number(e.target.value),
                             }))
                           }
-                          className="w-full px-3 py-2 text-sm border border-zinc-300 rounded-lg font-mono"
+                          className="w-full px-3 py-2 text-sm tlb-input font-mono tabular-nums"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-medium text-zinc-700 mb-1">
+                        <label className="block text-[11px] font-semibold text-[#4D5E57] mb-1">
                           Active Rate %
                         </label>
                         <input
@@ -1684,11 +1773,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                               activeCommissionRate: Number(e.target.value),
                             }))
                           }
-                          className="w-full px-3 py-2 text-sm border border-zinc-300 rounded-lg font-mono"
+                          className="w-full px-3 py-2 text-sm tlb-input font-mono tabular-nums"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-medium text-zinc-700 mb-1">
+                        <label className="block text-[11px] font-semibold text-[#4D5E57] mb-1">
                           Top Rate %
                         </label>
                         <input
@@ -1701,11 +1790,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                               topPerformerCommissionRate: Number(e.target.value),
                             }))
                           }
-                          className="w-full px-3 py-2 text-sm border border-zinc-300 rounded-lg font-mono"
+                          className="w-full px-3 py-2 text-sm tlb-input font-mono tabular-nums"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-medium text-zinc-700 mb-1">
+                        <label className="block text-[11px] font-semibold text-[#4D5E57] mb-1">
                           Name/Roll Fee ৳
                         </label>
                         <input
@@ -1717,11 +1806,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                               personalizationFeeBdt: Number(e.target.value),
                             }))
                           }
-                          className="w-full px-3 py-2 text-sm border border-zinc-300 rounded-lg font-mono"
+                          className="w-full px-3 py-2 text-sm tlb-input font-mono tabular-nums"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-medium text-zinc-700 mb-1">
+                        <label className="block text-[11px] font-semibold text-[#4D5E57] mb-1">
                           Custom Design ৳
                         </label>
                         <input
@@ -1733,67 +1822,91 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                               customDesignFeeBdt: Number(e.target.value),
                             }))
                           }
-                          className="w-full px-3 py-2 text-sm border border-zinc-300 rounded-lg font-mono"
+                          className="w-full px-3 py-2 text-sm tlb-input font-mono tabular-nums"
                         />
                       </div>
                     </div>
 
-                    <div className="space-y-2.5 pt-2 border-t border-zinc-200 text-sm">
-                      <label className="flex items-center gap-2.5 cursor-pointer">
-                        <input
-                          type="checkbox"
+                    <div className="space-y-3.5 pt-4 border-t border-[#D4E5DC] text-sm text-[#0F1A16]">
+                      <div className="flex items-center gap-3">
+                        <SquashToggle
+                          id="cms-announcement-toggle"
                           checked={cmsDraft.announcementEnabled}
-                          onChange={(e) =>
-                            setCmsDraft((p) => ({ ...p, announcementEnabled: e.target.checked }))
+                          onChange={(next) =>
+                            setCmsDraft((p) => ({ ...p, announcementEnabled: next }))
                           }
+                          label="Show top announcement banner"
                         />
-                        <span>Show top announcement banner</span>
-                      </label>
-                      <label className="flex items-center gap-2.5 cursor-pointer">
-                        <input
-                          type="checkbox"
+                        <label
+                          htmlFor="cms-announcement-toggle"
+                          className="cursor-pointer select-none"
+                        >
+                          Show top announcement banner
+                        </label>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <SquashToggle
+                          id="cms-prelaunch-toggle"
                           checked={cmsDraft.preLaunchMode}
-                          onChange={(e) =>
-                            setCmsDraft((p) => ({ ...p, preLaunchMode: e.target.checked }))
-                          }
+                          onChange={(next) => setCmsDraft((p) => ({ ...p, preLaunchMode: next }))}
+                          label="Pre-Launch Founding Cohort Mode"
                         />
-                        <span>Pre-Launch Founding Cohort Mode</span>
-                      </label>
-                      <label className="flex items-center gap-2.5 cursor-pointer">
-                        <input
-                          type="checkbox"
+                        <label
+                          htmlFor="cms-prelaunch-toggle"
+                          className="cursor-pointer select-none"
+                        >
+                          Pre-Launch Founding Cohort Mode
+                        </label>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <SquashToggle
+                          id="cms-checkout-toggle"
                           checked={cmsDraft.enableDirectCheckout}
-                          onChange={(e) =>
-                            setCmsDraft((p) => ({ ...p, enableDirectCheckout: e.target.checked }))
+                          onChange={(next) =>
+                            setCmsDraft((p) => ({ ...p, enableDirectCheckout: next }))
                           }
+                          label="Enable Direct Merchandise Bag Reservation Checkout"
                         />
-                        <span>Enable Direct Merchandise Bag Reservation Checkout</span>
-                      </label>
-                      <label className="flex items-center gap-2.5 cursor-pointer">
-                        <input
-                          type="checkbox"
+                        <label
+                          htmlFor="cms-checkout-toggle"
+                          className="cursor-pointer select-none"
+                        >
+                          Enable Direct Merchandise Bag Reservation Checkout
+                        </label>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <SquashToggle
+                          id="cms-ambassador-toggle"
                           checked={cmsDraft.enableAmbassadorApplications}
-                          onChange={(e) =>
+                          onChange={(next) =>
                             setCmsDraft((p) => ({
                               ...p,
-                              enableAmbassadorApplications: e.target.checked,
+                              enableAmbassadorApplications: next,
                             }))
                           }
+                          label="Accept New School Ambassador Applications"
                         />
-                        <span>Accept New School Ambassador Applications</span>
-                      </label>
+                        <label
+                          htmlFor="cms-ambassador-toggle"
+                          className="cursor-pointer select-none"
+                        >
+                          Accept New School Ambassador Applications
+                        </label>
+                      </div>
                     </div>
                   </div>
 
-                  <button
+                  <ProgressSubmitButton
                     type="submit"
-                    className="px-6 py-2.5 bg-[#0E4D37] text-white text-sm font-semibold rounded-lg hover:bg-[#0B3D2C] cursor-pointer"
+                    loading={busyMsg === 'Saving CMS settings...'}
+                    loadingLabel="SAVING SETTINGS..."
+                    className="min-h-[46px] px-7 py-3 tlb-btn-primary text-xs font-newmotor font-bold uppercase tracking-wider rounded-full cursor-pointer"
                   >
                     Save CMS &amp; Commercial Settings
-                  </button>
+                  </ProgressSubmitButton>
                 </form>
               )}
-            </>
+            </motion.div>
           )}
         </div>
       </div>

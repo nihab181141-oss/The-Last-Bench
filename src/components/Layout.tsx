@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, ShoppingBag, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { Award, LogOut, Menu, PackageCheck, Shield, ShoppingBag, User, X } from 'lucide-react';
+import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { OFFICIAL_SOCIAL_LINKS, routeToPath, SeoRouteId } from '../lib/seo';
 import { SiteSettings } from '../types/domain';
+import { MagneticButton, OriginDropdown, OriginDropdownItem } from './motion/PremiumInteractions';
 import { TlbBenchLogoSvg } from './TlbBenchLogoSvg';
 import { TlbDeskLockupSvg } from './TlbDeskLockupSvg';
 import { TlbStackedCrestSvg } from './TlbStackedCrestSvg';
@@ -85,59 +86,63 @@ export const Layout: React.FC<LayoutProps> = ({
   };
 
   return (
-    /* Thick Black Outer Website Frame — Flush at viewport edge */
-    <div className="min-h-screen w-full border-[5px] sm:border-[10px] border-[#000000] paper-texture text-[#111111] flex flex-col">
-      {/* Thin Cream Inset Frame Padding */}
-      <div className="flex-1 flex flex-col p-2 sm:p-3.5 md:p-4 max-w-[1440px] w-full mx-auto min-w-0">
-        {/* Top Slim Sticky Utility Bar */}
-        <div className="sticky top-0 z-40 bg-[#F2EEDB]/95 backdrop-blur-sm border-b-2 border-[#111111]/25 mb-2 sm:mb-3 flex items-center justify-between gap-2 py-1.5 px-1.5 sm:px-2 text-[11px] font-sugo font-bold uppercase tracking-[0.08em]">
-          <div className="flex items-center gap-3 sm:gap-5 min-w-0">
+    <div className="min-h-screen w-full bg-[#F2FBF6] text-[#0F1A16] flex flex-col">
+      {/* Slim Optional Announcement Strip (Controlled from Admin CMS) */}
+      {settings.announcementEnabled && settings.announcementText && (
+        <div className="bg-[#073D30] text-[#FFFFFF] text-center px-4 py-2 text-[11px] sm:text-xs font-sugo tracking-[0.06em]">
+          {settings.announcementText}
+        </div>
+      )}
+
+      {/* Top Sticky Editorial Utility Bar */}
+      <div className="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#D4E5DC]">
+        <div className="max-w-[1360px] mx-auto px-3 sm:px-6 md:px-8 h-14 flex items-center justify-between gap-4 text-[11px] font-sugo font-bold uppercase tracking-[0.07em]">
+          <div className="flex items-center gap-5 sm:gap-7 min-w-0">
             <a
               href={routeToPath('home')}
               onClick={(e) => handleLinkClick(e, 'home')}
-              className="min-h-[36px] inline-flex items-center gap-2 font-bold text-[#111111] hover:text-[#123D32] transition-colors cursor-pointer min-w-0"
+              className="inline-flex items-center gap-2 text-[#0F1A16] hover:text-[#073D30] transition-colors cursor-pointer min-w-0 whitespace-nowrap"
             >
-              <TlbStackedCrestSvg className="w-6 h-6 shrink-0 text-[#123D32]" />
+              <TlbStackedCrestSvg className="w-6 h-6 shrink-0 text-[#073D30]" />
               <span className="truncate font-ethnocentric text-[10px] sm:text-[11px]">
                 THE LAST BENCH
-                <span className="hidden sm:inline font-sugo text-xs tracking-[0.06em]">
-                  {' '}
-                  · MADE FOR EVERY MEMORY
-                </span>
               </span>
             </a>
-            <a
-              href={routeToPath('schools')}
-              onClick={(e) => handleLinkClick(e, 'schools')}
-              className={`hidden md:inline-block whitespace-nowrap transition-colors cursor-pointer ${
-                route === 'schools'
-                  ? 'text-[#123D32] font-bold underline underline-offset-4'
-                  : 'text-[#111111]/80 hover:text-[#111111]'
-              }`}
-            >
-              SCHOOLS
-            </a>
-            <a
-              href={routeToPath('ambassadors')}
-              onClick={(e) => handleLinkClick(e, 'ambassadors')}
-              className={`hidden md:inline-block whitespace-nowrap transition-colors cursor-pointer ${
-                route === 'ambassadors'
-                  ? 'text-[#123D32] font-bold underline underline-offset-4'
-                  : 'text-[#111111]/80 hover:text-[#111111]'
-              }`}
-            >
-              AMBASSADORS
-            </a>
+
+            <div className="hidden md:flex items-center gap-5">
+              <a
+                href={routeToPath('schools')}
+                onClick={(e) => handleLinkClick(e, 'schools')}
+                className={`whitespace-nowrap transition-colors cursor-pointer py-1 ${
+                  route === 'schools'
+                    ? 'text-[#073D30] underline decoration-2 underline-offset-4'
+                    : 'text-[#4D5E57] hover:text-[#0F1A16]'
+                }`}
+              >
+                SCHOOLS
+              </a>
+              <a
+                href={routeToPath('ambassadors')}
+                onClick={(e) => handleLinkClick(e, 'ambassadors')}
+                className={`whitespace-nowrap transition-colors cursor-pointer py-1 ${
+                  route === 'ambassadors'
+                    ? 'text-[#073D30] underline decoration-2 underline-offset-4'
+                    : 'text-[#4D5E57] hover:text-[#0F1A16]'
+                }`}
+              >
+                AMBASSADORS
+              </a>
+            </div>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
             <a
               href={routeToPath('track')}
               onClick={(e) => handleLinkClick(e, 'track')}
-              className={`hidden sm:inline-block whitespace-nowrap px-3 py-1.5 rounded-full transition-colors cursor-pointer ${
+              className={`hidden sm:inline-block whitespace-nowrap px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
                 route === 'track'
-                  ? 'bg-[#111111] text-[#F2EEDB]'
-                  : 'text-[#111111]/85 hover:bg-[#111111]/10'
+                  ? 'bg-[#D2EFE0] text-[#073D30]'
+                  : 'text-[#4D5E57] hover:text-[#0F1A16]'
               }`}
             >
               TRACK ORDER
@@ -148,10 +153,10 @@ export const Layout: React.FC<LayoutProps> = ({
                 href={routeToPath('admin')}
                 rel="nofollow"
                 onClick={(e) => handleLinkClick(e, 'admin')}
-                className={`hidden md:inline-block whitespace-nowrap px-3 py-1.5 rounded-full border-2 border-[#111111]/35 transition-colors cursor-pointer ${
+                className={`hidden md:inline-block whitespace-nowrap px-3 py-1.5 rounded-lg border transition-colors cursor-pointer ${
                   route === 'admin'
-                    ? 'bg-[#111111] text-[#F2EEDB]'
-                    : 'hover:bg-[#111111] hover:text-[#F2EEDB]'
+                    ? 'bg-[#073D30] border-[#073D30] text-[#FFFFFF]'
+                    : 'border-[#D4E5DC] bg-[#FFFFFF] text-[#0F1A16] hover:border-[#073D30] hover:text-[#073D30]'
                 }`}
               >
                 ADMIN
@@ -159,40 +164,93 @@ export const Layout: React.FC<LayoutProps> = ({
             )}
 
             {user ? (
-              <button
-                type="button"
-                onClick={() => void signOutUser()}
-                className="hidden md:inline-block whitespace-nowrap px-3 py-1.5 rounded-full text-[#111111]/85 hover:bg-[#111111]/10 transition-colors cursor-pointer"
-              >
-                SIGN OUT ({user.displayName?.split(' ')[0] || (ambassadorProfile ? 'AMBASSADOR' : 'USER')})
-              </button>
+              <div className="hidden md:inline-block">
+                <OriginDropdown
+                  align="right"
+                  ariaLabel="Open account menu"
+                  triggerLabel={
+                    <span className="inline-flex items-center gap-1.5">
+                      <User className="w-3.5 h-3.5 text-[#073D30]" aria-hidden="true" />
+                      <span>
+                        {user.displayName?.split(' ')[0] ||
+                          (ambassadorProfile ? 'AMBASSADOR' : 'ACCOUNT')}
+                      </span>
+                    </span>
+                  }
+                  triggerClassName="px-3 py-1.5 rounded-full border border-[#D4E5DC] bg-[#F2FBF6] text-[#0F1A16] hover:border-[#073D30]/40 hover:bg-[#E1F6EA] transition-colors"
+                  items={
+                    [
+                      {
+                        id: 'track',
+                        label: 'Track Orders',
+                        href: routeToPath('track'),
+                        active: route === 'track',
+                        icon: <PackageCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+                        onSelect: () => handleNav('track'),
+                      },
+                      {
+                        id: 'ambassadors',
+                        label: 'Ambassador Portal',
+                        href: routeToPath('ambassadors'),
+                        active: route === 'ambassadors',
+                        icon: <Award className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+                        onSelect: () => handleNav('ambassadors'),
+                      },
+                      ...(isAdmin
+                        ? [
+                            {
+                              id: 'admin',
+                              label: 'Admin Console',
+                              href: routeToPath('admin'),
+                              active: route === 'admin',
+                              icon: <Shield className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+                              onSelect: () => handleNav('admin'),
+                            },
+                          ]
+                        : []),
+                      {
+                        id: 'signout',
+                        label: 'Sign Out',
+                        danger: true,
+                        icon: <LogOut className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
+                        onSelect: () => void signOutUser(),
+                      },
+                    ] satisfies OriginDropdownItem[]
+                  }
+                />
+              </div>
             ) : (
               <button
                 type="button"
                 onClick={() => void signInWithGoogle()}
-                className="hidden md:inline-block whitespace-nowrap px-3.5 py-1.5 rounded-full border-2 border-[#111111] text-[#111111] hover:bg-[#111111] hover:text-[#F2EEDB] transition-colors cursor-pointer"
+                className="hidden md:inline-block whitespace-nowrap px-4 py-1.5 rounded-full tlb-btn-secondary text-[11px] font-sugo font-bold cursor-pointer"
               >
                 SIGN IN
               </button>
             )}
 
-            <button
+            <MagneticButton
               type="button"
               onClick={onOpenCart}
-              className="min-h-[36px] inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#123D32] hover:bg-[#0D2E25] text-[#F2EEDB] font-newmotor text-[11px] font-bold tracking-wider playful-btn cursor-pointer whitespace-nowrap"
+              strength={3.5}
+              labelStrength={5.5}
+              className="min-h-[38px] inline-flex items-center gap-2 px-4 py-1.5 rounded-full tlb-btn-primary font-newmotor text-[11px] font-bold tracking-wider cursor-pointer whitespace-nowrap"
             >
               <ShoppingBag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span className="tabular-nums">BAG ({cartCount})</span>
-            </button>
+            </MagneticButton>
           </div>
         </div>
+      </div>
 
+      {/* Main Content Wrapper */}
+      <div className="flex-1 flex flex-col max-w-[1360px] w-full mx-auto px-3 sm:px-6 md:px-8 pt-4 sm:pt-6 min-w-0">
         {/* =====================================================================
-            HEADER — One-Line Masthead + Navigation
+            HEADER — Preserved Giant Signature Brand Banner + Refined Navigation
         ===================================================================== */}
-        <header className="space-y-2.5">
-          {/* Giant Black-Framed Masthead Block */}
-          <div className="ink-texture text-[#F2EEDB] rounded-2xl sm:rounded-3xl min-h-[140px] sm:min-h-[210px] md:min-h-[270px] lg:min-h-[330px] px-3.5 sm:px-7 md:px-10 lg:px-12 py-6 sm:py-9 md:py-11 lg:py-12 shadow-sm flex items-center justify-between gap-2.5 sm:gap-5 md:gap-7">
+        <header className="space-y-3 sm:space-y-4">
+          {/* Preserved Giant Deep Forest Green Brand Masthead Block */}
+          <div className="bg-[#033724] text-[#FFFFFF] rounded-2xl sm:rounded-3xl min-h-[140px] sm:min-h-[210px] md:min-h-[270px] lg:min-h-[330px] px-3.5 sm:px-7 md:px-10 lg:px-12 py-6 sm:py-9 md:py-11 lg:py-12 flex items-center justify-between gap-2.5 sm:gap-5 md:gap-7">
             <a
               href={routeToPath('home')}
               onClick={(e) => handleLinkClick(e, 'home')}
@@ -201,11 +259,11 @@ export const Layout: React.FC<LayoutProps> = ({
             >
               <TlbBenchLogoSvg
                 preserveAspectRatio="none"
-                className="shrink-0 h-[52px] w-[68px] sm:h-[96px] sm:w-[124px] md:h-[132px] md:w-[172px] lg:h-[176px] lg:w-[228px] xl:h-[224px] xl:w-[288px] block text-[#F2EEDB] group-hover:text-[#D6B99A] transition-colors select-none"
+                className="shrink-0 h-[52px] w-[68px] sm:h-[96px] sm:w-[124px] md:h-[132px] md:w-[172px] lg:h-[176px] lg:w-[228px] xl:h-[224px] xl:w-[288px] block text-[#FFFFFF] group-hover:text-[#D2EFE0] transition-colors select-none"
               />
               <TlbWordmarkSvg
                 preserveAspectRatio="none"
-                className="flex-1 min-w-0 w-full h-[52px] sm:h-[96px] md:h-[132px] lg:h-[176px] xl:h-[224px] block text-[#F2EEDB] group-hover:text-[#D6B99A] transition-colors select-none"
+                className="flex-1 min-w-0 w-full h-[52px] sm:h-[96px] md:h-[132px] lg:h-[176px] xl:h-[224px] block text-[#FFFFFF] group-hover:text-[#D2EFE0] transition-colors select-none"
               />
             </a>
 
@@ -213,104 +271,144 @@ export const Layout: React.FC<LayoutProps> = ({
               type="button"
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
-              className="shrink-0 w-11 h-11 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 xl:w-28 xl:h-28 rounded-full border-[3px] sm:border-[5px] border-[#F2EEDB] bg-transparent hover:bg-[#123D32] hover:border-[#123D32] flex items-center justify-center text-[#F2EEDB] transition-all cursor-pointer"
+              className="shrink-0 w-11 h-11 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 xl:w-28 xl:h-28 rounded-full border-[3px] sm:border-[5px] border-[#FFFFFF] bg-transparent hover:bg-[#FFFFFF]/15 hover:border-[#D2EFE0] flex items-center justify-center text-[#FFFFFF] transition-all cursor-pointer"
             >
               <Menu className="w-5 h-5 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12" aria-hidden="true" />
             </button>
           </div>
 
-          {/* Desktop 6-Column Dark Navigation Bar */}
-          <nav
-            className="hidden lg:grid grid-cols-6 ink-texture text-[#F2EEDB] rounded-2xl overflow-hidden border-2 border-[#000000] shadow-[4px_4px_0px_#123D32]"
-            aria-label="Primary Navigation"
-          >
-            {primaryNav.map((item) => (
-              <a
-                key={item.id}
-                href={routeToPath(item.id)}
-                onClick={(e) => handleLinkClick(e, item.id)}
-                className={`min-h-[48px] py-3 px-2.5 text-center font-newmotor text-xs xl:text-sm font-bold uppercase tracking-[0.07em] transition-colors cursor-pointer whitespace-nowrap flex items-center justify-center ${
-                  route === item.id
-                    ? 'bg-[#123D32] text-[#F2EEDB]'
-                    : 'text-[#F2EEDB]/95 hover:bg-[#F2EEDB] hover:text-[#111111]'
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
+          {/* Desktop 6-Column Clean Editorial Navigation Bar */}
+          <LayoutGroup id="tlb-desktop-nav">
+            <nav
+              className="hidden lg:grid grid-cols-6 bg-[#FFFFFF] border border-[#D4E5DC] rounded-2xl p-1.5 gap-1 shadow-[0_1px_2px_rgba(15,26,22,0.03)]"
+              aria-label="Primary Navigation"
+            >
+              {primaryNav.map((item) => {
+                const isActive = route === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={routeToPath(item.id)}
+                    onClick={(e) => handleLinkClick(e, item.id)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`relative min-h-[44px] py-2.5 px-3 rounded-xl text-center font-newmotor text-xs xl:text-[13px] font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer whitespace-nowrap flex items-center justify-center ${
+                      isActive
+                        ? 'text-[#FFFFFF]'
+                        : 'text-[#0F1A16] hover:bg-[#E1F6EA]/70 hover:text-[#073D30]'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="tlb-desktop-nav-pill"
+                        transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.78 }}
+                        className="absolute inset-0 rounded-xl bg-[#073D30] shadow-[0_3px_10px_-3px_rgba(7,61,48,0.35)]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
+                  </a>
+                );
+              })}
+            </nav>
+          </LayoutGroup>
 
           {/* Compact Mobile & Tablet Quick Navigation Bar */}
-          <nav
-            className="lg:hidden grid grid-cols-4 ink-texture text-[#F2EEDB] rounded-2xl overflow-hidden divide-x divide-[#F2EEDB]/20 border-2 border-[#000000]"
-            aria-label="Mobile Quick Navigation"
-          >
-            {[
-              { id: 'shop' as AppRoute, label: 'SHOP' },
-              { id: 'collections' as AppRoute, label: 'CATALOG' },
-              { id: 'custom-order' as AppRoute, label: 'CUSTOM' },
-              { id: 'track' as AppRoute, label: 'TRACK' },
-            ].map((item) => (
-              <a
-                key={item.id}
-                href={routeToPath(item.id)}
-                onClick={(e) => handleLinkClick(e, item.id)}
-                className={`min-h-[44px] py-2.5 px-1.5 text-center font-sugo text-[11px] sm:text-xs font-bold uppercase tracking-[0.07em] transition-colors cursor-pointer truncate flex items-center justify-center ${
-                  route === item.id
-                    ? 'bg-[#123D32] text-[#F2EEDB]'
-                    : 'text-[#F2EEDB]/95'
-                }`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
+          <LayoutGroup id="tlb-mobile-nav">
+            <nav
+              className="lg:hidden grid grid-cols-4 bg-[#FFFFFF] border border-[#D4E5DC] rounded-2xl p-1 gap-1"
+              aria-label="Mobile Quick Navigation"
+            >
+              {[
+                { id: 'shop' as AppRoute, label: 'SHOP' },
+                { id: 'collections' as AppRoute, label: 'CATALOG' },
+                { id: 'custom-order' as AppRoute, label: 'CUSTOM' },
+                { id: 'track' as AppRoute, label: 'TRACK' },
+              ].map((item) => {
+                const isActive = route === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={routeToPath(item.id)}
+                    onClick={(e) => handleLinkClick(e, item.id)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`relative min-h-[44px] py-2 px-1.5 rounded-xl text-center font-sugo text-[11px] sm:text-xs font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer truncate flex items-center justify-center ${
+                      isActive ? 'text-[#FFFFFF]' : 'text-[#0F1A16] hover:bg-[#E1F6EA]/70'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="tlb-mobile-nav-pill"
+                        transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.78 }}
+                        className="absolute inset-0 rounded-xl bg-[#073D30]"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span className="relative z-10 truncate">{item.label}</span>
+                  </a>
+                );
+              })}
+            </nav>
+          </LayoutGroup>
         </header>
 
-        {/* Right-to-Left Slide-Over Hamburger Drawer */}
+        {/* Right-to-Left Slide-Over Hamburger Drawer (Velocity Drag-to-Dismiss) */}
         <AnimatePresence>
           {drawerOpen && (
-            <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label="Site navigation drawer">
+            <div
+              className="fixed inset-0 z-50 flex justify-end"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site navigation drawer"
+            >
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.18 }}
                 onClick={() => setDrawerOpen(false)}
-                className="fixed inset-0 bg-black/55 backdrop-blur-xs"
+                className="fixed inset-0 bg-[#0F1A16]/40 backdrop-blur-xs"
               />
 
               <motion.aside
                 initial={{ x: '100%' }}
                 animate={{ x: 0 }}
                 exit={{ x: '100%' }}
-                transition={{ type: 'spring', damping: 30, stiffness: 320 }}
-                className="relative z-10 w-80 max-w-[88vw] h-full paper-texture border-l-[6px] border-[#000000] rounded-l-3xl shadow-2xl flex flex-col justify-between overflow-hidden"
+                transition={{ type: 'spring', damping: 32, stiffness: 340 }}
+                drag="x"
+                dragDirectionLock
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={{ left: 0.04, right: 0.45 }}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x > 85 || info.velocity.x > 420) {
+                    setDrawerOpen(false);
+                  }
+                }}
+                className="relative z-10 w-80 max-w-[88vw] h-full bg-[#FFFFFF] border-l border-[#D4E5DC] rounded-l-3xl shadow-2xl flex flex-col justify-between overflow-hidden touch-pan-y"
               >
                 <div className="overflow-y-auto flex-1">
-                  <div className="flex items-center justify-between px-5 sm:px-6 py-4 ink-texture text-[#F2EEDB]">
-                    <TlbDeskLockupSvg className="w-32 sm:w-36 h-auto text-[#F2EEDB]" />
+                  <div className="flex items-center justify-between px-5 sm:px-6 py-4 bg-[#073D30] text-[#FFFFFF]">
+                    <TlbDeskLockupSvg className="w-32 sm:w-36 h-auto text-[#FFFFFF]" />
                     <button
                       type="button"
                       onClick={() => setDrawerOpen(false)}
                       aria-label="Close navigation menu"
-                      className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-[#F2EEDB]/35 text-[#F2EEDB] hover:bg-[#123D32] cursor-pointer"
+                      className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#FFFFFF]/10 transition-colors cursor-pointer"
                     >
                       <X className="w-5 h-5" />
                     </button>
                   </div>
 
-                  <nav className="p-4 space-y-1.5" aria-label="Full Site Navigation">
+                  <nav className="p-4 space-y-1" aria-label="Full Site Navigation">
                     {allNav.map((item) => (
                       <a
                         key={item.id}
                         href={routeToPath(item.id)}
                         rel={item.id === 'admin' ? 'nofollow' : undefined}
                         onClick={(e) => handleLinkClick(e, item.id)}
-                        className={`w-full min-h-[44px] text-left px-4 py-2.5 rounded-2xl font-sans text-base sm:text-lg font-bold uppercase tracking-[0.05em] transition-colors cursor-pointer flex items-center ${
+                        className={`w-full min-h-[44px] text-left px-4 py-2.5 rounded-xl font-sugo text-sm sm:text-base font-bold uppercase tracking-[0.05em] transition-colors cursor-pointer flex items-center ${
                           route === item.id
-                            ? 'bg-[#123D32] text-[#F2EEDB]'
-                            : 'text-[#111111] hover:bg-[#111111]/10'
+                            ? 'bg-[#E1F6EA] text-[#073D30] border border-[#D2EFE0]'
+                            : 'text-[#0F1A16] hover:bg-[#F2FBF6]'
                         }`}
                       >
                         {item.label}
@@ -319,11 +417,11 @@ export const Layout: React.FC<LayoutProps> = ({
                   </nav>
                 </div>
 
-                <div className="p-4 sm:p-5 border-t-2 border-[#111111]/20 space-y-2.5 bg-[#FAF7EC]">
+                <div className="p-4 sm:p-5 border-t border-[#D4E5DC] space-y-2.5 bg-[#F2FBF6]">
                   <a
                     href={routeToPath('custom-order')}
                     onClick={(e) => handleLinkClick(e, 'custom-order')}
-                    className="w-full min-h-[44px] py-3 px-5 rounded-full bg-[#123D32] hover:bg-[#0D2E25] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer flex items-center justify-center"
+                    className="w-full min-h-[44px] py-3 px-5 rounded-full tlb-btn-primary font-newmotor text-xs font-bold uppercase tracking-[0.08em] cursor-pointer flex items-center justify-center"
                   >
                     START YOUR CUSTOM ORDER →
                   </a>
@@ -334,7 +432,7 @@ export const Layout: React.FC<LayoutProps> = ({
                         void signOutUser();
                         setDrawerOpen(false);
                       }}
-                      className="w-full min-h-[44px] py-3 px-5 rounded-full border-2 border-[#111111] text-xs font-sugo font-bold uppercase tracking-[0.1em] text-[#111111] hover:bg-[#111111] hover:text-[#F2EEDB] cursor-pointer"
+                      className="w-full min-h-[44px] py-3 px-5 rounded-full tlb-btn-secondary text-xs font-sugo font-bold uppercase tracking-[0.08em] cursor-pointer"
                     >
                       SIGN OUT ({user.displayName?.split(' ')[0] || 'USER'})
                     </button>
@@ -345,7 +443,7 @@ export const Layout: React.FC<LayoutProps> = ({
                         void signInWithGoogle();
                         setDrawerOpen(false);
                       }}
-                      className="w-full min-h-[44px] py-3 px-5 rounded-full border-2 border-[#111111] text-xs font-sugo font-bold uppercase tracking-[0.1em] text-[#111111] hover:bg-[#111111] hover:text-[#F2EEDB] cursor-pointer"
+                      className="w-full min-h-[44px] py-3 px-5 rounded-full tlb-btn-secondary text-xs font-sugo font-bold uppercase tracking-[0.08em] cursor-pointer"
                     >
                       SIGN IN WITH GOOGLE
                     </button>
@@ -360,23 +458,23 @@ export const Layout: React.FC<LayoutProps> = ({
         <main className="flex-1 w-full min-w-0">{children}</main>
       </div>
 
-      {/* Full-Width Unified Footer */}
-      <footer className="mt-14 sm:mt-20 w-full ink-texture text-[#F2EEDB]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-10 md:px-14 pt-10 sm:pt-14 pb-8 space-y-10">
+      {/* Full-Width Refined Editorial Footer */}
+      <footer className="mt-16 sm:mt-24 w-full bg-[#073D30] text-[#FFFFFF] border-t border-[#063227]">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 md:px-10 pt-12 sm:pt-16 pb-10 space-y-10">
           <div className="grid grid-cols-2 md:grid-cols-12 gap-8 lg:gap-10">
-            <div className="col-span-2 md:col-span-5 space-y-3">
+            <div className="col-span-2 md:col-span-5 space-y-4">
               <a
                 href={routeToPath('home')}
                 onClick={(e) => handleLinkClick(e, 'home')}
                 aria-label="THE LAST BENCH Home"
-                className="block text-left cursor-pointer group"
+                className="block text-left cursor-pointer group w-fit"
               >
-                <TlbDeskLockupSvg className="w-44 sm:w-56 h-auto text-[#F2EEDB] group-hover:text-[#D6B99A] transition-colors" />
+                <TlbDeskLockupSvg className="w-44 sm:w-52 h-auto text-[#FFFFFF] group-hover:text-[#D2EFE0] transition-colors" />
               </a>
-              <p className="font-ethnocentric text-[11px] uppercase tracking-[0.12em] text-[#D6B99A]">
+              <p className="font-ethnocentric text-[11px] uppercase tracking-[0.12em] text-[#D2EFE0]">
                 MADE FOR EVERY MEMORY.
               </p>
-              <p className="text-sm text-[#F2EEDB]/80 leading-relaxed max-w-sm">
+              <p className="text-sm text-[#FFFFFF]/80 leading-relaxed max-w-sm">
                 Student lifestyle apparel and custom institutional merchandise crafted in Bangladesh
                 for schools, colleges, universities, medical and engineering institutions, clubs,
                 and campus crews.
@@ -387,7 +485,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   target="_blank"
                   rel="me noopener noreferrer"
                   aria-label="THE LAST BENCH on Facebook"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#F2EEDB]/35 hover:border-[#D6B99A] hover:bg-[#123D32] text-[#F2EEDB] font-sugo text-xs font-bold uppercase tracking-[0.06em] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#D2EFE0]/30 hover:border-[#FFFFFF] hover:bg-[#FFFFFF]/10 text-[#FFFFFF] font-sugo text-xs font-bold uppercase tracking-[0.06em] transition-colors"
                 >
                   <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13v-1.5c0-.28.22-.5.5-.5Z" />
@@ -399,7 +497,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   target="_blank"
                   rel="me noopener noreferrer"
                   aria-label="THE LAST BENCH on Instagram"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#F2EEDB]/35 hover:border-[#D6B99A] hover:bg-[#123D32] text-[#F2EEDB] font-sugo text-xs font-bold uppercase tracking-[0.06em] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#D2EFE0]/30 hover:border-[#FFFFFF] hover:bg-[#FFFFFF]/10 text-[#FFFFFF] font-sugo text-xs font-bold uppercase tracking-[0.06em] transition-colors"
                 >
                   <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -411,11 +509,11 @@ export const Layout: React.FC<LayoutProps> = ({
               </div>
             </div>
 
-            <div className="col-span-1 md:col-span-2 space-y-2.5">
-              <h3 className="font-sugo text-base font-bold uppercase tracking-[0.06em] text-[#D6B99A]">
+            <div className="col-span-1 md:col-span-2 space-y-3">
+              <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.08em] text-[#D2EFE0]">
                 Navigation
               </h3>
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 {[
                   { id: 'about' as AppRoute, label: 'About' },
                   { id: 'shop' as AppRoute, label: 'Shop' },
@@ -426,7 +524,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     key={link.id}
                     href={routeToPath(link.id)}
                     onClick={(e) => handleLinkClick(e, link.id)}
-                    className="block py-1 font-sugo text-sm tracking-[0.04em] text-[#F2EEDB]/85 hover:text-[#D6B99A] transition-colors cursor-pointer text-left"
+                    className="block py-1 font-sugo text-sm tracking-[0.03em] text-[#FFFFFF]/85 hover:text-[#FFFFFF] transition-colors cursor-pointer text-left"
                   >
                     {link.label}
                   </a>
@@ -434,11 +532,11 @@ export const Layout: React.FC<LayoutProps> = ({
               </div>
             </div>
 
-            <div className="col-span-1 md:col-span-2 space-y-2.5">
-              <h3 className="font-sugo text-base font-bold uppercase tracking-[0.06em] text-[#D6B99A]">
+            <div className="col-span-1 md:col-span-2 space-y-3">
+              <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.08em] text-[#D2EFE0]">
                 Network
               </h3>
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 {[
                   { id: 'schools' as AppRoute, label: 'School Network' },
                   { id: 'ambassadors' as AppRoute, label: 'Ambassadors' },
@@ -449,7 +547,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     key={link.id}
                     href={routeToPath(link.id)}
                     onClick={(e) => handleLinkClick(e, link.id)}
-                    className="block py-1 font-sugo text-sm tracking-[0.04em] text-[#F2EEDB]/85 hover:text-[#D6B99A] transition-colors cursor-pointer text-left"
+                    className="block py-1 font-sugo text-sm tracking-[0.03em] text-[#FFFFFF]/85 hover:text-[#FFFFFF] transition-colors cursor-pointer text-left"
                   >
                     {link.label}
                   </a>
@@ -458,29 +556,29 @@ export const Layout: React.FC<LayoutProps> = ({
             </div>
 
             <div className="col-span-2 md:col-span-3 space-y-3 text-sm">
-              <h3 className="font-sugo text-base font-bold uppercase tracking-[0.06em] text-[#D6B99A]">
+              <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.08em] text-[#D2EFE0]">
                 Studio Desk
               </h3>
-              <div className="space-y-1 text-[#F2EEDB]/80">
+              <div className="space-y-1 text-[#FFFFFF]/85">
                 <p className="break-all">{settings.contactEmail}</p>
                 {settings.whatsappNumber && (
                   <p className="font-mono text-xs">{settings.whatsappNumber}</p>
                 )}
-                <p className="text-xs text-[#F2EEDB]/60">Dhaka, Bangladesh</p>
+                <p className="text-xs text-[#D2EFE0]/85">Dhaka, Bangladesh</p>
               </div>
               <a
                 href={routeToPath('custom-order')}
                 onClick={(e) => handleLinkClick(e, 'custom-order')}
-                className="mt-2 w-full min-h-[44px] py-3 px-5 rounded-full bg-[#123D32] hover:bg-[#195243] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] border-2 border-[#D6B99A]/40 transition-colors cursor-pointer flex items-center justify-center"
+                className="mt-2 w-full min-h-[44px] py-3 px-5 rounded-full bg-[#FFFFFF] hover:bg-[#E1F6EA] text-[#073D30] font-newmotor text-xs font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer flex items-center justify-center"
               >
                 START YOUR CUSTOM ORDER →
               </a>
             </div>
           </div>
 
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 font-ethnocentric text-[10px] uppercase tracking-[0.1em] text-[#F2EEDB]/65 text-center sm:text-left">
+          <div className="pt-6 border-t border-[#FFFFFF]/15 flex flex-col sm:flex-row items-center justify-between gap-3 font-ethnocentric text-[10px] uppercase tracking-[0.1em] text-[#D2EFE0]/85 text-center sm:text-left">
             <div className="inline-flex items-center gap-2.5">
-              <TlbStackedCrestSvg className="w-6 h-6 shrink-0 text-[#D6B99A]" />
+              <TlbStackedCrestSvg className="w-6 h-6 shrink-0 text-[#D2EFE0]" />
               <span>© {new Date().getFullYear()} THE LAST BENCH (TLB). ALL RIGHTS RESERVED.</span>
             </div>
             <span>MADE FOR EVERY MEMORY</span>

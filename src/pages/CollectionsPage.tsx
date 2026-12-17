@@ -1,5 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
+import { DirectorySkeletonList } from '../components/motion/PremiumInteractions';
 import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
 import { routeToPath } from '../lib/seo';
 import { CategoryRecord, PRODUCT_CATEGORIES } from '../types/domain';
@@ -41,25 +43,23 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
         }));
 
   return (
-    <div className="pt-6 sm:pt-10 space-y-7 sm:space-y-8">
-      <div className="border-b-2 border-[#111111]/20 pb-6 sm:pb-7 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-        <div className="space-y-2.5">
+    <div className="pt-8 sm:pt-10 space-y-8">
+      <div className="tlb-surface-mint p-6 sm:p-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div className="space-y-3">
           <div className="inline-flex items-center gap-2.5">
-            <TlbStackedCrestSvg className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 text-[#123D32]" />
-            <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#123D32]">
+            <TlbStackedCrestSvg className="w-9 h-9 shrink-0 text-[#073D30]" />
+            <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#073D30]">
               THE LAST BENCH · MERCHANDISE DIRECTORY
             </span>
           </div>
           <h1
-            className="font-bauhaus uppercase text-[#111111] leading-[0.92] text-balance"
-            style={{ fontSize: 'clamp(2.3rem, 5.2vw, 4.4rem)' }}
+            className="font-bauhaus uppercase text-[#0F1A16] leading-[0.94] text-balance"
+            style={{ fontSize: 'clamp(2.2rem, 4.8vw, 4.1rem)' }}
           >
             FIND YOUR CREW.{' '}
-            <span className="font-atomic text-[#123D32] inline-block -rotate-1 origin-left">
-              FIND YOUR STYLE.
-            </span>
+            <span className="font-atomic text-[#073D30] inline-block">FIND YOUR STYLE.</span>
           </h1>
-          <p className="text-sm sm:text-base text-[#111111]/80 max-w-2xl font-medium">
+          <p className="text-sm sm:text-base text-[#4D5E57] max-w-2xl font-medium">
             Every custom apparel and student merchandise line we make in Bangladesh—organized so you
             can browse storefront stock or jump straight into a custom batch quote.
           </p>
@@ -71,43 +71,48 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
             e.preventDefault();
             onStartCustomOrder();
           }}
-          className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] playful-btn cursor-pointer inline-flex items-center justify-center self-start lg:self-auto whitespace-nowrap"
+          className="min-h-[44px] px-6 py-2.5 rounded-full tlb-btn-primary font-newmotor text-xs font-bold uppercase tracking-[0.08em] cursor-pointer inline-flex items-center justify-center self-start lg:self-auto whitespace-nowrap"
         >
           REQUEST CUSTOM QUOTE →
         </a>
       </div>
 
       {loadingCatalog ? (
-        <div className="rounded-3xl bg-[#FAF7EC] playful-card p-8 text-sm font-sugo text-[#555555]">
-          Loading merchandise directory...
-        </div>
+        <DirectorySkeletonList rows={5} />
       ) : (
-        <div className="divide-y-2 divide-[#111111]/15 rounded-3xl bg-[#FAF7EC] playful-card overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+          className="tlb-card divide-y divide-[#D4E5DC] overflow-hidden"
+        >
           {displayList.map((cat, idx) => (
             <div
               key={cat.id}
-              className="p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-[#E7E1CC]/45 transition-colors"
+              className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 hover:bg-[#E1F6EA]/50 transition-colors"
             >
               <div className="space-y-1.5">
-                <div className="font-sugo text-sm sm:text-base text-[#123D32] font-bold">
+                <div className="font-mono text-xs font-bold text-[#073D30] tabular-nums">
                   {String(idx + 1).padStart(2, '0')}
                 </div>
-                <h2 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#111111] leading-none">
+                <h2 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#0F1A16] leading-none">
                   {cat.name}
                 </h2>
                 {cat.description && (
-                  <p className="text-sm text-[#111111]/80 max-w-xl">{cat.description}</p>
+                  <p className="text-sm text-[#4D5E57] max-w-xl leading-relaxed">
+                    {cat.description}
+                  </p>
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <a
                   href={routeToPath('shop')}
                   onClick={(e) => {
                     e.preventDefault();
                     onSelectCollectionCategory(cat.name);
                   }}
-                  className="min-h-[44px] py-2.5 px-5 rounded-full bg-[#FAF7EC] hover:bg-[#111111] hover:text-[#F2EEDB] text-[#111111] font-sugo text-xs font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-1.5 playful-btn cursor-pointer whitespace-nowrap"
+                  className="min-h-[44px] py-2.5 px-5 rounded-full tlb-btn-secondary font-sugo text-xs font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <span>VIEW IN SHOP</span>
                 </a>
@@ -117,7 +122,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
                     e.preventDefault();
                     onStartCustomOrder(cat.name);
                   }}
-                  className="min-h-[44px] py-2.5 px-5 rounded-full bg-[#123D32] hover:bg-[#0B2A22] text-[#F2EEDB] font-newmotor text-xs font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 playful-btn cursor-pointer whitespace-nowrap"
+                  className="min-h-[44px] py-2.5 px-5 rounded-full tlb-btn-primary font-newmotor text-xs font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
                 >
                   <span>ORDER CUSTOM</span>
                   <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -125,7 +130,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
               </div>
             </div>
           ))}
-        </div>
+        </motion.div>
       )}
     </div>
   );
