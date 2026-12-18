@@ -243,12 +243,60 @@ export function applyRouteSeo(options: {
       'Student Lifestyle & Merchandise Brand in Bangladesh creating custom school hoodies, college batch hoodies, varsity jackets, oversized t-shirts, and institutional apparel.',
     url: origin,
     logo: logoUrl,
+    image: ogImageUrl,
     sameAs: [OFFICIAL_SOCIAL_LINKS.facebook, OFFICIAL_SOCIAL_LINKS.instagram],
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Dhaka',
+      addressCountry: 'BD',
+    },
     areaServed: {
       '@type': 'Country',
       name: 'Bangladesh',
     },
     ...(settings.contactEmail ? { email: settings.contactEmail } : {}),
+  };
+
+  const storeSchema: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'ClothingStore',
+    '@id': `${origin}/#store`,
+    name: 'THE LAST BENCH',
+    alternateName: 'TLB',
+    description:
+      'Student lifestyle apparel and custom institutional merchandise store in Bangladesh offering batch hoodies, oversized tees, varsity jackets, sweatshirts, and farewell apparel.',
+    url: origin,
+    logo: logoUrl,
+    image: ogImageUrl,
+    currenciesAccepted: 'BDT',
+    priceRange: '৳৳',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Dhaka',
+      addressCountry: 'BD',
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'Bangladesh',
+    },
+    sameAs: [OFFICIAL_SOCIAL_LINKS.facebook, OFFICIAL_SOCIAL_LINKS.instagram],
+    ...(settings.contactEmail ? { email: settings.contactEmail } : {}),
+    ...(settings.whatsappNumber ? { telephone: settings.whatsappNumber } : {}),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Custom Student & Institutional Merchandise',
+      itemListElement: [
+        'Custom Hoodies',
+        'Oversized T-Shirts',
+        'Regular T-Shirts',
+        'Varsity Jackets',
+        'Sweatshirts',
+        'Batch & Farewell Merchandise',
+      ].map((name) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Product', name },
+      })),
+    },
   };
 
   const websiteSchema: Record<string, unknown> = {
@@ -273,6 +321,7 @@ export function applyRouteSeo(options: {
   };
 
   upsertJsonLd('tlb-ld-org', organizationSchema);
+  upsertJsonLd('tlb-ld-store', storeSchema);
   upsertJsonLd('tlb-ld-website', websiteSchema);
 
   if (isNoindex || !canonicalUrl) {

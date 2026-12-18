@@ -1,14 +1,197 @@
 {
   "defaultOrigin": "https://thelastbenchbd.vercel.app",
+  "brand": {
+    "name": "THE LAST BENCH",
+    "alternateName": "TLB",
+    "tagline": "Made for Every Memory.",
+    "facebook": "https://www.facebook.com/thelastbench.bd.store",
+    "instagram": "https://www.instagram.com/thelastbench.bd.store",
+    "ogImage": "/assets/tlb-og-share.jpg",
+    "logo": "/assets/tlb-stacked-crest.svg",
+    "locality": "Dhaka",
+    "countryName": "Bangladesh",
+    "countryCode": "BD"
+  },
   "publicRoutes": [
-    { "id": "home", "path": "/", "changefreq": "weekly", "priority": "1.0" },
-    { "id": "shop", "path": "/shop", "changefreq": "daily", "priority": "0.9" },
-    { "id": "collections", "path": "/collections", "changefreq": "weekly", "priority": "0.8" },
-    { "id": "custom-order", "path": "/custom-order", "changefreq": "weekly", "priority": "0.9" },
-    { "id": "schools", "path": "/schools", "changefreq": "weekly", "priority": "0.8" },
-    { "id": "ambassadors", "path": "/ambassadors", "changefreq": "weekly", "priority": "0.8" },
-    { "id": "about", "path": "/about", "changefreq": "monthly", "priority": "0.7" },
-    { "id": "contact", "path": "/contact", "changefreq": "monthly", "priority": "0.7" },
-    { "id": "track", "path": "/track", "changefreq": "monthly", "priority": "0.6" }
+    {
+      "id": "home",
+      "path": "/",
+      "changefreq": "weekly",
+      "priority": "1.0",
+      "title": "THE LAST BENCH — Student Lifestyle & Custom Merch Bangladesh",
+      "description": "The Last Bench is a student lifestyle and custom merchandise brand in Bangladesh offering batch hoodies, oversized tees, varsity jackets, and institutional apparel.",
+      "h1": "Custom Merch. Every Campus.",
+      "lead": "THE LAST BENCH is a student lifestyle and custom merchandise brand in Bangladesh helping schools, colleges, universities, medical and engineering institutions, and student clubs create batch hoodies, varsity jackets, oversized tees, and custom apparel.",
+      "sections": [
+        {
+          "heading": "Custom Institutional Merchandise",
+          "body": "We produce Custom Hoodies, Oversized T-Shirts, Regular T-Shirts, Varsity Jackets, Sweatshirts, Batch Merchandise, Farewell T-Shirts, Graduation Merchandise, Departmental Hoodies, Club & Event Merchandise, and Custom Institutional Apparel across Bangladesh."
+        },
+        {
+          "heading": "How It Works — From Idea to Inspection",
+          "body": "Share your design ideas, references, or requirements. Choose your product, quantity, fabric, and printing or embroidery options. Our team reviews and sends a quotation, arranges production after approval, and runs quality inspection before delivery."
+        },
+        {
+          "heading": "Free Design Service on 150+ Hoodies",
+          "body": "Submit your own ready-made artwork, hire our designers, or customize an existing style from our collection. Confirmed hoodie orders exceeding 150 pieces include professional design services free of charge."
+        },
+        {
+          "heading": "Campus Ambassador Program",
+          "body": "Students across schools, colleges, universities, medical colleges, and engineering institutions represent THE LAST BENCH, connect their communities with custom merchandise, and earn verified commissions on eligible completed orders."
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "path": "/shop",
+      "changefreq": "daily",
+      "priority": "0.9",
+      "breadcrumbLabel": "Shop",
+      "title": "Shop Batch Hoodies, Varsity Jackets & Tees | THE LAST BENCH",
+      "description": "Shop student merchandise in Bangladesh from The Last Bench: custom school hoodies, college batch hoodies, varsity jackets, oversized t-shirts, and farewell apparel.",
+      "h1": "The Classics Never Leave.",
+      "lead": "Shop student merchandise in Bangladesh: configure single orders or unlock bulk tier discounts for school batch hoodies, custom college jackets, oversized t-shirts, sweatshirts, and farewell apparel.",
+      "sections": [
+        {
+          "heading": "Apparel Categories Available for Custom & Bulk Orders",
+          "body": "Custom Hoodies, Oversized T-Shirts, Regular T-Shirts, Varsity Jackets, Sweatshirts, Batch Merchandise, Farewell T-Shirts, Graduation Merchandise, Departmental Hoodies, Club & Event Merchandise, and Custom Institutional Apparel."
+        },
+        {
+          "heading": "Bulk Tiers & Personalization",
+          "body": "Add individual student names, roll numbers, batch years, and custom crests using high-density embroidery, chenille patches, puff/plastisol screen print, or full-color DTF printing."
+        }
+      ]
+    },
+    {
+      "id": "collections",
+      "path": "/collections",
+      "changefreq": "weekly",
+      "priority": "0.8",
+      "breadcrumbLabel": "Collections",
+      "title": "Merchandise Collections & Categories | THE LAST BENCH Bangladesh",
+      "description": "Explore student clothing categories in Bangladesh: custom hoodies, oversized and regular t-shirts, varsity jackets, sweatshirts, and batch reunion merchandise.",
+      "h1": "Find Your Crew. Find Your Style.",
+      "lead": "Every custom apparel and student merchandise line we make in Bangladesh — organized so you can browse storefront stock or start a custom batch quotation.",
+      "sections": [
+        {
+          "heading": "Hoodies, Sweatshirts & Varsity Jackets",
+          "body": "Heavyweight brushed fleece and French terry custom hoodies, crewneck sweatshirts, and Melton wool-blend varsity jackets with chenille patches and custom embroidery."
+        },
+        {
+          "heading": "T-Shirts, Farewell & Graduation Merch",
+          "body": "Relaxed oversized combed cotton tees, classic regular jersey fits for large institutional runs, farewell t-shirts, rag day keepsakes, and departmental hoodies."
+        }
+      ]
+    },
+    {
+      "id": "custom-order",
+      "path": "/custom-order",
+      "changefreq": "weekly",
+      "priority": "0.9",
+      "breadcrumbLabel": "Custom Orders",
+      "title": "Custom School & College Batch Orders | THE LAST BENCH",
+      "description": "Request a quote for school batch hoodies, custom college jackets, farewell merch, or club apparel in Bangladesh. Free design service on 150+ confirmed hoodies.",
+      "h1": "Your Idea. Your Merch.",
+      "lead": "Request a tailored quotation for your school, college, university, medical or engineering department, club, or graduating batch in Bangladesh.",
+      "sections": [
+        {
+          "heading": "5-Step Custom Batch Process",
+          "body": "Share your idea and crest references, pick garment specs and XS–XXL size distribution, receive a studio quotation, approve production, and receive quality-inspected delivery anywhere in Bangladesh."
+        },
+        {
+          "heading": "Three Design Options",
+          "body": "Upload your own ready-made artwork, hire TLB designers (free for confirmed hoodie orders over 150 pieces), or adapt an existing TLB collection design."
+        }
+      ]
+    },
+    {
+      "id": "schools",
+      "path": "/schools",
+      "changefreq": "weekly",
+      "priority": "0.8",
+      "breadcrumbLabel": "School & Campus Network",
+      "title": "Institutional & Campus Partnerships | THE LAST BENCH Bangladesh",
+      "description": "Partner with The Last Bench for custom school, college, university, medical college, and engineering institution merchandise across Bangladesh.",
+      "h1": "Custom Merch for Every Institution.",
+      "lead": "Partner with THE LAST BENCH for schools, colleges, universities, medical colleges, engineering institutions, academic departments, student clubs, and organizations across Bangladesh.",
+      "sections": [
+        {
+          "heading": "Built for Campus Coordinators",
+          "body": "Dedicated coordinators help you review requirements, select fabrics and printing or embroidery finishes, confirm transparent quotations, and track delivery nationwide."
+        }
+      ]
+    },
+    {
+      "id": "ambassadors",
+      "path": "/ambassadors",
+      "changefreq": "weekly",
+      "priority": "0.8",
+      "breadcrumbLabel": "Ambassador Program",
+      "title": "Campus Ambassador Program Bangladesh | THE LAST BENCH",
+      "description": "Represent The Last Bench at your school, college, or university in Bangladesh. Connect student groups with custom merchandise and earn verified commissions.",
+      "h1": "Represent Your Campus.",
+      "lead": "Join THE LAST BENCH Campus Ambassador Program across Bangladesh. Connect your school, college, or university community with custom batch merchandise and earn verified commissions.",
+      "sections": [
+        {
+          "heading": "How the Ambassador Program Works",
+          "body": "Sign in and apply with your campus role, receive your personal Ambassador ID and referral code upon approval, register batch order leads, and earn commissions on verified paid orders."
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "path": "/about",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "breadcrumbLabel": "About",
+      "title": "About THE LAST BENCH — Student Clothing Brand Bangladesh",
+      "description": "Discover The Last Bench Bangladesh: student lifestyle philosophy, quality fabrics, embroidery and printing standards, design services, and nationwide delivery.",
+      "h1": "Accessible Custom Merchandise.",
+      "lead": "THE LAST BENCH is a student lifestyle and custom merchandise brand in Bangladesh crafting quality batch hoodies, varsity jackets, t-shirts, and keepsakes for every institution.",
+      "sections": [
+        {
+          "heading": "Our Commitment to Quality",
+          "body": "We prioritize quality fabrics, comfortable materials, professional stitching, crisp embroidery and printing, accurate XS–XXL sizing, and structured quality inspection before every delivery."
+        },
+        {
+          "heading": "Frequently Asked Questions",
+          "body": "Learn who can order custom merchandise, what products we produce, how the free designer offer works for 150+ confirmed hoodies, and how quality inspection and nationwide delivery operate."
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "path": "/contact",
+      "changefreq": "monthly",
+      "priority": "0.7",
+      "breadcrumbLabel": "Contact",
+      "title": "Contact Studio Desk | THE LAST BENCH Bangladesh",
+      "description": "Contact The Last Bench in Bangladesh for custom school hoodies, college batch hoodies, varsity jacket quotations, and institutional apparel inquiries.",
+      "h1": "Talk to Our Production Team.",
+      "lead": "Reach THE LAST BENCH studio desk in Dhaka, Bangladesh for fabric GSM advice, swatch requests, institutional quotations, and order follow-ups.",
+      "sections": [
+        {
+          "heading": "Official Channels",
+          "body": "Connect with THE LAST BENCH on Facebook (@thelastbench.bd.store) and Instagram (@thelastbench.bd.store), or submit an inquiry directly through our studio desk form for nationwide campus shipping."
+        }
+      ]
+    },
+    {
+      "id": "track",
+      "path": "/track",
+      "changefreq": "monthly",
+      "priority": "0.6",
+      "breadcrumbLabel": "Track Order",
+      "title": "Track Your Custom Merchandise Order | THE LAST BENCH",
+      "description": "Check live production, quality inspection, and dispatch status for your The Last Bench batch or institutional merchandise order in Bangladesh.",
+      "h1": "Track Your Batch Order.",
+      "lead": "Enter your Order Reference Code and the last 4 digits of your registered phone number to inspect live production, quality inspection, and dispatch milestones.",
+      "sections": [
+        {
+          "heading": "9-Stage Production Pipeline",
+          "body": "Track every stage of your custom institutional apparel order from quote confirmation and design approval through production, quality inspection, packing, dispatch, and delivery."
+        }
+      ]
+    }
   ]
 }
