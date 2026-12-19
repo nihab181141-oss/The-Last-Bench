@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'tlb_saved_favorites_v1';
+const SYNC_EVENT = 'tlb-saved-favorites-sync';
 
 function readSavedIds(): string[] {
   try {
@@ -17,13 +18,18 @@ export function useSavedProducts() {
   const [savedIds, setSavedIds] = useState<string[]>(readSavedIds);
 
   useEffect(() => {
+    const onSync = () => setSavedIds(readSavedIds());
     const onStorage = (e: StorageEvent) => {
       if (e.key === STORAGE_KEY) {
-        setSavedIds(readSavedIds());
+        onSync();
       }
     };
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    window.addEventListener(SYNC_EVENT, onSync);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener(SYNC_EVENT, onSync);
+    };
   }, []);
 
   const toggleSaved = useCallback((productId: string) => {
@@ -35,8 +41,19 @@ export function useSavedProducts() {
       } catch {
         // Ignore storage quota issues cleanly
       }
+      window.dispatchEvent(new Event(SYNC_EVENT));
       return next;
     });
+  }, []);
+
+  const clearSaved = useCallback(() => {
+    setSavedIds([]);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify([]));
+    } catch {
+      // Ignore storage quota issues cleanly
+    }
+    window.dispatchEvent(new Event(SYNC_EVENT));
   }, []);
 
   const isSaved = useCallback(
@@ -44,5 +61,5 @@ export function useSavedProducts() {
     [savedIds],
   );
 
-  return { savedIds, toggleSaved, isSaved };
+  return { savedIds, toggleSaved, clearSaved, isSaved };
 }

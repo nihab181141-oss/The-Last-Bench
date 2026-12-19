@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Upload } from 'lucide-react';
+import { CheckCircle2, MessageCircle, Ruler, Upload } from 'lucide-react';
 import {
   LiquidFillBar,
   ProgressSubmitButton,
@@ -7,22 +7,57 @@ import {
 } from '../components/motion/PremiumInteractions';
 import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
 import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
+import { useToast } from '../components/ToastProvider';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { submitQuotation } from '../services/firestoreService';
-import { Product, PRODUCT_CATEGORIES } from '../types/domain';
+import { Product, PRODUCT_CATEGORIES, SiteSettings } from '../types/domain';
 
 interface CustomOrderPageProps {
   preselectedProduct?: Product | null;
   preselectedCategory?: string;
   products: Product[];
+  settings?: SiteSettings;
+  onOpenSizeChart?: (category?: string) => void;
+}
+
+const STUDIO_ESTIMATE_RATES: Record<string, number> = {
+  'Custom Hoodies': 1150,
+  'Departmental Hoodies': 1200,
+  'Oversized T-Shirts': 580,
+  'Regular T-Shirts': 440,
+  'Farewell T-Shirts': 480,
+  'Varsity Jackets': 2400,
+  Sweatshirts: 920,
+  'Batch Merchandise': 650,
+  'Graduation Merchandise': 950,
+  'Club & Event Merchandise': 520,
+  'Custom Institutional Apparel': 800,
+};
+
+function getFallbackTierDiscount(qty: number): number {
+  if (qty >= 150) return 18;
+  if (qty >= 100) return 14;
+  if (qty >= 50) return 10;
+  if (qty >= 25) return 5;
+  return 0;
+}
+
+function buildWhatsappUrl(rawNumber: string | undefined, message: string): string | null {
+  const digits = (rawNumber || '').replace(/[^0-9]/g, '');
+  if (digits.length < 8) return null;
+  const normalized = digits.startsWith('01') ? `88${digits}` : digits;
+  return `https://wa.me/${normalized}?text=${encodeURIComponent(message)}`;
 }
 
 export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
   preselectedProduct,
   preselectedCategory,
   products,
+  settings,
+  onOpenSizeChart,
 }) => {
   const { user } = useFirebase();
+  const { showToast } = useToast();
   const [schoolName, setSchoolName] = useState('');
   const [schoolLocation, setSchoolLocation] = useState('');
   const [contactName, setContactName] = useState(user?.displayName || '');
@@ -73,14 +108,43 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
   const isHoodieOrder = productCategory.toLowerCase().includes('hoodie');
   const qualifiesFreeDesigner = isHoodieOrder && totalSizeQty > 150;
   const matchedProduct = products.find((p) => p.category === productCategory) || null;
-  const baseUnit = matchedProduct?.basePriceBdt ?? null;
+  const baseUnit =
+    matchedProduct?.basePriceBdt ?? STUDIO_ESTIMATE_RATES[productCategory] ?? 750;
+  const isIndicativeEstimate = matchedProduct === null;
   const activeTier = matchedProduct
     ? [...matchedProduct.bulkTiers]
         .sort((a, b) => b.minQty - a.minQty)
         .find((t) => totalSizeQty >= t.minQty)
     : undefined;
-  const estDiscount = activeTier?.discountPercent || 0;
-  const estUnitBdt = baseUnit !== null ? Math.round(baseUnit * (1 - estDiscount / 100)) : null;
+  const estDiscount = matchedProduct
+    ? activeTier?.discountPercent || 0
+    : getFallbackTierDiscount(totalSizeQty);
+  const personalizationAddOn =
+    individualNames && settings?.personalizationFeeBdt
+      ? Math.round(settings.personalizationFeeBdt * 0.75)
+      : 0;
+  const estUnitBdt = Math.round(baseUnit * (1 - estDiscount / 100)) + personalizationAddOn;
+  const estBatchTotalBdt = estUnitBdt * totalSizeQty;
+
+  const sizeSummaryText = Object.entries(sizes)
+    .filter(([, qty]) => qty > 0)
+    .map(([s, qty]) => `${s}:${qty}`)
+    .join(', ');
+
+  const whatsappSummary = [
+    `Assalamu Alaikum THE LAST BENCH,`,
+    submittedRef ? `Quote Ref: ${submittedRef}` : `Custom Batch Quote Inquiry`,
+    `Institution: ${schoolName.trim() || 'TBD'}${schoolLocation.trim() ? ` (${schoolLocation.trim()})` : ''}`,
+    `Category: ${productCategory}`,
+    `Quantity: ${totalSizeQty} pcs${sizeSummaryText ? ` (${sizeSummaryText})` : ''}`,
+    `Est. Unit Rate: BDT ${estUnitBdt.toLocaleString()}${isIndicativeEstimate ? ' (indicative)' : ''}`,
+    batchNameYear.trim() ? `Batch: ${batchNameYear.trim()}` : '',
+    expectedDeliveryDate ? `Target Delivery: ${expectedDeliveryDate}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const whatsappHref = buildWhatsappUrl(settings?.whatsappNumber, whatsappSummary);
 
   const toggleMethod = (method: string) => {
     setPrintMethods((prev) =>
@@ -153,8 +217,11 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
         notes,
       });
       setSubmittedRef(qt.referenceCode);
+      showToast(`Quotation ${qt.referenceCode} submitted!`, 'success');
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Unable to submit quotation.');
+      const msg = err instanceof Error ? err.message : 'Unable to submit quotation.';
+      setErrorMsg(msg);
+      showToast(msg, 'error');
     } finally {
       setSubmitting(false);
     }
@@ -221,13 +288,28 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
             <span className="font-sugo font-bold text-[#4D5E57]">Quotation Reference Code</span>
             <span className="font-mono font-bold text-[#073D30] tabular-nums">{submittedRef}</span>
           </div>
-          <button
-            type="button"
-            onClick={() => setSubmittedRef('')}
-            className="min-h-[44px] px-6 py-3 rounded-full tlb-btn-primary font-newmotor text-xs font-bold uppercase tracking-wider cursor-pointer"
-          >
-            SUBMIT ANOTHER QUOTATION →
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            {whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] inline-flex items-center gap-2 px-6 py-3 rounded-full tlb-btn-primary font-newmotor text-xs font-bold uppercase tracking-wider"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>Send Summary on WhatsApp</span>
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={() => setSubmittedRef('')}
+              className={`min-h-[44px] px-6 py-3 rounded-full font-newmotor text-xs font-bold uppercase tracking-wider cursor-pointer ${
+                whatsappHref ? 'tlb-btn-secondary' : 'tlb-btn-primary'
+              }`}
+            >
+              SUBMIT ANOTHER QUOTATION →
+            </button>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
@@ -339,13 +421,25 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <label className="block text-xs font-semibold text-[#0F1A16]">
-                  Estimated Size Distribution (Total:{' '}
-                  <span className="font-mono font-bold text-[#073D30] tabular-nums">
-                    {totalSizeQty} units
-                  </span>
-                  )
-                </label>
+                <div className="flex flex-wrap items-center gap-3">
+                  <label className="block text-xs font-semibold text-[#0F1A16]">
+                    Estimated Size Distribution (Total:{' '}
+                    <span className="font-mono font-bold text-[#073D30] tabular-nums">
+                      {totalSizeQty} units
+                    </span>
+                    )
+                  </label>
+                  {onOpenSizeChart && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenSizeChart(productCategory)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-[#073D30]/25 bg-[#E1F6EA] hover:bg-[#D2EFE0] text-[#073D30] text-[11px] font-bold transition-colors cursor-pointer"
+                    >
+                      <Ruler className="w-3 h-3" aria-hidden="true" />
+                      <span>Size Chart</span>
+                    </button>
+                  )}
+                </div>
                 <div className="flex flex-wrap items-center gap-1.5">
                   {[
                     { label: '25 pcs', dist: { XS: 2, S: 5, M: 8, L: 6, XL: 3, XXL: 1 } },
@@ -656,32 +750,38 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                 <span className="font-mono tabular-nums font-semibold">{totalSizeQty} units</span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-[#D2EFE0]">Catalog Base Rate</span>
-                <span className="font-mono tabular-nums">
-                  {baseUnit !== null ? `৳${baseUnit.toLocaleString()}` : 'Custom Studio Quote'}
+                <span className="text-[#D2EFE0]">
+                  {isIndicativeEstimate ? 'Indicative Base Rate' : 'Catalog Base Rate'}
                 </span>
+                <span className="font-mono tabular-nums">৳{baseUnit.toLocaleString()}</span>
               </div>
-              {baseUnit !== null && (
-                <div className="flex justify-between gap-3">
-                  <span className="text-[#D2EFE0]">Estimated Tier Discount</span>
-                  <span className="font-mono tabular-nums text-[#FFFFFF]">{estDiscount}%</span>
+              <div className="flex justify-between gap-3">
+                <span className="text-[#D2EFE0]">Est. Bulk Tier Discount</span>
+                <span className="font-mono tabular-nums text-[#FFFFFF]">{estDiscount}%</span>
+              </div>
+              {personalizationAddOn > 0 && (
+                <div className="flex justify-between gap-3 text-xs">
+                  <span className="text-[#D2EFE0]">Name / Roll Personalization</span>
+                  <span className="font-mono tabular-nums">+৳{personalizationAddOn}/pc</span>
                 </div>
               )}
               <div className="flex justify-between gap-3 pt-3 border-t border-[#FFFFFF]/15 text-base font-bold">
                 <span>Est. Unit Price</span>
+                <span className="font-mono tabular-nums">৳{estUnitBdt.toLocaleString()}</span>
+              </div>
+              <div className="flex justify-between gap-3 text-xs text-[#D2EFE0]">
+                <span>Estimated Batch Total</span>
                 <span className="font-mono tabular-nums">
-                  {estUnitBdt !== null ? `৳${estUnitBdt.toLocaleString()}` : 'Quoted After Review'}
+                  ৳{estBatchTotalBdt.toLocaleString()}
                 </span>
               </div>
-              {estUnitBdt !== null && (
-                <div className="flex justify-between gap-3 text-xs text-[#D2EFE0]">
-                  <span>Estimated Batch Total</span>
-                  <span className="font-mono tabular-nums">
-                    ৳{(estUnitBdt * totalSizeQty).toLocaleString()}
-                  </span>
-                </div>
+              {isIndicativeEstimate && (
+                <p className="text-[11px] text-[#D2EFE0]/85 leading-snug pt-1">
+                  Indicative studio estimate only — final quotation is confirmed after artwork &amp;
+                  fabric review.
+                </p>
               )}
-              <div className="flex justify-between gap-3 text-xs">
+              <div className="flex justify-between gap-3 text-xs pt-1">
                 <span className="text-[#D2EFE0]">Design Fee Status</span>
                 <span className="font-mono font-semibold text-[#FFFFFF]">
                   {qualifiesFreeDesigner
@@ -716,6 +816,18 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                 <span className="font-mono">{expectedDeliveryDate || 'Select date'}</span>
               </div>
             </div>
+
+            {whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#FFFFFF] hover:bg-[#E1F6EA] text-[#073D30] font-newmotor text-xs font-bold uppercase tracking-[0.06em] transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>Send Estimate on WhatsApp</span>
+              </a>
+            )}
 
             <p className="text-xs text-[#E1F6EA]/80 leading-relaxed">
               Every order goes through review, quotation, production after approval, and full

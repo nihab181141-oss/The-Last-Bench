@@ -8,6 +8,7 @@ import { HoldToConfirmButton, ProgressSubmitButton } from './motion/PremiumInter
 import { ResilientImage } from './ResilientImage';
 import { TlbDeskLockupSvg } from './TlbDeskLockupSvg';
 import { TlbStackedCrestSvg } from './TlbStackedCrestSvg';
+import { useToast } from './ToastProvider';
 
 interface CartDrawerProps {
   open: boolean;
@@ -17,6 +18,7 @@ interface CartDrawerProps {
   onUpdateQty: (cartItemId: string, delta: number) => void;
   onRemoveItem: (cartItemId: string) => void;
   onClearCart: () => void;
+  onBrowseShop?: () => void;
 }
 
 export const CartDrawer: React.FC<CartDrawerProps> = ({
@@ -27,7 +29,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   onUpdateQty,
   onRemoveItem,
   onClearCart,
+  onBrowseShop,
 }) => {
+  const { showToast } = useToast();
   const { user } = useFirebase();
   const [customerName, setCustomerName] = useState(user?.displayName || '');
   const [customerEmail, setCustomerEmail] = useState(user?.email || '');
@@ -153,8 +157,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         totalBdt: result.order.totalBdt,
       });
       onClearCart();
+      showToast(`Order ${result.order.referenceCode} logged!`, 'success');
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Unable to submit order inquiry.');
+      const msg = err instanceof Error ? err.message : 'Unable to submit order inquiry.';
+      setErrorMsg(msg);
+      showToast(msg, 'error');
     } finally {
       setSubmitting(false);
     }
@@ -184,26 +191,26 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             onClose();
           }
         }}
-        className="relative z-10 w-full max-w-lg bg-[#FFFFFF] rounded-l-[24px] border-l border-[#D4E5DC] h-full flex flex-col overflow-hidden shadow-2xl touch-pan-y"
+        className="relative z-10 w-full max-w-lg bg-[#FFFFFF] rounded-l-[24px] border-l border-[#D4E5DC] h-[100dvh] flex flex-col overflow-hidden shadow-2xl touch-pan-y"
       >
-        <div className="bg-[#073D30] text-[#FFFFFF] px-6 py-4 flex items-center justify-between border-b border-[#063227]">
-          <div className="flex items-center gap-3">
+        <div className="bg-[#073D30] text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between border-b border-[#063227] shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
             <TlbStackedCrestSvg className="w-8 h-8 shrink-0 text-[#D2EFE0]" />
-            <h2 className="font-ethnocentric text-xs uppercase tracking-[0.12em]">
-              THE LAST BENCH · Bag ({totalQty})
+            <h2 className="font-ethnocentric text-xs uppercase tracking-[0.12em] truncate">
+              Bag ({totalQty})
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close bag"
-            className="p-2 rounded-full border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#0B5241] transition-colors cursor-pointer"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#0B5241] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-6">
           {confirmedOrder ? (
             <div className="tlb-surface-mint p-6 space-y-4">
               <TlbDeskLockupSvg className="w-36 h-auto text-[#073D30]" />
@@ -247,13 +254,27 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               </button>
             </div>
           ) : items.length === 0 ? (
-            <div className="py-16 text-center space-y-2">
-              <p className="font-atomic uppercase text-2xl sm:text-3xl text-[#0F1A16]">
-                Your Bag Is Empty.
-              </p>
-              <p className="text-xs text-[#4D5E57] max-w-xs mx-auto">
-                Configure hoodies, varsity jackets, or batch tees from the catalog to add items.
-              </p>
+            <div className="py-16 text-center space-y-4">
+              <div className="space-y-2">
+                <p className="font-atomic uppercase text-2xl sm:text-3xl text-[#0F1A16]">
+                  Your Bag Is Empty.
+                </p>
+                <p className="text-xs text-[#4D5E57] max-w-xs mx-auto leading-relaxed">
+                  Configure hoodies, varsity jackets, or batch tees from the catalog to add items.
+                </p>
+              </div>
+              {onBrowseShop && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onBrowseShop();
+                  }}
+                  className="min-h-[44px] px-6 py-3 rounded-full tlb-btn-primary font-newmotor text-xs font-bold uppercase tracking-[0.08em] cursor-pointer"
+                >
+                  Browse Catalog →
+                </button>
+              )}
             </div>
           ) : (
             <>
@@ -292,7 +313,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           type="button"
                           onClick={() => onRemoveItem(item.cartItemId)}
                           aria-label="Remove item"
-                          className="text-[#4D5E57] hover:text-red-600 cursor-pointer"
+                          className="min-w-[36px] min-h-[36px] -mt-1 -mr-1 rounded-full flex items-center justify-center text-[#4D5E57] hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer shrink-0"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -306,9 +327,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                             type="button"
                             onClick={() => onUpdateQty(item.cartItemId, -1)}
                             aria-label="Decrease quantity"
-                            className="p-1.5 px-2.5 text-[#0F1A16] hover:bg-[#E1F6EA] transition-colors cursor-pointer"
+                            className="min-w-[36px] min-h-[36px] flex items-center justify-center text-[#0F1A16] hover:bg-[#E1F6EA] transition-colors cursor-pointer"
                           >
-                            <Minus className="w-3 h-3" />
+                            <Minus className="w-3.5 h-3.5" />
                           </button>
                           <span className="px-2.5 text-xs font-mono tabular-nums text-[#0F1A16]">
                             {item.quantity}
@@ -317,9 +338,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                             type="button"
                             onClick={() => onUpdateQty(item.cartItemId, 1)}
                             aria-label="Increase quantity"
-                            className="p-1.5 px-2.5 text-[#0F1A16] hover:bg-[#E1F6EA] transition-colors cursor-pointer"
+                            className="min-w-[36px] min-h-[36px] flex items-center justify-center text-[#0F1A16] hover:bg-[#E1F6EA] transition-colors cursor-pointer"
                           >
-                            <Plus className="w-3 h-3" />
+                            <Plus className="w-3.5 h-3.5" />
                           </button>
                         </div>
                         <span className="font-mono text-sm font-bold text-[#0F1A16] tabular-nums">

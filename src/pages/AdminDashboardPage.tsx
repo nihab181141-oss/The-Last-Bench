@@ -6,14 +6,23 @@ import {
   FileSpreadsheet,
   Megaphone,
   Package,
+  Pencil,
+  Printer,
   RefreshCw,
+  Search,
   Settings,
   ShoppingCart,
   Trash2,
   Users,
+  X,
 } from 'lucide-react';
-import { LayoutGroup, motion } from 'motion/react';
+import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { AdminAnalyticsPanel } from '../components/admin/AdminAnalyticsPanel';
+import {
+  InvoicePrintModal,
+  PrintDocumentTarget,
+} from '../components/admin/InvoicePrintModal';
+import { ProductEditModal } from '../components/admin/ProductEditModal';
 import {
   AdminSkeletonWorkspace,
   HoldToConfirmButton,
@@ -21,6 +30,7 @@ import {
   SquashToggle,
 } from '../components/motion/PremiumInteractions';
 import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
+import { useToast } from '../components/ToastProvider';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { BRAND_IMAGES } from '../data/foundingCatalog';
 import {
@@ -94,9 +104,18 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   onRefreshStorefront,
 }) => {
   const { user, isAdmin, authReady, signInWithGoogle } = useFirebase();
+  const { showToast } = useToast();
   const [tab, setTab] = useState<AdminTab>('overview');
   const [loading, setLoading] = useState(true);
   const [busyMsg, setBusyMsg] = useState('');
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [printTarget, setPrintTarget] = useState<PrintDocumentTarget | null>(null);
+
+  // Order search & filter state
+  const [orderSearch, setOrderSearch] = useState('');
+  const [orderStageFilter, setOrderStageFilter] = useState<string>('all');
+  const [orderPaymentFilter, setOrderPaymentFilter] = useState<string>('all');
+  const [orderDeliveryFilter, setOrderDeliveryFilter] = useState<string>('all');
 
   const [products, setProducts] = useState<Product[]>([]);
   const [productCosts, setProductCosts] = useState<ProductCost[]>([]);
@@ -245,12 +264,46 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
       await fn();
       await loadAll();
       await onRefreshStorefront();
+      showToast(label.replace(/\.\.\.$/, ' complete'), 'success');
     } catch (err) {
-      alert(err instanceof Error ? err.message : 'Action failed');
+      const msg = err instanceof Error ? err.message : 'Action failed';
+      showToast(msg, 'error');
     } finally {
       setBusyMsg('');
     }
   };
+
+  const normalizedOrderQuery = orderSearch.trim().toLowerCase();
+  const hasOrderFilters =
+    Boolean(normalizedOrderQuery) ||
+    orderStageFilter !== 'all' ||
+    orderPaymentFilter !== 'all' ||
+    orderDeliveryFilter !== 'all';
+
+  const filteredOrders = orders.filter((ord) => {
+    if (orderStageFilter !== 'all' && ord.stage !== orderStageFilter) return false;
+    if (orderPaymentFilter !== 'all' && ord.paymentStatus !== orderPaymentFilter) return false;
+    if (orderDeliveryFilter !== 'all' && ord.deliveryStatus !== orderDeliveryFilter) return false;
+    if (normalizedOrderQuery) {
+      const haystack = [
+        ord.referenceCode,
+        ord.schoolName,
+        ord.customerName,
+        ord.customerPhone,
+        ord.customerEmail,
+        ord.productSummary,
+        ord.referralCode || '',
+      ]
+        .join(' ')
+        .toLowerCase();
+      if (!haystack.includes(normalizedOrderQuery)) return false;
+    }
+    return true;
+  });
+
+  const editingProductCost = editingProduct
+    ? productCosts.find((c) => c.productId === editingProduct.id)
+    : undefined;
 
   const navTabs: {
     id: AdminTab;
@@ -565,17 +618,28 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                 </div>
                               </td>
                               <td className="py-2.5 text-right">
-                                <HoldToConfirmButton
-                                  variant="danger"
-                                  durationMs={850}
-                                  label="Hold Delete"
-                                  holdingLabel="Deleting..."
-                                  ariaLabel={`Hold to delete ${p.name}`}
-                                  icon={<Trash2 className="w-3.5 h-3.5" aria-hidden="true" />}
-                                  onConfirm={() =>
-                                    void runAction('Deleting...', () => adminDeleteProduct(p.id))
-                                  }
-                                />
+                                <div className="inline-flex items-center justify-end gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={() => setEditingProduct(p)}
+                                    aria-label={`Edit ${p.name}`}
+                                    className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-sugo font-bold uppercase tracking-wider border border-[#D4E5DC] bg-[#FFFFFF] text-[#073D30] hover:bg-[#E1F6EA] hover:border-[#073D30]/40 transition-colors cursor-pointer"
+                                  >
+                                    <Pencil className="w-3 h-3" aria-hidden="true" />
+                                    <span>Edit</span>
+                                  </button>
+                                  <HoldToConfirmButton
+                                    variant="danger"
+                                    durationMs={850}
+                                    label="Hold Delete"
+                                    holdingLabel="Deleting..."
+                                    ariaLabel={`Hold to delete ${p.name}`}
+                                    icon={<Trash2 className="w-3.5 h-3.5" aria-hidden="true" />}
+                                    onConfirm={() =>
+                                      void runAction('Deleting...', () => adminDeleteProduct(p.id))
+                                    }
+                                  />
+                                </div>
                               </td>
                             </tr>
                           ))}
@@ -636,17 +700,20 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
               {/* 3. ORDERS, PRODUCTION LIFECYCLE, PAYMENTS & DELIVERY */}
               {tab === 'orders' && (
-                <div className="tlb-card p-6 space-y-4">
+                <div className="tlb-card p-5 sm:p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
-                      Order Lifecycle Management ({orders.length})
-                    </h2>
+                    <div>
+                      <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
+                        Order Lifecycle Management ({filteredOrders.length}
+                        {hasOrderFilters ? ` of ${orders.length}` : ''})
+                      </h2>
+                    </div>
                     <button
                       type="button"
                       onClick={() =>
                         exportRowsToCsv(
-                          'crestline-orders.csv',
-                          orders.map((o) => ({
+                          'the-last-bench-orders.csv',
+                          filteredOrders.map((o) => ({
                             Reference: o.referenceCode,
                             School: o.schoolName,
                             Customer: o.customerName,
@@ -668,13 +735,106 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                     </button>
                   </div>
 
+                  {/* Order Search & Filter Bar */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 p-3.5 rounded-2xl bg-[#E1F6EA]/60 border border-[#D4E5DC]">
+                    <div className="relative sm:col-span-2 lg:col-span-5">
+                      <Search
+                        className="w-3.5 h-3.5 text-[#4D5E57] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                        aria-hidden="true"
+                      />
+                      <input
+                        type="search"
+                        value={orderSearch}
+                        onChange={(e) => setOrderSearch(e.target.value)}
+                        placeholder="Search ref, school, customer, phone..."
+                        aria-label="Search orders"
+                        className="w-full pl-9 pr-8 py-2 text-xs tlb-input"
+                      />
+                      {orderSearch && (
+                        <button
+                          type="button"
+                          onClick={() => setOrderSearch('')}
+                          aria-label="Clear order search"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#4D5E57] hover:text-[#0F1A16] cursor-pointer"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+
+                    <select
+                      value={orderStageFilter}
+                      onChange={(e) => setOrderStageFilter(e.target.value)}
+                      aria-label="Filter by order stage"
+                      className="lg:col-span-3 px-2.5 py-2 text-xs tlb-input"
+                    >
+                      <option value="all">All Stages</option>
+                      {[...ORDER_STAGES, 'Cancelled' as OrderStage].map((st) => (
+                        <option key={st} value={st}>
+                          {st}
+                        </option>
+                      ))}
+                    </select>
+
+                    <select
+                      value={orderPaymentFilter}
+                      onChange={(e) => setOrderPaymentFilter(e.target.value)}
+                      aria-label="Filter by payment status"
+                      className="lg:col-span-2 px-2.5 py-2 text-xs tlb-input"
+                    >
+                      <option value="all">All Payments</option>
+                      <option value="pending">Pending</option>
+                      <option value="partial">Partial</option>
+                      <option value="paid">Paid</option>
+                      <option value="refunded">Refunded</option>
+                    </select>
+
+                    <select
+                      value={orderDeliveryFilter}
+                      onChange={(e) => setOrderDeliveryFilter(e.target.value)}
+                      aria-label="Filter by delivery status"
+                      className="lg:col-span-2 px-2.5 py-2 text-xs tlb-input"
+                    >
+                      <option value="all">All Delivery</option>
+                      <option value="pending">Pending</option>
+                      <option value="packed">Packed</option>
+                      <option value="dispatched">Dispatched</option>
+                      <option value="delivered">Delivered</option>
+                    </select>
+
+                    {hasOrderFilters && (
+                      <div className="sm:col-span-2 lg:col-span-12 flex items-center justify-between text-[11px] pt-1">
+                        <span className="text-[#4D5E57]">
+                          Showing <strong className="text-[#0F1A16]">{filteredOrders.length}</strong>{' '}
+                          of {orders.length} orders
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setOrderSearch('');
+                            setOrderStageFilter('all');
+                            setOrderPaymentFilter('all');
+                            setOrderDeliveryFilter('all');
+                          }}
+                          className="font-semibold text-[#073D30] hover:underline underline-offset-2 cursor-pointer"
+                        >
+                          Clear Filters
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
                   {orders.length === 0 ? (
                     <p className="text-xs text-[#4D5E57] py-8 text-center">
                       No orders recorded yet.
                     </p>
+                  ) : filteredOrders.length === 0 ? (
+                    <p className="text-xs text-[#4D5E57] py-8 text-center">
+                      No orders match your current search or filters.
+                    </p>
                   ) : (
                     <div className="space-y-4">
-                      {orders.map((ord) => {
+                      {filteredOrders.map((ord) => {
                         const matchedAmb = ambassadors.find(
                           (a) =>
                             a.uid === ord.assignedAmbassadorId ||
@@ -700,8 +860,18 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                   {ord.customerName} ({ord.customerPhone})
                                 </span>
                               </div>
-                              <div className="font-mono text-sm font-bold text-[#0F1A16] tabular-nums">
-                                ৳{ord.totalBdt.toLocaleString()} ({ord.quantity} pcs)
+                              <div className="flex items-center gap-2.5 flex-wrap">
+                                <span className="font-mono text-sm font-bold text-[#0F1A16] tabular-nums">
+                                  ৳{ord.totalBdt.toLocaleString()} ({ord.quantity} pcs)
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => setPrintTarget({ type: 'order', data: ord })}
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D4E5DC] bg-[#FFFFFF] hover:bg-[#E1F6EA] hover:border-[#073D30]/40 text-[#073D30] text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                                >
+                                  <Printer className="w-3 h-3" aria-hidden="true" />
+                                  <span>Invoice</span>
+                                </button>
                               </div>
                             </div>
 
@@ -890,6 +1060,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                 <option value="converted">Converted to Order</option>
                                 <option value="archived">Archived</option>
                               </select>
+                              <button
+                                type="button"
+                                onClick={() => setPrintTarget({ type: 'quotation', data: q })}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D4E5DC] bg-[#FFFFFF] hover:bg-[#E1F6EA] hover:border-[#073D30]/40 text-[#073D30] text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                              >
+                                <Printer className="w-3 h-3" aria-hidden="true" />
+                                <span>Print Quote</span>
+                              </button>
                             </div>
                           </div>
                         ))}
@@ -1910,6 +2088,34 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
           )}
         </div>
       </div>
+
+      <AnimatePresence>
+        {editingProduct && (
+          <ProductEditModal
+            key={editingProduct.id}
+            product={editingProduct}
+            cost={editingProductCost}
+            onClose={() => setEditingProduct(null)}
+            onSave={async (updatedProduct, updatedCost) => {
+              await adminSaveProduct(updatedProduct, updatedCost, false);
+              await loadAll();
+              await onRefreshStorefront();
+              showToast(`Updated ${updatedProduct.name}`, 'success');
+            }}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {printTarget && (
+          <InvoicePrintModal
+            key={`${printTarget.type}-${printTarget.data.id}`}
+            target={printTarget}
+            settings={settings}
+            onClose={() => setPrintTarget(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 };

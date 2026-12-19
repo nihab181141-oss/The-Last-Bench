@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Upload, X } from 'lucide-react';
+import { Check, Ruler, Upload, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useSavedProducts } from '../hooks/useSavedProducts';
 import { CartItem, Product, SiteSettings } from '../types/domain';
@@ -15,6 +15,7 @@ interface ProductModalProps {
   onSelectProduct: (product: Product) => void;
   onAddToCart: (item: CartItem) => void;
   onRequestBulkQuote: (product: Product) => void;
+  onOpenSizeChart?: (category?: string) => void;
 }
 
 const ALLOWED_ARTWORK_TYPES = ['image/png', 'image/jpeg', 'image/svg+xml', 'application/pdf'];
@@ -28,6 +29,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   onSelectProduct,
   onAddToCart,
   onRequestBulkQuote,
+  onOpenSizeChart,
 }) => {
   const { isSaved, toggleSaved } = useSavedProducts();
   const [size, setSize] = useState(product?.sizes[0] || 'M');
@@ -115,7 +117,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 bg-[#0F1A16]/60 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#0F1A16]/60 backdrop-blur-xs flex items-center justify-center p-2 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="pdp-modal-title"
@@ -125,7 +127,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 8 }}
         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-        className="rounded-[24px] bg-[#FFFFFF] border border-[#D4E5DC] shadow-[0_24px_60px_-15px_rgba(7,61,48,0.28)] max-w-5xl w-full overflow-hidden my-auto"
+        className="rounded-[24px] bg-[#FFFFFF] border border-[#D4E5DC] shadow-[0_24px_60px_-15px_rgba(7,61,48,0.28)] max-w-5xl w-full max-h-[92dvh] flex flex-col overflow-hidden"
       >
         {/* Top Bar */}
         <div className="bg-[#073D30] text-[#FFFFFF] px-5 sm:px-7 py-4 flex items-center justify-between border-b border-[#063227]">
@@ -158,9 +160,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           </div>
         </div>
 
+        <div className="flex-1 overflow-y-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#D4E5DC]">
           {/* Left: Product Visual & Bulk Tiers */}
-          <div className="p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="p-5 sm:p-8 flex flex-col justify-between gap-5">
             <div className="aspect-[4/3] rounded-[18px] border border-[#D4E5DC] overflow-hidden bg-[#E1F6EA]">
               <ResilientImage
                 src={product.imageUrl}
@@ -203,7 +206,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
           </div>
 
           {/* Right: Purchase & Customization Module */}
-          <div className="p-6 sm:p-8 max-h-[75vh] overflow-y-auto space-y-5">
+          <div className="p-5 sm:p-8 space-y-5">
             <div>
               <h2
                 id="pdp-modal-title"
@@ -231,16 +234,28 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             {/* Variants */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block font-sugo text-xs font-bold uppercase tracking-wider text-[#0F1A16] mb-1.5">
-                  Size
-                </label>
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <label className="block font-sugo text-xs font-bold uppercase tracking-wider text-[#0F1A16]">
+                    Size
+                  </label>
+                  {onOpenSizeChart && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenSizeChart(product.category)}
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#073D30] hover:underline underline-offset-2 cursor-pointer"
+                    >
+                      <Ruler className="w-3 h-3" aria-hidden="true" />
+                      <span>Size Chart</span>
+                    </button>
+                  )}
+                </div>
                 <div className="flex flex-wrap gap-1.5">
                   {product.sizes.map((s) => (
                     <button
                       key={s}
                       type="button"
                       onClick={() => setSize(s)}
-                      className={`px-3.5 py-1.5 rounded-[10px] font-sugo text-xs font-bold transition-colors cursor-pointer border ${
+                      className={`min-w-[40px] min-h-[38px] px-3 py-1.5 rounded-[10px] font-sugo text-xs font-bold transition-colors cursor-pointer border ${
                         size === s
                           ? 'bg-[#073D30] text-[#FFFFFF] border-[#073D30]'
                           : 'bg-[#FFFFFF] text-[#0F1A16] border-[#D4E5DC] hover:bg-[#E1F6EA] hover:border-[#073D30]/40'
@@ -449,6 +464,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             </div>
           </div>
         )}
+        </div>
       </motion.div>
     </motion.div>
   );

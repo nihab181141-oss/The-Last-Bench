@@ -2,8 +2,10 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AppRoute, Layout } from './components/Layout';
+import { ToastProvider, useToast } from './components/ToastProvider';
 import { FirebaseProvider } from './contexts/FirebaseContext';
 import { DEFAULT_SITE_SETTINGS } from './data/foundingCatalog';
+import { useSavedProducts } from './hooks/useSavedProducts';
 import { applyRouteSeo, routeToPath, SeoRouteId } from './lib/seo';
 import { HomePage } from './pages/HomePage';
 import {
@@ -21,6 +23,38 @@ import {
   Review,
   SiteSettings,
 } from './types/domain';
+
+const CART_STORAGE_KEY = 'tlb_cart_v1';
+
+function isValidCartItem(value: unknown): value is CartItem {
+  if (!value || typeof value !== 'object') return false;
+  const item = value as Partial<CartItem>;
+  return (
+    typeof item.cartItemId === 'string' &&
+    typeof item.productId === 'string' &&
+    typeof item.productName === 'string' &&
+    typeof item.unitPriceBdt === 'number' &&
+    Number.isFinite(item.unitPriceBdt) &&
+    item.unitPriceBdt >= 0 &&
+    typeof item.quantity === 'number' &&
+    Number.isFinite(item.quantity) &&
+    item.quantity > 0 &&
+    typeof item.size === 'string' &&
+    typeof item.color === 'string' &&
+    Boolean(item.customization && typeof item.customization === 'object')
+  );
+}
+
+function readStoredCart(): CartItem[] {
+  try {
+    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter(isValidCartItem) : [];
+  } catch {
+    return [];
+  }
+}
 
 const CollectionsPage = lazy(() =>
   import('./pages/CollectionsPage').then((m) => ({ default: m.CollectionsPage })),
@@ -57,6 +91,12 @@ const ProductModal = lazy(() =>
 );
 const CartDrawer = lazy(() =>
   import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer })),
+);
+const SavedDrawer = lazy(() =>
+  import('./components/SavedDrawer').then((m) => ({ default: m.SavedDrawer })),
+);
+const SizeChartModal = lazy(() =>
+  import('./components/SizeChartModal').then((m) => ({ default: m.SizeChartModal })),
 );
 
 const VALID_ROUTES: AppRoute[] = [
@@ -99,6 +139,8 @@ function RouteFallback() {
 }
 
 function TheLastBenchApp() {
+  const { showToast } = useToast();
+  const { savedIds, toggleSaved, clearSaved } = useSavedProducts();
   const [route, setRoute] = useState<SeoRouteId>(parseRouteFromLocation);
   const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
   const [products, setProducts] = useState<Product[]>([]);
@@ -112,8 +154,20 @@ function TheLastBenchApp() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [customOrderProduct, setCustomOrderProduct] = useState<Product | null>(null);
   const [customOrderCategory, setCustomOrderCategory] = useState<string>('Custom Hoodies');
-  const [cart, setCart] = useState<CartItem[]>([]);
+  const [cart, setCart] = useState<CartItem[]>(readStoredCart);
   const [cartOpen, setCartOpen] = useState(false);
+  const [savedOpen, setSavedOpen] = useState(false);
+  const [sizeChartState, setSizeChartState] = useState<{ open: boolean; category?: string }>({
+    open: false,
+  });
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch {
+      // Ignore storage quota errors gracefully
+    }
+  }, [cart]);
 
   const loadStorefront = useCallback(async () => {
     setLoadingCatalog(true);
@@ -199,6 +253,7 @@ function TheLastBenchApp() {
   const handleAddToCart = (item: CartItem) => {
     setCart((prev) => [...prev, item]);
     setCartOpen(true);
+    showToast(`Added ${item.productName} (${item.size}) to bag`, 'success');
   };
 
   const handleUpdateQty = (cartItemId: string, delta: number) => {
@@ -213,6 +268,11 @@ function TheLastBenchApp() {
 
   const handleRemoveItem = (cartItemId: string) => {
     setCart((prev) => prev.filter((i) => i.cartItemId !== cartItemId));
+    showToast('Item removed from bag', 'info');
+  };
+
+  const handleClearCart = () => {
+    setCart([]);
   };
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -223,6 +283,8 @@ function TheLastBenchApp() {
       onNavigate={navigate}
       cartCount={cartCount}
       onOpenCart={() => setCartOpen(true)}
+      savedCount={savedIds.length}
+      onOpenSaved={() => setSavedOpen(true)}
       settings={settings}
     >
       {route === 'home' && (
@@ -264,6 +326,8 @@ function TheLastBenchApp() {
             preselectedProduct={customOrderProduct}
             preselectedCategory={customOrderCategory}
             products={products}
+            settings={settings}
+            onOpenSizeChart={(cat) => setSizeChartState({ open: true, category: cat })}
           />
         )}
 
@@ -296,6 +360,7 @@ function TheLastBenchApp() {
               onRequestBulkQuote={(prod) => {
                 navigateToCustomOrder({ product: prod, category: prod.category });
               }}
+              onOpenSizeChart={(cat) => setSizeChartState({ open: true, category: cat })}
             />
           )}
         </AnimatePresence>
@@ -310,7 +375,41 @@ function TheLastBenchApp() {
               onClose={() => setCartOpen(false)}
               onUpdateQty={handleUpdateQty}
               onRemoveItem={handleRemoveItem}
-              onClearCart={() => setCart([])}
+              onClearCart={handleClearCart}
+              onBrowseShop={() => navigate('shop')}
+            />
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {savedOpen && (
+            <SavedDrawer
+              key="tlb-saved-drawer"
+              open={savedOpen}
+              savedIds={savedIds}
+              products={products}
+              onClose={() => setSavedOpen(false)}
+              onRemoveSaved={(productId) => {
+                toggleSaved(productId);
+                showToast('Removed from saved items', 'info');
+              }}
+              onClearSaved={() => {
+                clearSaved();
+                showToast('Cleared all saved items', 'info');
+              }}
+              onSelectProduct={setSelectedProduct}
+              onBrowseShop={() => navigate('shop')}
+            />
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {sizeChartState.open && (
+            <SizeChartModal
+              key="tlb-size-chart-modal"
+              open={sizeChartState.open}
+              initialCategory={sizeChartState.category}
+              onClose={() => setSizeChartState({ open: false })}
             />
           )}
         </AnimatePresence>
@@ -323,9 +422,11 @@ export default function App() {
   return (
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
-        <FirebaseProvider>
-          <TheLastBenchApp />
-        </FirebaseProvider>
+        <ToastProvider>
+          <FirebaseProvider>
+            <TheLastBenchApp />
+          </FirebaseProvider>
+        </ToastProvider>
       </MotionConfig>
     </ErrorBoundary>
   );

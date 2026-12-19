@@ -274,3 +274,54 @@
   }
 }
 
+/* ============================================================================
+   Print-Friendly Invoice & Quotation Layout
+   ============================================================================ */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #0F1A16 !important;
+    overflow: visible !important;
+  }
+
+  .tlb-no-print {
+    display: none !important;
+  }
+
+  .tlb-print-overlay {
+    position: static !important;
+    inset: auto !important;
+    background: #FFFFFF !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .tlb-print-overlay > div {
+    max-width: none !important;
+    max-height: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .tlb-print-sheet {
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  /* Hide everything outside the portaled print modal overlay */
+  body > :not(.tlb-print-overlay) {
+    display: none !important;
+  }
+}
+

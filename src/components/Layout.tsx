@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Award, LogOut, Menu, PackageCheck, Shield, ShoppingBag, User, X } from 'lucide-react';
+import { Award, Heart, LogOut, Menu, PackageCheck, Shield, ShoppingBag, User, X } from 'lucide-react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { OFFICIAL_SOCIAL_LINKS, routeToPath, SeoRouteId } from '../lib/seo';
@@ -27,6 +27,8 @@ interface LayoutProps {
   onNavigate: (route: AppRoute) => void;
   cartCount: number;
   onOpenCart: () => void;
+  savedCount?: number;
+  onOpenSaved?: () => void;
   settings: SiteSettings;
   children: React.ReactNode;
 }
@@ -36,6 +38,8 @@ export const Layout: React.FC<LayoutProps> = ({
   onNavigate,
   cartCount,
   onOpenCart,
+  savedCount = 0,
+  onOpenSaved,
   settings,
   children,
 }) => {
@@ -229,12 +233,36 @@ export const Layout: React.FC<LayoutProps> = ({
               </button>
             )}
 
+            {onOpenSaved && (
+              <button
+                type="button"
+                onClick={onOpenSaved}
+                aria-label={`Open saved items (${savedCount})`}
+                className="relative min-w-[38px] min-h-[38px] inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full border border-[#D4E5DC] bg-[#FFFFFF] hover:bg-[#E1F6EA] hover:border-[#073D30]/40 text-[#0F1A16] transition-colors cursor-pointer shrink-0"
+              >
+                <Heart
+                  className={`w-3.5 h-3.5 shrink-0 ${
+                    savedCount > 0 ? 'fill-[#073D30] text-[#073D30]' : 'text-[#073D30]'
+                  }`}
+                  aria-hidden="true"
+                />
+                <span className="hidden sm:inline font-sugo text-[11px] font-bold">
+                  SAVED{savedCount > 0 ? ` (${savedCount})` : ''}
+                </span>
+                {savedCount > 0 && (
+                  <span className="sm:hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#073D30] text-[#FFFFFF] font-mono text-[10px] font-bold flex items-center justify-center tabular-nums">
+                    {savedCount}
+                  </span>
+                )}
+              </button>
+            )}
+
             <MagneticButton
               type="button"
               onClick={onOpenCart}
               strength={3.5}
               labelStrength={5.5}
-              className="min-h-[38px] inline-flex items-center gap-2 px-4 py-1.5 rounded-full tlb-btn-primary font-newmotor text-[11px] font-bold tracking-wider cursor-pointer whitespace-nowrap"
+              className="min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full tlb-btn-primary font-newmotor text-[11px] font-bold tracking-wider cursor-pointer whitespace-nowrap"
             >
               <ShoppingBag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               <span className="tabular-nums">BAG ({cartCount})</span>
@@ -383,7 +411,7 @@ export const Layout: React.FC<LayoutProps> = ({
                     setDrawerOpen(false);
                   }
                 }}
-                className="relative z-10 w-80 max-w-[88vw] h-full bg-[#FFFFFF] border-l border-[#D4E5DC] rounded-l-3xl shadow-2xl flex flex-col justify-between overflow-hidden touch-pan-y"
+                className="relative z-10 w-80 max-w-[88vw] h-[100dvh] bg-[#FFFFFF] border-l border-[#D4E5DC] rounded-l-3xl shadow-2xl flex flex-col justify-between overflow-hidden touch-pan-y"
               >
                 <div className="overflow-y-auto flex-1">
                   <div className="flex items-center justify-between px-5 sm:px-6 py-4 bg-[#073D30] text-[#FFFFFF]">
@@ -414,10 +442,33 @@ export const Layout: React.FC<LayoutProps> = ({
                         {item.label}
                       </a>
                     ))}
+                    {onOpenSaved && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDrawerOpen(false);
+                          onOpenSaved();
+                        }}
+                        className="w-full min-h-[44px] text-left px-4 py-2.5 rounded-xl font-sugo text-sm sm:text-base font-bold uppercase tracking-[0.05em] transition-colors cursor-pointer flex items-center justify-between text-[#0F1A16] hover:bg-[#F2FBF6]"
+                      >
+                        <span className="inline-flex items-center gap-2.5">
+                          <Heart
+                            className={`w-4 h-4 ${
+                              savedCount > 0 ? 'fill-[#073D30] text-[#073D30]' : 'text-[#073D30]'
+                            }`}
+                            aria-hidden="true"
+                          />
+                          SAVED ITEMS
+                        </span>
+                        <span className="font-mono text-xs text-[#073D30] tabular-nums">
+                          {savedCount}
+                        </span>
+                      </button>
+                    )}
                   </nav>
                 </div>
 
-                <div className="p-4 sm:p-5 border-t border-[#D4E5DC] space-y-2.5 bg-[#F2FBF6]">
+                <div className="p-4 sm:p-5 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[#D4E5DC] space-y-2.5 bg-[#F2FBF6]">
                   <a
                     href={routeToPath('custom-order')}
                     onClick={(e) => handleLinkClick(e, 'custom-order')}
