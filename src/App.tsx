@@ -172,21 +172,19 @@ function TheLastBenchApp() {
   const loadStorefront = useCallback(async () => {
     setLoadingCatalog(true);
     try {
-      const [liveSettings, liveProducts, liveCategories, liveReviews, liveCampaigns] =
-        await Promise.all([
+      const [settingsRes, productsRes, categoriesRes, reviewsRes, campaignsRes] =
+        await Promise.allSettled([
           fetchSiteSettings(),
           fetchPublishedProducts(),
           fetchActiveCategories(),
           fetchPublishedReviews(),
           fetchActiveCampaigns(),
         ]);
-      setSettings(liveSettings);
-      setProducts(liveProducts);
-      setCategories(liveCategories);
-      setReviews(liveReviews);
-      setCampaigns(liveCampaigns);
-    } catch {
-      // Offline-safe: live sections remain empty without fake fallback cards
+      if (settingsRes.status === 'fulfilled') setSettings(settingsRes.value);
+      if (productsRes.status === 'fulfilled') setProducts(productsRes.value);
+      if (categoriesRes.status === 'fulfilled') setCategories(categoriesRes.value);
+      if (reviewsRes.status === 'fulfilled') setReviews(reviewsRes.value);
+      if (campaignsRes.status === 'fulfilled') setCampaigns(campaignsRes.value);
     } finally {
       setLoadingCatalog(false);
     }

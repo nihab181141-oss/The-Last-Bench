@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: 'Oswald', sans-serif;
+  --font-heading: 'Barlow Condensed', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'Plus Jakarta Sans', sans-serif;
+}
+
 @layer base {
   :root {
     --tlb-bg-primary: #F2FBF6;
@@ -13,19 +20,23 @@
     --tlb-border: #D4E5DC;
     --tlb-white: #FFFFFF;
 
-    --font-bauhaus: 'Bauhaus Hv BT', 'Bauhaus 93', 'Bauhaus', sans-serif;
-    --font-atomic: 'Atomic Beers', 'Bagel Fat One', 'Bauhaus 93', sans-serif;
-    --font-newmotor: 'New MOTOR', 'Sugo', sans-serif;
-    --font-ethnocentric: 'Ethnocentric Rg', 'Bauhaus 93', sans-serif;
-    --font-sugo: 'Sugo', 'Sugo Pro Display', 'Sugo Pro Classic', sans-serif;
-    --font-display: var(--font-bauhaus);
-    --font-heading: var(--font-sugo);
-    --font-sans: 'Fredoka', 'Sugo', system-ui, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --font-oswald: 'Oswald', sans-serif;
+    --font-barlow: 'Barlow Condensed', sans-serif;
+    --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+
+    --font-bauhaus: var(--font-oswald);
+    --font-atomic: var(--font-oswald);
+    --font-newmotor: var(--font-barlow);
+    --font-ethnocentric: var(--font-barlow);
+    --font-sugo: var(--font-barlow);
+    --font-display: var(--font-oswald);
+    --font-heading: var(--font-barlow);
+    --font-sans: var(--font-jakarta);
+    --font-mono: var(--font-jakarta);
   }
 
   html {
-    font-family: var(--font-sans);
+    font-family: var(--font-jakarta);
     background-color: var(--tlb-bg-primary);
     color: var(--tlb-text-primary);
     scroll-behavior: smooth;
@@ -34,6 +45,7 @@
 
   body {
     overflow-x: clip;
+    font-family: var(--font-jakarta);
     font-weight: 500;
     background-color: var(--tlb-bg-primary);
     color: var(--tlb-text-primary);
@@ -43,50 +55,50 @@
 
   .font-masthead,
   .font-display {
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.015em;
+    font-family: var(--font-oswald);
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
   .font-heading {
-    font-family: var(--font-heading);
+    font-family: var(--font-barlow);
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.03em;
   }
 
   .font-bauhaus {
-    font-family: var(--font-bauhaus);
-    font-weight: 900;
-    letter-spacing: -0.015em;
+    font-family: var(--font-oswald);
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
   .font-atomic {
-    font-family: var(--font-atomic);
+    font-family: var(--font-oswald);
     font-weight: 700;
-    letter-spacing: 0.01em;
+    letter-spacing: 0em;
   }
 
   .font-newmotor {
-    font-family: var(--font-newmotor);
+    font-family: var(--font-barlow);
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
   }
 
   .font-ethnocentric {
-    font-family: var(--font-ethnocentric);
+    font-family: var(--font-barlow);
     font-weight: 700;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.09em;
   }
 
   .font-sugo {
-    font-family: var(--font-sugo);
+    font-family: var(--font-barlow);
     font-weight: 700;
     letter-spacing: 0.03em;
   }
 
   .font-mono,
   .tabular-nums {
-    font-family: var(--font-mono);
+    font-family: var(--font-jakarta);
     font-variant-numeric: tabular-nums;
   }
 }

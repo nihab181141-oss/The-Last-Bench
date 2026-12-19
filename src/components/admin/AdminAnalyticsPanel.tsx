@@ -1,5 +1,6 @@
 import React from 'react';
 import { Download } from 'lucide-react';
+import { ResilientImage } from '../ResilientImage';
 import { exportRowsToCsv } from '../../services/firestoreService';
 import {
   Ambassador,
@@ -105,7 +106,7 @@ export const AdminAnalyticsPanel: React.FC<AdminAnalyticsPanelProps> = ({
     .slice(0, 5);
 
   const handleExportReport = () => {
-    exportRowsToCsv('crestline-financial-summary.csv', [
+    exportRowsToCsv('the-last-bench-financial-summary.csv', [
       {
         TotalRevenueBdt: totalRevenue,
         CollectedEligibleSalesBdt: collectedRevenue,
@@ -159,9 +160,11 @@ export const AdminAnalyticsPanel: React.FC<AdminAnalyticsPanelProps> = ({
           { label: 'Commission Liability', val: `৳${commissionLiabilities.toLocaleString()}` },
           { label: 'Refunds', val: `৳${totalRefunds.toLocaleString()}` },
         ].map((kpi) => (
-          <div key={kpi.label} className="tlb-card p-4">
-            <div className="text-xs text-[#4D5E57] font-medium">{kpi.label}</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-[#0F1A16] mt-1">
+          <div key={kpi.label} className="tlb-card tlb-card-hover p-4">
+            <div className="font-ethnocentric text-[10px] uppercase tracking-[0.1em] text-[#4D5E57]">
+              {kpi.label}
+            </div>
+            <div className="text-xl font-bold font-bauhaus tabular-nums text-[#0F1A16] mt-1">
               {kpi.val}
             </div>
           </div>
@@ -312,8 +315,21 @@ export const AdminAnalyticsPanel: React.FC<AdminAnalyticsPanelProps> = ({
                   const mfg = cost?.manufacturingCostBdt || 0;
                   const margin = p.basePriceBdt - mfg;
                   return (
-                    <tr key={p.id}>
-                      <td className="py-2.5 pr-4 font-semibold text-[#0F1A16]">{p.name}</td>
+                    <tr key={p.id} className="hover:bg-[#F2FBF6]/70 transition-colors">
+                      <td className="py-2.5 pr-4">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-9 h-9 rounded-lg overflow-hidden border border-[#D4E5DC] bg-[#E1F6EA] shrink-0">
+                            <ResilientImage
+                              src={p.imageUrl}
+                              alt={p.name}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <span className="font-sugo text-sm font-bold uppercase text-[#0F1A16]">
+                            {p.name}
+                          </span>
+                        </div>
+                      </td>
                       <td className="py-2.5 pr-4 font-mono tabular-nums text-[#0F1A16]">
                         ৳{p.basePriceBdt.toLocaleString()}
                       </td>

@@ -72,7 +72,7 @@ function renderSemanticBody(
     )
     .join('\n');
 
-  return `<div style="min-height:100vh;background:#F2FBF6;color:#0F1A16;font-family:Fredoka,system-ui,sans-serif;padding:24px;">
+  return `<div style="min-height:100vh;background:#F2FBF6;color:#0F1A16;font-family:'Plus Jakarta Sans',sans-serif;padding:24px;">
         <div style="max-width:1280px;margin:0 auto;">
           <header style="margin-bottom:24px;">
             <div style="background:#033724;color:#FFFFFF;border-radius:20px;padding:32px 28px;margin-bottom:12px;">
@@ -324,7 +324,7 @@ export default defineConfig(() => {
                 .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/>\s*/, '');
               notFoundHtml = notFoundHtml.replace(
                 /<!--TLB_ROOT_START-->[\s\S]*?<!--TLB_ROOT_END-->/,
-                `<!--TLB_ROOT_START-->\n      <main style="min-height:100vh;background:#F2FBF6;color:#0F1A16;font-family:Fredoka,system-ui,sans-serif;padding:48px 24px;text-align:center;">\n        <h1 style="font-size:2rem;margin:0 0 12px;">Page Not Found (404)</h1>\n        <p style="color:#4D5E57;margin:0 0 20px;">The requested page could not be found on THE LAST BENCH.</p>\n        <a href="/" style="color:#073D30;font-weight:700;">Return to Home</a>\n      </main>\n    <!--TLB_ROOT_END-->`,
+                `<!--TLB_ROOT_START-->\n      <main style="min-height:100vh;background:#F2FBF6;color:#0F1A16;font-family:'Plus Jakarta Sans',sans-serif;padding:48px 24px;text-align:center;">\n        <h1 style="font-size:2rem;margin:0 0 12px;">Page Not Found (404)</h1>\n        <p style="color:#4D5E57;margin:0 0 20px;">The requested page could not be found on THE LAST BENCH.</p>\n        <a href="/" style="color:#073D30;font-weight:700;">Return to Home</a>\n      </main>\n    <!--TLB_ROOT_END-->`,
               );
               fs.writeFileSync(path.resolve(distDir, '404.html'), notFoundHtml, 'utf-8');
             }

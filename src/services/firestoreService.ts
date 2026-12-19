@@ -17,7 +17,12 @@ import {
   DEFAULT_CATEGORIES,
   DEFAULT_SITE_SETTINGS,
 } from '../data/foundingCatalog';
-import { db, handleFirestoreError, OperationType } from '../lib/firebase';
+import {
+  db,
+  handleFirestoreError,
+  isFirestoreOfflineError,
+  OperationType,
+} from '../lib/firebase';
 import {
   Ambassador,
   AmbassadorLeaderboardEntry,
@@ -83,6 +88,7 @@ export async function fetchSiteSettings(): Promise<SiteSettings> {
     if (!snap.exists()) return DEFAULT_SITE_SETTINGS;
     return snap.data() as SiteSettings;
   } catch (error) {
+    if (isFirestoreOfflineError(error)) return DEFAULT_SITE_SETTINGS;
     handleFirestoreError(error, OperationType.GET, path);
   }
 }
@@ -94,6 +100,7 @@ export async function fetchPublishedProducts(): Promise<Product[]> {
     const snap = await getDocs(q);
     return snap.docs.map((d) => d.data() as Product);
   } catch (error) {
+    if (isFirestoreOfflineError(error)) return [];
     handleFirestoreError(error, OperationType.LIST, path);
   }
 }
@@ -106,6 +113,7 @@ export async function fetchActiveCategories(): Promise<CategoryRecord[]> {
     const items = snap.docs.map((d) => d.data() as CategoryRecord);
     return items.sort((a, b) => a.sortOrder - b.sortOrder);
   } catch (error) {
+    if (isFirestoreOfflineError(error)) return [];
     handleFirestoreError(error, OperationType.LIST, path);
   }
 }
@@ -117,6 +125,7 @@ export async function fetchPublishedReviews(): Promise<Review[]> {
     const snap = await getDocs(q);
     return snap.docs.map((d) => d.data() as Review);
   } catch (error) {
+    if (isFirestoreOfflineError(error)) return [];
     handleFirestoreError(error, OperationType.LIST, path);
   }
 }
@@ -128,6 +137,7 @@ export async function fetchActiveCampaigns(): Promise<Campaign[]> {
     const snap = await getDocs(q);
     return snap.docs.map((d) => d.data() as Campaign);
   } catch (error) {
+    if (isFirestoreOfflineError(error)) return [];
     handleFirestoreError(error, OperationType.LIST, path);
   }
 }
@@ -139,6 +149,7 @@ export async function fetchActiveSchools(): Promise<School[]> {
     const snap = await getDocs(q);
     return snap.docs.map((d) => d.data() as School);
   } catch (error) {
+    if (isFirestoreOfflineError(error)) return [];
     handleFirestoreError(error, OperationType.LIST, path);
   }
 }

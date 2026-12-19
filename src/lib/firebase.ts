@@ -2,6 +2,7 @@ import { getApp, getApps, initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import {
   doc,
+  enableNetwork,
   Firestore,
   getDocFromServer,
   getFirestore,
@@ -15,7 +16,7 @@ function createFirestore(): Firestore {
   try {
     return initializeFirestore(
       app,
-      { experimentalForceLongPolling: true },
+      { experimentalAutoDetectLongPolling: true },
       firebaseConfig.firestoreDatabaseId,
     );
   } catch {
@@ -53,6 +54,20 @@ export interface FirestoreErrorInfo {
   };
 }
 
+export function isFirestoreOfflineError(error: unknown): boolean {
+  if (!error) return false;
+  const code =
+    typeof error === 'object' && 'code' in error ? String((error as { code?: unknown }).code) : '';
+  const msg = error instanceof Error ? error.message : String(error);
+  const lower = msg.toLowerCase();
+  return (
+    code === 'unavailable' ||
+    lower.includes('the client is offline') ||
+    lower.includes('could not reach cloud firestore backend') ||
+    lower.includes('network-request-failed')
+  );
+}
+
 export function handleFirestoreError(
   error: unknown,
   operationType: OperationType,
@@ -84,8 +99,8 @@ export async function testConnection(): Promise<boolean> {
     await getDocFromServer(doc(db, 'test', 'connection'));
     return true;
   } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration. Firestore client is offline.');
+    if (isFirestoreOfflineError(error)) {
+      console.warn('Firestore client is temporarily offline; continuing with local defaults until reconnected.');
       return false;
     }
     return true;
@@ -94,4 +109,9 @@ export async function testConnection(): Promise<boolean> {
 
 if (typeof window !== 'undefined') {
   void testConnection();
+  window.addEventListener('online', () => {
+    void enableNetwork(db).catch(() => {
+      // Ignore reconnect errors while connection stabilizes
+    });
+  });
 }

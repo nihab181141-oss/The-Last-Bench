@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { BulkTier, Product, PRODUCT_CATEGORIES, ProductCost } from '../../types/domain';
 import { ProgressSubmitButton, SquashToggle } from '../motion/PremiumInteractions';
 import { ResilientImage } from '../ResilientImage';
-import { TlbStackedCrestSvg } from '../TlbStackedCrestSvg';
+import { TlbDeskLockupSvg } from '../TlbDeskLockupSvg';
 
 interface ProductEditModalProps {
   product: Product | null;
@@ -177,7 +177,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
         {/* Header */}
         <div className="bg-[#073D30] text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <TlbStackedCrestSvg className="w-7 h-7 shrink-0 text-[#D2EFE0]" />
+            <TlbDeskLockupSvg className="w-12 h-auto shrink-0 text-[#FFFFFF]" />
             <div className="min-w-0">
               <div className="font-ethnocentric text-[10px] uppercase tracking-[0.12em] text-[#D2EFE0]">
                 Edit Product SKU

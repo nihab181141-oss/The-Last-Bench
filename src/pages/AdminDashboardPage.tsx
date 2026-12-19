@@ -29,7 +29,8 @@ import {
   ProgressSubmitButton,
   SquashToggle,
 } from '../components/motion/PremiumInteractions';
-import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
+import { ResilientImage } from '../components/ResilientImage';
+import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
 import { useToast } from '../components/ToastProvider';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { BRAND_IMAGES } from '../data/foundingCatalog';
@@ -216,25 +217,32 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
   if (!user) {
     return (
-      <div className="max-w-lg mx-auto px-4 py-16">
-        <div className="tlb-card p-8 sm:p-10 text-center space-y-4">
-          <TlbStackedCrestSvg className="w-12 h-12 mx-auto text-[#073D30]" />
-          <p className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#073D30]">
-            Operations Console
-          </p>
-          <h1 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#0F1A16]">
-            Admin Console Sign-In
-          </h1>
-          <p className="text-sm text-[#4D5E57] leading-relaxed">
-            Please sign in with an authorized administrator Google account.
-          </p>
-          <button
-            type="button"
-            onClick={() => void signInWithGoogle()}
-            className="px-6 py-3 tlb-btn-primary text-xs font-newmotor font-bold uppercase tracking-wider rounded-full cursor-pointer"
-          >
-            Sign In with Google
-          </button>
+      <div className="pt-10 sm:pt-14 pb-8 max-w-xl mx-auto">
+        <div className="tlb-card overflow-hidden">
+          <div className="bg-[#033724] text-[#FFFFFF] px-6 sm:px-10 py-8 sm:py-10 text-center space-y-3">
+            <TlbDeskLockupSvg className="w-32 sm:w-36 h-auto mx-auto text-[#FFFFFF]" />
+            <p className="font-ethnocentric text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#D2EFE0]">
+              Operations · Control Center
+            </p>
+          </div>
+          <div className="p-8 sm:p-10 text-center space-y-4">
+            <h1 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#0F1A16]">
+              Admin Console Sign-In
+            </h1>
+            <p className="text-sm text-[#4D5E57] leading-relaxed max-w-md mx-auto">
+              Sign in with an authorized administrator Google account to manage products, orders,
+              quotations, ambassadors, and live website settings.
+            </p>
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={() => void signInWithGoogle()}
+                className="min-h-[46px] px-7 py-3 tlb-btn-primary text-xs font-newmotor font-bold uppercase tracking-[0.08em] rounded-full cursor-pointer"
+              >
+                Sign In with Google
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -242,17 +250,24 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
   if (!isAdmin) {
     return (
-      <div className="max-w-lg mx-auto px-4 py-16">
-        <div className="tlb-card p-8 sm:p-10 text-center space-y-3">
-          <TlbStackedCrestSvg className="w-12 h-12 mx-auto text-[#073D30]" />
-          <h1 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#0F1A16]">
-            Restricted Access
-          </h1>
-          <p className="text-sm text-[#4D5E57] leading-relaxed">
-            Signed in as <span className="font-mono text-[#0F1A16]">{user.email}</span>.
-            Administrator permissions are required to manage orders, commissions, and catalog
-            settings.
-          </p>
+      <div className="pt-10 sm:pt-14 pb-8 max-w-xl mx-auto">
+        <div className="tlb-card overflow-hidden">
+          <div className="bg-[#033724] text-[#FFFFFF] px-6 sm:px-10 py-8 text-center space-y-3">
+            <TlbDeskLockupSvg className="w-28 sm:w-32 h-auto mx-auto text-[#FFFFFF]" />
+            <p className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#D2EFE0]">
+              Operations · Restricted
+            </p>
+          </div>
+          <div className="p-8 sm:p-10 text-center space-y-3">
+            <h1 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#0F1A16]">
+              Restricted Access
+            </h1>
+            <p className="text-sm text-[#4D5E57] leading-relaxed">
+              Signed in as <span className="font-mono font-semibold text-[#0F1A16]">{user.email}</span>.
+              Administrator permissions are required to manage orders, commissions, and catalog
+              settings.
+            </p>
+          </div>
         </div>
       </div>
     );
@@ -309,57 +324,106 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
     id: AdminTab;
     label: string;
     icon: React.ComponentType<{ className?: string }>;
+    count?: number;
   }[] = [
     { id: 'overview', label: 'Overview & Analytics', icon: BarChart3 },
-    { id: 'catalog', label: 'Catalog & Costing', icon: Package },
-    { id: 'orders', label: 'Orders & Lifecycle', icon: ShoppingCart },
-    { id: 'quotations', label: 'Quotes, Leads & CRM', icon: FileSpreadsheet },
-    { id: 'ambassadors', label: 'Ambassadors & Payouts', icon: Users },
-    { id: 'schools', label: 'School Database', icon: Building2 },
-    { id: 'marketing', label: 'Promos, Reviews & Ops', icon: Megaphone },
+    { id: 'catalog', label: 'Catalog & Costing', icon: Package, count: products.length },
+    { id: 'orders', label: 'Orders & Lifecycle', icon: ShoppingCart, count: orders.length },
+    {
+      id: 'quotations',
+      label: 'Quotes, Leads & CRM',
+      icon: FileSpreadsheet,
+      count: quotations.length + schoolInquiries.length + messages.length,
+    },
+    { id: 'ambassadors', label: 'Ambassadors & Payouts', icon: Users, count: ambassadors.length },
+    { id: 'schools', label: 'School Database', icon: Building2, count: schools.length },
+    {
+      id: 'marketing',
+      label: 'Promos, Reviews & Ops',
+      icon: Megaphone,
+      count: coupons.length + campaigns.length,
+    },
     { id: 'settings', label: 'Website CMS & Rules', icon: Settings },
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
-      {/* Top Bar */}
-      <div className="tlb-surface-mint p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-4">
-          <TlbStackedCrestSvg className="w-11 h-11 text-[#073D30] shrink-0 hidden sm:block" />
-          <div>
-            <p className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#073D30]">
-              Operations / Control Center
-            </p>
-            <h1 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#0F1A16] mt-1">
-              THE LAST BENCH Admin Console
-            </h1>
+    <div className="pt-8 sm:pt-10 space-y-6 sm:space-y-8">
+      {/* Website-Matched Signature Deep Forest Green Admin Masthead */}
+      <div className="bg-[#033724] text-[#FFFFFF] rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="flex items-center gap-4 sm:gap-6 min-w-0">
+            <TlbDeskLockupSvg className="w-24 sm:w-28 md:w-32 h-auto text-[#FFFFFF] shrink-0 hidden sm:block" />
+            <div className="min-w-0 space-y-1.5">
+              <p className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#D2EFE0]">
+                THE LAST BENCH · OPERATIONS CONTROL CENTER
+              </p>
+              <h1
+                className="font-bauhaus uppercase text-[#FFFFFF] leading-[0.96]"
+                style={{ fontSize: 'clamp(1.85rem, 3.6vw, 3rem)' }}
+              >
+                ADMIN CONSOLE
+              </h1>
+              <p className="text-xs sm:text-sm text-[#D2EFE0]/90 max-w-xl">
+                Manage your live storefront catalog, orders, bulk quotations, campus ambassadors,
+                and website CMS with the same workspace powered by Firestore.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            {products.length === 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  void runAction('Initializing Founding Catalog...', initializeFoundingCatalog)
+                }
+                className="min-h-[42px] px-5 py-2.5 text-xs font-newmotor font-bold uppercase tracking-[0.07em] bg-[#D2EFE0] hover:bg-[#FFFFFF] text-[#073D30] rounded-full transition-colors cursor-pointer"
+              >
+                Initialize Founding Catalog
+              </button>
+            )}
+            <a
+              href="/"
+              className="min-h-[42px] inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-newmotor font-bold uppercase tracking-[0.07em] rounded-full border border-[#D2EFE0]/40 text-[#FFFFFF] hover:bg-[#FFFFFF]/10 transition-colors"
+            >
+              View Live Site
+            </a>
+            <button
+              type="button"
+              onClick={() => void loadAll()}
+              className="min-h-[42px] inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-newmotor font-bold uppercase tracking-[0.07em] bg-[#FFFFFF] hover:bg-[#E1F6EA] text-[#073D30] rounded-full transition-colors cursor-pointer"
+            >
+              <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+              Refresh
+            </button>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          {products.length === 0 && (
-            <button
-              type="button"
-              onClick={() =>
-                void runAction('Initializing Founding Catalog...', initializeFoundingCatalog)
-              }
-              className="px-4 py-2.5 text-xs font-newmotor font-bold uppercase tracking-wider tlb-btn-primary rounded-full cursor-pointer"
+        {/* Storefront-Style Quick Stat Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-[#FFFFFF]/15">
+          {[
+            { label: 'Catalog SKUs', value: products.length },
+            { label: 'Orders', value: orders.length },
+            { label: 'Bulk Quotes', value: quotations.length },
+            { label: 'Partner Schools', value: schools.length },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-2xl bg-[#FFFFFF]/8 border border-[#FFFFFF]/10 px-4 py-3"
             >
-              Initialize Founding Catalog in Firestore
-            </button>
-          )}
-          <button
-            type="button"
-            onClick={() => void loadAll()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold tlb-btn-secondary rounded-full cursor-pointer"
-          >
-            <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-            Refresh
-          </button>
-          {busyMsg && (
-            <span className="text-xs font-semibold text-[#073D30] px-2">{busyMsg}</span>
-          )}
+              <div className="font-ethnocentric text-[10px] uppercase tracking-[0.12em] text-[#D2EFE0]">
+                {stat.label}
+              </div>
+              <div className="font-bauhaus text-2xl sm:text-3xl text-[#FFFFFF] tabular-nums mt-0.5">
+                {stat.value}
+              </div>
+            </div>
+          ))}
         </div>
+
+        {busyMsg && (
+          <p className="text-xs font-sugo uppercase tracking-[0.08em] text-[#D2EFE0]">{busyMsg}</p>
+        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -374,20 +438,33 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => setTab(item.id)}
-                  className={`relative shrink-0 lg:w-full flex items-center gap-2.5 px-3.5 py-2.5 text-xs font-semibold rounded-[12px] text-left transition-colors cursor-pointer ${
-                    active ? 'text-[#FFFFFF]' : 'text-[#0F1A16] hover:bg-[#E1F6EA]/70'
+                  className={`relative shrink-0 lg:w-full min-h-[42px] flex items-center justify-between gap-2 px-3.5 py-2.5 font-sugo text-xs sm:text-[13px] font-bold uppercase tracking-[0.05em] rounded-xl text-left transition-colors cursor-pointer ${
+                    active ? 'text-[#FFFFFF]' : 'text-[#0F1A16] hover:bg-[#E1F6EA]/70 hover:text-[#073D30]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="tlb-admin-tab-pill"
                       transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.78 }}
-                      className="absolute inset-0 rounded-[12px] bg-[#073D30]"
+                      className="absolute inset-0 rounded-xl bg-[#073D30] shadow-[0_3px_10px_-3px_rgba(7,61,48,0.35)]"
                       aria-hidden="true"
                     />
                   )}
-                  <Icon className="relative z-10 w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span className="relative z-10 truncate">{item.label}</span>
+                  <span className="relative z-10 inline-flex items-center gap-2.5 min-w-0">
+                    <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{item.label}</span>
+                  </span>
+                  {typeof item.count === 'number' && !loading && (
+                    <span
+                      className={`relative z-10 text-[10px] tabular-nums px-2 py-0.5 rounded-full shrink-0 ${
+                        active
+                          ? 'bg-[#FFFFFF]/20 text-[#FFFFFF]'
+                          : 'bg-[#E1F6EA] text-[#073D30]'
+                      }`}
+                    >
+                      {item.count}
+                    </span>
+                  )}
                 </button>
               );
             })}
@@ -567,9 +644,27 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         </thead>
                         <tbody className="divide-y divide-[#D4E5DC]">
                           {products.map((p) => (
-                            <tr key={p.id}>
-                              <td className="py-2.5 pr-3 font-semibold text-[#0F1A16]">{p.name}</td>
-                              <td className="py-2.5 pr-3 text-[#4D5E57]">{p.category}</td>
+                            <tr key={p.id} className="hover:bg-[#F2FBF6]/70 transition-colors">
+                              <td className="py-2.5 pr-3">
+                                <div className="flex items-center gap-3 min-w-[180px]">
+                                  <div className="w-11 h-11 rounded-xl overflow-hidden border border-[#D4E5DC] bg-[#E1F6EA] shrink-0">
+                                    <ResilientImage
+                                      src={p.imageUrl}
+                                      alt={p.name}
+                                      className="w-full h-full object-cover"
+                                    />
+                                  </div>
+                                  <div className="min-w-0">
+                                    <div className="font-sugo text-sm font-bold uppercase text-[#0F1A16] truncate">
+                                      {p.name}
+                                    </div>
+                                    <div className="text-[11px] text-[#4D5E57] tabular-nums">
+                                      MOQ {p.moq} pcs{p.featured ? ' · Featured' : ''}
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+                              <td className="py-2.5 pr-3 text-[#4D5E57] font-medium">{p.category}</td>
                               <td className="py-2.5 pr-3">
                                 <input
                                   type="number"

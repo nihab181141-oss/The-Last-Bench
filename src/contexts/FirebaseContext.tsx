@@ -1,7 +1,14 @@
 import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { auth, db, googleProvider, handleFirestoreError, OperationType } from '../lib/firebase';
+import {
+  auth,
+  db,
+  googleProvider,
+  handleFirestoreError,
+  isFirestoreOfflineError,
+  OperationType,
+} from '../lib/firebase';
 import { Ambassador, clampStr, UserProfile } from '../types/domain';
 
 const BOOTSTRAP_ADMIN_EMAIL = 'nihabalmahjabin@gmail.com';
@@ -69,7 +76,9 @@ export const FirebaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setUserProfile({ ...newProfile, createdAt: new Date(), updatedAt: new Date() });
       }
     } catch (error) {
-      handleFirestoreError(error, OperationType.GET, `users/${uid}`);
+      if (!isFirestoreOfflineError(error)) {
+        handleFirestoreError(error, OperationType.GET, `users/${uid}`);
+      }
     }
 
     try {
