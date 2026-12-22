@@ -39,20 +39,20 @@ export class ErrorBoundary extends React.Component<
       }
 
       return (
-        <div className="min-h-screen bg-[#F2FBF6] text-[#0F1A16] flex items-center justify-center p-6">
-          <div className="max-w-lg w-full tlb-card p-8">
-            <TlbStackedCrestSvg className="w-10 h-10 text-[#073D30] mb-4" />
-            <p className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#4D5E57] mb-2">
+        <div className="min-h-screen bg-[#001F19] text-[#F5F4DC] flex items-center justify-center p-6">
+          <div className="max-w-lg w-full rounded-[6px] bg-[#063D30] border border-[#C8F34A]/25 p-8 sm:p-10 shadow-2xl space-y-4">
+            <TlbStackedCrestSvg className="w-16 h-16" />
+            <p className="font-heading text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C8F34A]">
               System Notice
             </p>
-            <h1 className="font-bauhaus uppercase text-2xl text-[#0F1A16] mb-3">
+            <h1 className="font-serif font-medium text-3xl text-[#FFFFFF] leading-tight">
               Unable to complete this action
             </h1>
-            <p className="text-sm text-[#4D5E57] leading-relaxed mb-6">{friendly}</p>
+            <p className="text-sm text-[#D3E5DC] leading-relaxed">{friendly}</p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-6 py-2.5 tlb-btn-primary text-xs font-newmotor font-bold uppercase tracking-wider rounded-full cursor-pointer"
+              className="px-6 py-2.5 tlb-btn-primary text-[11px] font-heading font-semibold uppercase tracking-[0.16em] rounded-[3px] cursor-pointer"
             >
               Reload Platform
             </button>

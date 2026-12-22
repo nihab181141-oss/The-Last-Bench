@@ -1,8 +1,9 @@
 import React from 'react';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { AppRoute } from '../components/Layout';
+import { ResilientImage } from '../components/ResilientImage';
 import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
-import { TlbStackedCrestSvg } from '../components/TlbStackedCrestSvg';
+import { BRAND_IMAGES } from '../data/foundingCatalog';
 import { routeToPath } from '../lib/seo';
 
 interface NotFoundPageProps {
@@ -16,51 +17,53 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <div className="pt-8 sm:pt-12 pb-6">
-      <section className="tlb-card p-6 sm:p-10 lg:p-12 max-w-3xl space-y-6">
-        <div className="inline-flex items-center gap-2.5 text-[#073D30]">
-          <TlbStackedCrestSvg className="w-9 h-9 shrink-0 text-[#073D30]" />
-          <span className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em]">
-            ERROR 404 · PAGE NOT FOUND
-          </span>
-        </div>
+    <section className="relative w-full min-h-[76vh] bg-[#001F19] text-[#F5F4DC] overflow-hidden flex items-center justify-center px-4 sm:px-6 py-24">
+      <ResilientImage
+        src={BRAND_IMAGES.spotlightLifestyle}
+        alt="Students celebrating together outdoors"
+        className="absolute inset-0 w-full h-full object-cover opacity-22"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#001F19] via-[#001F19]/82 to-[#001F19]/88" />
 
-        <h1
-          className="font-bauhaus uppercase text-[#0F1A16] leading-[0.94] text-balance"
-          style={{ fontSize: 'clamp(2.2rem, 4.6vw, 3.8rem)' }}
-        >
-          WRONG BENCH.{' '}
-          <span className="font-atomic text-[#073D30] inline-block">PAGE NOT FOUND.</span>
-        </h1>
+      <div className="relative z-10 max-w-2xl mx-auto text-center space-y-6">
+        <TlbDeskLockupSvg variant="dark" className="w-32 sm:w-40 h-auto mx-auto" />
 
-        <p className="text-sm sm:text-base text-[#4D5E57] leading-relaxed max-w-xl font-medium">
-          The page you are looking for has moved or does not exist. Explore our student merchandise
-          storefront or start a custom order for your school, college, or campus group.
+        <p className="font-heading text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C8F34A]">
+          Error 404 · Page Not Found
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-3 pt-2">
+        <h1
+          className="font-serif font-medium text-[#FFFFFF] leading-[1.06] tracking-[-0.02em]"
+          style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4.4rem)' }}
+        >
+          Wrong bench.{' '}
+          <span className="font-editorial-italic text-[#C8F34A]">Page not found.</span>
+        </h1>
+
+        <p className="text-sm sm:text-base text-[#F5F4DC]/80 leading-relaxed max-w-lg mx-auto">
+          The page you&rsquo;re looking for has moved or doesn&rsquo;t exist. Explore our latest
+          student lifestyle collection or start a custom batch order for your campus.
+        </p>
+
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3">
           <a
             href={routeToPath('home')}
             onClick={(e) => go(e, 'home')}
-            className="min-h-[48px] px-6 py-3.5 rounded-full tlb-btn-primary font-newmotor text-xs font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2.5 whitespace-nowrap"
+            className="w-full sm:w-auto px-7 py-3.5 tlb-btn-primary text-xs rounded-[3px] inline-flex items-center justify-center gap-2 whitespace-nowrap"
           >
-            <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>BACK TO HOME</span>
+            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <span>Back to Home</span>
           </a>
           <a
             href={routeToPath('shop')}
             onClick={(e) => go(e, 'shop')}
-            className="min-h-[48px] px-6 py-3.5 rounded-full tlb-btn-secondary font-sugo text-xs sm:text-sm font-bold uppercase tracking-[0.08em] inline-flex items-center justify-center gap-2 whitespace-nowrap"
+            className="w-full sm:w-auto px-7 py-3.5 tlb-btn-ghost-dark text-xs font-heading font-semibold uppercase tracking-[0.12em] rounded-[3px] inline-flex items-center justify-center gap-2 whitespace-nowrap"
           >
-            <span>BROWSE MERCHANDISE</span>
-            <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Explore Collection</span>
+            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
-
-        <div className="pt-4 border-t border-[#D4E5DC]">
-          <TlbDeskLockupSvg className="w-32 h-auto text-[#073D30]/80" />
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 };

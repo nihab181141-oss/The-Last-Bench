@@ -53,7 +53,7 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="tlb-print-overlay fixed inset-0 z-[80] bg-[#0F1A16]/65 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto"
+      className="tlb-print-overlay fixed inset-0 z-[80] bg-[#001F19]/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label={`${docTitle} ${refCode}`}
@@ -63,18 +63,18 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 8 }}
         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-        className="w-full max-w-3xl max-h-[92dvh] flex flex-col rounded-[24px] bg-[#FFFFFF] border border-[#D4E5DC] shadow-[0_24px_60px_-15px_rgba(7,61,48,0.34)] overflow-hidden"
+        className="w-full max-w-3xl max-h-[92dvh] flex flex-col rounded-[6px] bg-[#FFFFFF] border border-[#D9DFCE] shadow-[0_28px_70px_-18px_rgba(0,31,25,0.5)] overflow-hidden"
       >
         {/* Non-print Action Bar */}
-        <div className="tlb-no-print bg-[#073D30] text-[#FFFFFF] px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3 shrink-0">
-          <div className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.12em] truncate">
+        <div className="tlb-no-print bg-[#001F19] text-[#FFFFFF] px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3 shrink-0 border-b border-[#063D30]">
+          <div className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C8F34A] truncate">
             {docTitle} · {refCode}
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => window.print()}
-              className="min-h-[38px] inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFFFF] hover:bg-[#E1F6EA] text-[#073D30] font-newmotor text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              className="min-h-[38px] inline-flex items-center gap-2 px-4 py-1.5 rounded-[3px] bg-[#C8F34A] hover:bg-[#D4F86A] text-[#001F19] font-heading text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Print / PDF</span>
@@ -83,7 +83,7 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close print preview"
-              className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-full border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#0B5241] transition-colors cursor-pointer"
+              className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-[3px] border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#C8F34A] hover:text-[#001F19] hover:border-[#C8F34A] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -91,13 +91,13 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
         </div>
 
         {/* Printable Sheet */}
-        <div className="tlb-print-sheet flex-1 overflow-y-auto bg-[#FFFFFF] p-6 sm:p-10 space-y-7 text-[#0F1A16]">
+        <div className="tlb-print-sheet flex-1 overflow-y-auto bg-[#FFFFFF] p-6 sm:p-10 space-y-7 text-[#001F19]">
           {/* Letterhead */}
-          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5 pb-6 border-b-2 border-[#073D30]">
-            <div className="space-y-2">
-              <TlbDeskLockupSvg className="w-44 h-auto text-[#073D30]" />
-              <div className="text-xs text-[#4D5E57] space-y-0.5">
-                <p className="font-semibold text-[#0F1A16]">THE LAST BENCH (TLB)</p>
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5 pb-6 border-b-2 border-[#001F19]">
+            <div className="space-y-2.5">
+              <TlbDeskLockupSvg variant="light" className="w-24 sm:w-28 h-auto" />
+              <div className="text-xs text-[#43544B] space-y-0.5">
+                <p className="font-semibold text-[#001F19]">THE LAST BENCH (TLB)</p>
                 <p>Student Lifestyle &amp; Custom Institutional Merchandise</p>
                 <p>Dhaka, Bangladesh</p>
                 {settings.contactEmail && <p>{settings.contactEmail}</p>}
@@ -108,25 +108,25 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
             </div>
 
             <div className="sm:text-right space-y-1.5">
-              <div className="font-ethnocentric text-[11px] uppercase tracking-[0.14em] text-[#073D30]">
+              <div className="font-heading text-[11px] font-semibold uppercase tracking-[0.2em] text-[#063D30]">
                 {docTitle}
               </div>
-              <div className="font-mono text-xl font-bold text-[#0F1A16] tabular-nums">
+              <div className="font-mono text-xl font-bold text-[#001F19] tabular-nums">
                 {refCode}
               </div>
-              <div className="text-xs text-[#4D5E57]">Issued: {createdLabel}</div>
+              <div className="text-xs text-[#43544B]">Issued: {createdLabel}</div>
               {isOrder ? (
                 <div className="flex sm:justify-end flex-wrap gap-1.5 pt-1 text-[10px] font-bold uppercase tracking-wider">
-                  <span className="px-2.5 py-1 rounded-full border border-[#073D30]/30 bg-[#E1F6EA] text-[#073D30]">
+                  <span className="px-2.5 py-1 rounded-[3px] border border-[#063D30]/30 bg-[#F5F4DC] text-[#063D30]">
                     Stage: {target.data.stage}
                   </span>
-                  <span className="px-2.5 py-1 rounded-full border border-[#D4E5DC] bg-[#F2FBF6] text-[#0F1A16]">
+                  <span className="px-2.5 py-1 rounded-[3px] border border-[#D9DFCE] bg-[#FFFFFF] text-[#001F19]">
                     Payment: {target.data.paymentStatus}
                   </span>
                 </div>
               ) : (
                 <div className="flex sm:justify-end pt-1 text-[10px] font-bold uppercase tracking-wider">
-                  <span className="px-2.5 py-1 rounded-full border border-[#073D30]/30 bg-[#E1F6EA] text-[#073D30]">
+                  <span className="px-2.5 py-1 rounded-[3px] border border-[#063D30]/30 bg-[#F5F4DC] text-[#063D30]">
                     Status: {target.data.status}
                   </span>
                 </div>
@@ -137,49 +137,49 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
           {/* Client / Institution Info */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
             <div className="space-y-1.5">
-              <div className="font-sugo font-bold uppercase tracking-[0.1em] text-[#4D5E57]">
+              <div className="font-sugo font-bold uppercase tracking-[0.1em] text-[#43544B]">
                 {isOrder ? 'Bill & Ship To' : 'Prepared For'}
               </div>
-              <p className="font-bold text-sm text-[#0F1A16]">{target.data.schoolName}</p>
-              <p className="font-semibold text-[#0F1A16]">
+              <p className="font-bold text-sm text-[#001F19]">{target.data.schoolName}</p>
+              <p className="font-semibold text-[#001F19]">
                 {isOrder ? target.data.customerName : target.data.contactName}
               </p>
-              <p className="text-[#4D5E57]">
+              <p className="text-[#43544B]">
                 {isOrder ? target.data.customerPhone : target.data.contactPhone}
               </p>
-              <p className="text-[#4D5E57]">
+              <p className="text-[#43544B]">
                 {isOrder ? target.data.customerEmail : target.data.contactEmail}
               </p>
-              <p className="text-[#4D5E57]">
+              <p className="text-[#43544B]">
                 {isOrder ? target.data.shippingAddress : target.data.schoolLocation}
               </p>
             </div>
 
             <div className="space-y-1.5 sm:text-right">
-              <div className="font-sugo font-bold uppercase tracking-[0.1em] text-[#4D5E57]">
+              <div className="font-sugo font-bold uppercase tracking-[0.1em] text-[#43544B]">
                 {isOrder ? 'Order Details' : 'Quotation Specs'}
               </div>
               {isOrder ? (
                 <>
                   <p>
-                    <span className="text-[#4D5E57]">Payment Method:</span>{' '}
+                    <span className="text-[#43544B]">Payment Method:</span>{' '}
                     <span className="font-semibold">
                       {PAYMENT_LABELS[target.data.paymentMethod]}
                     </span>
                   </p>
                   <p>
-                    <span className="text-[#4D5E57]">Delivery Status:</span>{' '}
+                    <span className="text-[#43544B]">Delivery Status:</span>{' '}
                     <span className="font-semibold uppercase">{target.data.deliveryStatus}</span>
                   </p>
                   {target.data.referralCode && (
                     <p>
-                      <span className="text-[#4D5E57]">Referral Code:</span>{' '}
+                      <span className="text-[#43544B]">Referral Code:</span>{' '}
                       <span className="font-mono font-semibold">{target.data.referralCode}</span>
                     </p>
                   )}
                   {target.data.couponCode && (
                     <p>
-                      <span className="text-[#4D5E57]">Coupon Applied:</span>{' '}
+                      <span className="text-[#43544B]">Coupon Applied:</span>{' '}
                       <span className="font-mono font-semibold">{target.data.couponCode}</span>
                     </p>
                   )}
@@ -187,24 +187,24 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
               ) : (
                 <>
                   <p>
-                    <span className="text-[#4D5E57]">Category:</span>{' '}
+                    <span className="text-[#43544B]">Category:</span>{' '}
                     <span className="font-semibold">{target.data.productCategory}</span>
                   </p>
                   <p>
-                    <span className="text-[#4D5E57]">Estimated Qty:</span>{' '}
+                    <span className="text-[#43544B]">Estimated Qty:</span>{' '}
                     <span className="font-mono font-semibold tabular-nums">
                       {target.data.estimatedQuantity} pcs
                     </span>
                   </p>
                   <p>
-                    <span className="text-[#4D5E57]">Target Delivery:</span>{' '}
+                    <span className="text-[#43544B]">Target Delivery:</span>{' '}
                     <span className="font-mono font-semibold">
                       {target.data.expectedDeliveryDate || 'TBD'}
                     </span>
                   </p>
                   {target.data.referralCode && (
                     <p>
-                      <span className="text-[#4D5E57]">Referral Code:</span>{' '}
+                      <span className="text-[#43544B]">Referral Code:</span>{' '}
                       <span className="font-mono font-semibold">{target.data.referralCode}</span>
                     </p>
                   )}
@@ -214,9 +214,9 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
           </div>
 
           {/* Line Items Table */}
-          <div className="overflow-x-auto border border-[#D4E5DC] rounded-xl">
+          <div className="overflow-x-auto border border-[#D9DFCE] rounded-xl">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#E1F6EA] text-[#073D30] border-b border-[#D4E5DC]">
+              <thead className="bg-[#F5F4DC] text-[#063D30] border-b border-[#D9DFCE]">
                 <tr>
                   <th className="px-4 py-3 font-sugo font-bold uppercase tracking-[0.06em]">
                     Description
@@ -229,16 +229,16 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D4E5DC]">
+              <tbody className="divide-y divide-[#D9DFCE]">
                 {isOrder ? (
                   <tr>
                     <td className="px-4 py-4 space-y-1.5 align-top">
-                      <p className="font-semibold text-[#0F1A16]">{target.data.productSummary}</p>
-                      <p className="text-[#4D5E57]">
+                      <p className="font-semibold text-[#001F19]">{target.data.productSummary}</p>
+                      <p className="text-[#43544B]">
                         <strong>Sizes:</strong> {target.data.sizeBreakdown || 'Standard'}
                       </p>
                       {target.data.customizationDetails && (
-                        <p className="text-[#4D5E57] leading-relaxed">
+                        <p className="text-[#43544B] leading-relaxed">
                           <strong>Customization:</strong> {target.data.customizationDetails}
                         </p>
                       )}
@@ -253,19 +253,19 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
                 ) : (
                   <tr>
                     <td className="px-4 py-4 space-y-1.5 align-top">
-                      <p className="font-semibold text-[#0F1A16]">
+                      <p className="font-semibold text-[#001F19]">
                         {target.data.productCategory} — {target.data.preferredDesign}
                       </p>
-                      <p className="text-[#4D5E57]">
+                      <p className="text-[#43544B]">
                         <strong>Sizes:</strong> {target.data.sizeDistribution || 'TBD'}
                       </p>
                       {target.data.customizationSummary && (
-                        <p className="text-[#4D5E57] leading-relaxed">
+                        <p className="text-[#43544B] leading-relaxed">
                           <strong>Specs:</strong> {target.data.customizationSummary}
                         </p>
                       )}
                       {target.data.artworkFileName && (
-                        <p className="text-[#4D5E57]">
+                        <p className="text-[#43544B]">
                           <strong>Artwork Ref:</strong> {target.data.artworkFileName}
                         </p>
                       )}
@@ -286,10 +286,10 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
 
           {/* Totals Block */}
           <div className="flex flex-col sm:flex-row justify-between gap-6 items-start">
-            <div className="text-xs text-[#4D5E57] max-w-sm space-y-1">
+            <div className="text-xs text-[#43544B] max-w-sm space-y-1">
               {target.data.notes && (
                 <>
-                  <div className="font-sugo font-bold uppercase tracking-wider text-[#0F1A16]">
+                  <div className="font-sugo font-bold uppercase tracking-wider text-[#001F19]">
                     Notes
                   </div>
                   <p className="leading-relaxed">{target.data.notes}</p>
@@ -302,17 +302,17 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
               </p>
             </div>
 
-            <div className="w-full sm:w-72 rounded-xl border border-[#D4E5DC] bg-[#F2FBF6] p-4 space-y-2 text-xs">
+            <div className="w-full sm:w-72 rounded-xl border border-[#D9DFCE] bg-[#FFFFFF] p-4 space-y-2 text-xs">
               {isOrder ? (
                 <>
                   <div className="flex justify-between">
-                    <span className="text-[#4D5E57]">Subtotal</span>
+                    <span className="text-[#43544B]">Subtotal</span>
                     <span className="font-mono tabular-nums">
                       ৳{target.data.subtotalBdt.toLocaleString()}
                     </span>
                   </div>
                   {target.data.discountBdt > 0 && (
-                    <div className="flex justify-between text-[#073D30] font-medium">
+                    <div className="flex justify-between text-[#063D30] font-medium">
                       <span>Discount</span>
                       <span className="font-mono tabular-nums">
                         -৳{target.data.discountBdt.toLocaleString()}
@@ -320,14 +320,14 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
                     </div>
                   )}
                   <div className="flex justify-between">
-                    <span className="text-[#4D5E57]">Delivery Charge</span>
+                    <span className="text-[#43544B]">Delivery Charge</span>
                     <span className="font-mono tabular-nums">
                       {target.data.deliveryChargeBdt === 0
                         ? 'FREE'
                         : `৳${target.data.deliveryChargeBdt.toLocaleString()}`}
                     </span>
                   </div>
-                  <div className="flex justify-between text-sm font-bold pt-2 border-t border-[#D4E5DC] text-[#073D30]">
+                  <div className="flex justify-between text-sm font-bold pt-2 border-t border-[#D9DFCE] text-[#063D30]">
                     <span>Total Payable</span>
                     <span className="font-mono tabular-nums">
                       ৳{target.data.totalBdt.toLocaleString()}
@@ -337,12 +337,12 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
               ) : (
                 <>
                   <div className="flex justify-between">
-                    <span className="text-[#4D5E57]">Estimated Quantity</span>
+                    <span className="text-[#43544B]">Estimated Quantity</span>
                     <span className="font-mono tabular-nums">
                       {target.data.estimatedQuantity} pcs
                     </span>
                   </div>
-                  <div className="flex justify-between text-sm font-bold pt-2 border-t border-[#D4E5DC] text-[#073D30]">
+                  <div className="flex justify-between text-sm font-bold pt-2 border-t border-[#D9DFCE] text-[#063D30]">
                     <span>Quoted Total</span>
                     <span className="font-mono tabular-nums">
                       {target.data.quotedAmountBdt > 0
@@ -351,7 +351,7 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
                     </span>
                   </div>
                   {target.data.quotedAmountBdt > 0 && target.data.estimatedQuantity > 0 && (
-                    <div className="flex justify-between text-[#4D5E57]">
+                    <div className="flex justify-between text-[#43544B]">
                       <span>Avg. per unit</span>
                       <span className="font-mono tabular-nums">
                         ৳
@@ -366,8 +366,8 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
             </div>
           </div>
 
-          <div className="pt-5 border-t border-[#D4E5DC] flex flex-wrap justify-between gap-2 text-[10px] font-ethnocentric uppercase tracking-[0.1em] text-[#4D5E57]">
-            <span>THE LAST BENCH · MADE FOR EVERY MEMORY</span>
+          <div className="pt-5 border-t border-[#D9DFCE] flex flex-wrap justify-between gap-2 text-[10px] font-heading font-semibold uppercase tracking-[0.16em] text-[#43544B]">
+            <span>The Last Bench · Made For Every Memory</span>
             <span>{refCode}</span>
           </div>
         </div>

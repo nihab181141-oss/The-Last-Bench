@@ -55,7 +55,7 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
         exit={{ opacity: 0 }}
         transition={{ duration: 0.18 }}
         onClick={onClose}
-        className="fixed inset-0 bg-[#0F1A16]/55 backdrop-blur-xs"
+        className="fixed inset-0 bg-[#02120C]/70 backdrop-blur-xs"
       />
 
       <motion.aside
@@ -72,13 +72,13 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
             onClose();
           }
         }}
-        className="relative z-10 w-full max-w-md bg-[#FFFFFF] rounded-l-[24px] border-l border-[#D4E5DC] h-[100dvh] flex flex-col overflow-hidden shadow-2xl touch-pan-y"
+        className="relative z-10 w-full max-w-md bg-[#FFFFFF] border-l border-[#D9DFCE] h-[100dvh] flex flex-col overflow-hidden shadow-2xl touch-pan-y"
       >
         {/* Header */}
-        <div className="bg-[#073D30] text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between border-b border-[#063227] shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
-            <TlbStackedCrestSvg className="w-8 h-8 shrink-0 text-[#D2EFE0]" />
-            <h2 className="font-ethnocentric text-xs uppercase tracking-[0.12em] truncate">
+        <div className="bg-[#001F19] text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between border-b border-[#C8F34A]/18 shrink-0">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <TlbStackedCrestSvg className="w-11 h-11 shrink-0" />
+            <h2 className="font-heading text-xs font-semibold uppercase tracking-[0.18em] truncate">
               Saved ({savedProducts.length})
             </h2>
           </div>
@@ -86,7 +86,7 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close saved items"
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#0B5241] transition-colors cursor-pointer shrink-0"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[3px] border border-[#FFFFFF]/22 text-[#FFFFFF] hover:border-[#C8F34A] hover:text-[#C8F34A] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -96,14 +96,14 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
         <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
           {savedProducts.length === 0 ? (
             <div className="py-16 text-center space-y-4">
-              <div className="w-14 h-14 mx-auto rounded-full bg-[#E1F6EA] border border-[#D4E5DC] flex items-center justify-center text-[#073D30]">
+              <div className="w-14 h-14 mx-auto rounded-[4px] bg-[#F5F4DC] border border-[#D9DFCE] flex items-center justify-center text-[#001F19]">
                 <Heart className="w-6 h-6" aria-hidden="true" />
               </div>
               <div className="space-y-1.5">
-                <p className="font-atomic uppercase text-2xl text-[#0F1A16]">
-                  No Saved Pieces Yet.
+                <p className="font-serif font-medium text-3xl text-[#001F19]">
+                  No saved pieces yet.
                 </p>
-                <p className="text-xs text-[#4D5E57] max-w-xs mx-auto leading-relaxed">
+                <p className="text-xs text-[#43544B] max-w-xs mx-auto leading-relaxed">
                   Tap the heart icon on any hoodie, tee, or varsity jacket to shortlist favorites
                   for your batch.
                 </p>
@@ -114,7 +114,7 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
                   onClose();
                   onBrowseShop();
                 }}
-                className="min-h-[44px] inline-flex items-center gap-2 px-6 py-3 rounded-full tlb-btn-primary font-newmotor text-xs font-bold uppercase tracking-[0.08em] cursor-pointer"
+                className="min-h-[44px] inline-flex items-center gap-2 px-6 py-3 rounded-[3px] tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer"
               >
                 <span>Browse Catalog</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -123,7 +123,7 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
           ) : (
             <>
               <div className="flex items-center justify-between gap-2">
-                <span className="font-sugo text-xs font-bold uppercase tracking-[0.08em] text-[#4D5E57]">
+                <span className="font-sugo text-xs font-bold uppercase tracking-[0.08em] text-[#43544B]">
                   {savedProducts.length} {savedProducts.length === 1 ? 'Favorite' : 'Favorites'}{' '}
                   Saved
                 </span>
@@ -141,7 +141,7 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
                 {savedProducts.map((product) => (
                   <div
                     key={product.id}
-                    className="flex gap-3.5 p-3.5 rounded-[18px] border border-[#D4E5DC] bg-[#F2FBF6]"
+                    className="flex gap-3.5 p-3.5 rounded-[18px] border border-[#D9DFCE] bg-[#FFFFFF]"
                   >
                     <button
                       type="button"
@@ -149,7 +149,7 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
                         onClose();
                         onSelectProduct(product);
                       }}
-                      className="w-20 h-20 rounded-[12px] border border-[#D4E5DC] overflow-hidden shrink-0 bg-[#E1F6EA] cursor-pointer"
+                      className="w-20 h-20 rounded-[12px] border border-[#D9DFCE] overflow-hidden shrink-0 bg-[#F5F4DC] cursor-pointer"
                       aria-label={`Open ${product.name}`}
                     >
                       <ResilientImage
@@ -162,25 +162,25 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
                     <div className="flex-1 min-w-0 flex flex-col justify-between">
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <span className="text-[10px] font-sugo font-bold uppercase tracking-[0.08em] text-[#4D5E57] truncate">
+                          <span className="text-[10px] font-sugo font-bold uppercase tracking-[0.08em] text-[#43544B] truncate">
                             {product.category}
                           </span>
                           <button
                             type="button"
                             onClick={() => onRemoveSaved(product.id)}
                             aria-label={`Remove ${product.name} from saved`}
-                            className="min-w-[32px] min-h-[32px] -mt-1 -mr-1 rounded-full flex items-center justify-center text-[#4D5E57] hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer shrink-0"
+                            className="min-w-[32px] min-h-[32px] -mt-1 -mr-1 rounded-full flex items-center justify-center text-[#43544B] hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer shrink-0"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
-                        <h3 className="font-sugo font-bold uppercase text-base text-[#0F1A16] truncate leading-tight">
+                        <h3 className="font-sugo font-bold uppercase text-base text-[#001F19] truncate leading-tight">
                           {product.name}
                         </h3>
                       </div>
 
                       <div className="flex items-center justify-between gap-2 mt-2.5">
-                        <span className="font-mono text-sm font-bold text-[#073D30] tabular-nums">
+                        <span className="font-mono text-sm font-bold text-[#063D30] tabular-nums">
                           ৳{product.basePriceBdt.toLocaleString()}
                         </span>
                         <button
@@ -189,9 +189,9 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
                             onClose();
                             onSelectProduct(product);
                           }}
-                          className="min-h-[36px] px-4 py-1.5 rounded-full tlb-btn-primary font-newmotor text-[10px] font-bold uppercase tracking-[0.06em] cursor-pointer whitespace-nowrap"
+                          className="min-h-[36px] px-4 py-1.5 rounded-[3px] tlb-btn-primary font-heading text-[10px] font-semibold uppercase tracking-[0.14em] cursor-pointer whitespace-nowrap"
                         >
-                          Customize →
+                          Customize
                         </button>
                       </div>
                     </div>
@@ -204,14 +204,14 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
 
         {/* Footer */}
         {savedProducts.length > 0 && (
-          <div className="px-5 sm:px-6 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[#D4E5DC] bg-[#F2FBF6] shrink-0">
+          <div className="px-5 sm:px-6 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[#D9DFCE] bg-[#F5F4DC] shrink-0">
             <button
               type="button"
               onClick={() => {
                 onClose();
                 onBrowseShop();
               }}
-              className="w-full min-h-[44px] py-3 rounded-full tlb-btn-secondary font-sugo text-xs font-bold uppercase tracking-[0.08em] cursor-pointer"
+              className="w-full min-h-[44px] py-3 rounded-[3px] tlb-btn-secondary font-heading text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer"
             >
               Continue Exploring Shop
             </button>

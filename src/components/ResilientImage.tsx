@@ -27,7 +27,7 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
   if (failed || !hasValidRealUrl) {
     return (
       <div
-        className={`w-full h-full flex items-center justify-center bg-[#E1F6EA] text-[#073D30]/75 ${className}`}
+        className={`w-full h-full flex items-center justify-center bg-[#F5F4DC] text-[#063D30]/75 ${className}`}
         aria-label={alt}
       >
         <TlbStackedCrestSvg className="w-16 h-16 shrink-0" />

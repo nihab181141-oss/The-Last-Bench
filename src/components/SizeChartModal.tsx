@@ -161,7 +161,7 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="tlb-no-print fixed inset-0 z-[70] bg-[#0F1A16]/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
+      className="tlb-no-print fixed inset-0 z-[70] bg-[#02120C]/72 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="tlb-size-chart-title"
@@ -171,19 +171,19 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 8 }}
         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-        className="w-full max-w-3xl max-h-[90dvh] flex flex-col rounded-[24px] bg-[#FFFFFF] border border-[#D4E5DC] shadow-[0_24px_60px_-15px_rgba(7,61,48,0.3)] overflow-hidden"
+        className="w-full max-w-3xl max-h-[90dvh] flex flex-col rounded-[6px] bg-[#FFFFFF] border border-[#D9DFCE] shadow-[0_28px_70px_-15px_rgba(0,31,25,0.55)] overflow-hidden"
       >
         {/* Header */}
-        <div className="bg-[#073D30] text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
-            <TlbStackedCrestSvg className="w-7 h-7 shrink-0 text-[#D2EFE0]" />
+        <div className="bg-[#001F19] text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0 border-b border-[#C8F34A]/18">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <TlbStackedCrestSvg className="w-11 h-11 shrink-0" />
             <div className="min-w-0">
-              <div className="font-ethnocentric text-[10px] uppercase tracking-[0.12em] text-[#D2EFE0]">
-                GARMENT FIT GUIDE
+              <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C8F34A]">
+                Garment Fit Guide
               </div>
               <h2
                 id="tlb-size-chart-title"
-                className="font-bauhaus uppercase text-xl sm:text-2xl leading-tight truncate"
+                className="font-serif font-medium text-2xl sm:text-3xl leading-tight truncate"
               >
                 XS – XXL Size Chart
               </h2>
@@ -193,7 +193,7 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close size chart"
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#0B5241] transition-colors cursor-pointer shrink-0"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[3px] border border-[#FFFFFF]/22 text-[#FFFFFF] hover:border-[#C8F34A] hover:text-[#C8F34A] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -211,10 +211,10 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
                     key={chart.id}
                     type="button"
                     onClick={() => setSelected(chart.id)}
-                    className={`min-h-[38px] px-3.5 py-1.5 rounded-full font-sugo text-xs font-bold uppercase tracking-[0.05em] border transition-colors cursor-pointer ${
+                    className={`min-h-[38px] px-3.5 py-1.5 rounded-[3px] font-heading text-[10px] font-semibold uppercase tracking-[0.12em] border transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#073D30] text-[#FFFFFF] border-[#073D30]'
-                        : 'bg-[#F2FBF6] text-[#0F1A16] border-[#D4E5DC] hover:bg-[#E1F6EA]'
+                        ? 'bg-[#001F19] text-[#C8F34A] border-[#001F19]'
+                        : 'bg-[#FFFFFF] text-[#001F19] border-[#D9DFCE] hover:bg-[#F5F4DC]'
                     }`}
                   >
                     {chart.label}
@@ -225,7 +225,7 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
 
             <LayoutGroup id="tlb-size-unit-toggle">
               <div
-                className="inline-flex self-start sm:self-auto items-center rounded-full bg-[#E1F6EA] border border-[#D4E5DC] p-1 shrink-0"
+                className="inline-flex self-start sm:self-auto items-center rounded-[3px] bg-[#F5F4DC] border border-[#D9DFCE] p-1 shrink-0"
                 role="group"
                 aria-label="Measurement unit"
               >
@@ -236,15 +236,15 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
                       key={u}
                       type="button"
                       onClick={() => setUnit(u)}
-                      className={`relative min-w-[54px] min-h-[32px] px-3 py-1 rounded-full font-mono text-xs font-bold uppercase transition-colors cursor-pointer ${
-                        active ? 'text-[#FFFFFF]' : 'text-[#4D5E57] hover:text-[#0F1A16]'
+                      className={`relative min-w-[54px] min-h-[32px] px-3 py-1 rounded-[2px] font-mono text-xs font-bold uppercase transition-colors cursor-pointer ${
+                        active ? 'text-[#C8F34A]' : 'text-[#43544B] hover:text-[#001F19]'
                       }`}
                     >
                       {active && (
                         <motion.span
-                          layoutId="tlb-unit-pill"
+                          layoutId="tlb-unit-rect"
                           transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                          className="absolute inset-0 rounded-full bg-[#073D30]"
+                          className="absolute inset-0 rounded-[2px] bg-[#001F19]"
                           aria-hidden="true"
                         />
                       )}
@@ -257,18 +257,18 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
           </div>
 
           {/* Fit note */}
-          <div className="flex items-start gap-2.5 rounded-2xl bg-[#F2FBF6] border border-[#D4E5DC] px-4 py-3 text-xs text-[#4D5E57]">
-            <Ruler className="w-4 h-4 text-[#073D30] shrink-0 mt-0.5" aria-hidden="true" />
+          <div className="flex items-start gap-2.5 rounded-2xl bg-[#FFFFFF] border border-[#D9DFCE] px-4 py-3 text-xs text-[#43544B]">
+            <Ruler className="w-4 h-4 text-[#063D30] shrink-0 mt-0.5" aria-hidden="true" />
             <p>
-              <strong className="text-[#0F1A16]">{activeChart.label}:</strong> {activeChart.fitNote}{' '}
+              <strong className="text-[#001F19]">{activeChart.label}:</strong> {activeChart.fitNote}{' '}
               Standard studio tolerance is ±{unit === 'in' ? '0.5"' : '1.2 cm'}.
             </p>
           </div>
 
           {/* Measurement Table */}
-          <div className="overflow-x-auto rounded-2xl border border-[#D4E5DC]">
+          <div className="overflow-x-auto rounded-2xl border border-[#D9DFCE]">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-[#E1F6EA] text-[#073D30] border-b border-[#D4E5DC]">
+              <thead className="bg-[#001F19] text-[#C8F34A] border-b border-[#001F19]">
                 <tr>
                   <th className="px-4 py-3 font-sugo font-bold uppercase tracking-[0.06em]">
                     Size
@@ -289,21 +289,21 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
                   )}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D4E5DC] bg-[#FFFFFF]">
+              <tbody className="divide-y divide-[#D9DFCE] bg-[#FFFFFF]">
                 {activeChart.rows.map((row) => (
-                  <tr key={row.size} className="hover:bg-[#F2FBF6]/80 transition-colors">
-                    <td className="px-4 py-3 font-sugo font-bold text-[#073D30]">{row.size}</td>
-                    <td className="px-4 py-3 font-mono tabular-nums text-[#0F1A16]">
+                  <tr key={row.size} className="hover:bg-[#FFFFFF]/80 transition-colors">
+                    <td className="px-4 py-3 font-sugo font-bold text-[#063D30]">{row.size}</td>
+                    <td className="px-4 py-3 font-mono tabular-nums text-[#001F19]">
                       {formatMeasure(row.chest, unit)}
                     </td>
-                    <td className="px-4 py-3 font-mono tabular-nums text-[#0F1A16]">
+                    <td className="px-4 py-3 font-mono tabular-nums text-[#001F19]">
                       {formatMeasure(row.length, unit)}
                     </td>
-                    <td className="px-4 py-3 font-mono tabular-nums text-[#0F1A16]">
+                    <td className="px-4 py-3 font-mono tabular-nums text-[#001F19]">
                       {formatMeasure(row.shoulder, unit)}
                     </td>
                     {activeChart.hasSleeve && (
-                      <td className="px-4 py-3 font-mono tabular-nums text-[#0F1A16]">
+                      <td className="px-4 py-3 font-mono tabular-nums text-[#001F19]">
                         {row.sleeve !== undefined ? formatMeasure(row.sleeve, unit) : '—'}
                       </td>
                     )}
@@ -315,21 +315,21 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
 
           {/* How to measure */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div className="p-3.5 rounded-2xl border border-[#D4E5DC] bg-[#F2FBF6] space-y-1">
-              <div className="font-sugo font-bold uppercase text-[#073D30]">Chest</div>
-              <p className="text-[#4D5E57] leading-relaxed">
+            <div className="p-3.5 rounded-2xl border border-[#D9DFCE] bg-[#FFFFFF] space-y-1">
+              <div className="font-sugo font-bold uppercase text-[#063D30]">Chest</div>
+              <p className="text-[#43544B] leading-relaxed">
                 Lay your best-fitting garment flat, measure armhole to armhole, then double it.
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl border border-[#D4E5DC] bg-[#F2FBF6] space-y-1">
-              <div className="font-sugo font-bold uppercase text-[#073D30]">Length</div>
-              <p className="text-[#4D5E57] leading-relaxed">
+            <div className="p-3.5 rounded-2xl border border-[#D9DFCE] bg-[#FFFFFF] space-y-1">
+              <div className="font-sugo font-bold uppercase text-[#063D30]">Length</div>
+              <p className="text-[#43544B] leading-relaxed">
                 Measure straight down from the highest shoulder seam next to the collar to the hem.
               </p>
             </div>
-            <div className="p-3.5 rounded-2xl border border-[#D4E5DC] bg-[#F2FBF6] space-y-1">
-              <div className="font-sugo font-bold uppercase text-[#073D30]">Between Sizes?</div>
-              <p className="text-[#4D5E57] leading-relaxed">
+            <div className="p-3.5 rounded-2xl border border-[#D9DFCE] bg-[#FFFFFF] space-y-1">
+              <div className="font-sugo font-bold uppercase text-[#063D30]">Between Sizes?</div>
+              <p className="text-[#43544B] leading-relaxed">
                 Size up for a relaxed campus drape, especially for hoodies and varsity jackets.
               </p>
             </div>
@@ -337,14 +337,14 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-5 sm:px-6 py-3.5 border-t border-[#D4E5DC] bg-[#F2FBF6] flex flex-wrap items-center justify-between gap-2 shrink-0 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
-          <span className="text-xs text-[#4D5E57]">
+        <div className="px-5 sm:px-6 py-3.5 border-t border-[#D9DFCE] bg-[#FFFFFF] flex flex-wrap items-center justify-between gap-2 shrink-0 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+          <span className="text-xs text-[#43544B]">
             Bulk orders include sample sizing confirmation before cutting.
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] px-5 py-2 rounded-full tlb-btn-primary font-newmotor text-xs font-bold uppercase tracking-wider cursor-pointer"
+            className="min-h-[40px] px-5 py-2 rounded-[3px] tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer"
           >
             Got It
           </button>

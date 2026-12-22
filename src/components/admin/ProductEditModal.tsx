@@ -161,7 +161,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="tlb-no-print fixed inset-0 z-[70] bg-[#0F1A16]/60 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-6"
+      className="tlb-no-print fixed inset-0 z-[70] bg-[#001F19]/75 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="tlb-edit-product-title"
@@ -172,19 +172,19 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 8 }}
         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-        className="w-full max-w-3xl max-h-[92dvh] flex flex-col rounded-[24px] bg-[#FFFFFF] border border-[#D4E5DC] shadow-[0_24px_60px_-15px_rgba(7,61,48,0.3)] overflow-hidden"
+        className="w-full max-w-3xl max-h-[92dvh] flex flex-col rounded-[6px] bg-[#FFFFFF] border border-[#D9DFCE] shadow-[0_28px_70px_-18px_rgba(0,31,25,0.5)] overflow-hidden"
       >
         {/* Header */}
-        <div className="bg-[#073D30] text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
-            <TlbDeskLockupSvg className="w-12 h-auto shrink-0 text-[#FFFFFF]" />
+        <div className="bg-[#001F19] text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0 border-b border-[#063D30]">
+          <div className="flex items-center gap-4 min-w-0">
+            <TlbDeskLockupSvg variant="dark" className="w-16 sm:w-20 h-auto shrink-0" />
             <div className="min-w-0">
-              <div className="font-ethnocentric text-[10px] uppercase tracking-[0.12em] text-[#D2EFE0]">
+              <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C8F34A]">
                 Edit Product SKU
               </div>
               <h2
                 id="tlb-edit-product-title"
-                className="font-bauhaus uppercase text-lg sm:text-xl leading-tight truncate"
+                className="font-serif font-medium text-xl sm:text-2xl leading-tight truncate"
               >
                 {product.name}
               </h2>
@@ -194,7 +194,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close product editor"
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#0B5241] transition-colors cursor-pointer shrink-0"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[3px] border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#C8F34A] hover:text-[#001F19] hover:border-[#C8F34A] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -205,7 +205,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
           {/* Core details */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div className="sm:col-span-2">
-              <label className="block font-semibold text-[#0F1A16] mb-1">Product Name *</label>
+              <label className="block font-semibold text-[#001F19] mb-1">Product Name *</label>
               <input
                 type="text"
                 required
@@ -215,7 +215,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
               />
             </div>
             <div>
-              <label className="block font-semibold text-[#0F1A16] mb-1">Category *</label>
+              <label className="block font-semibold text-[#001F19] mb-1">Category *</label>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
@@ -229,7 +229,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
               </select>
             </div>
             <div>
-              <label className="block font-semibold text-[#0F1A16] mb-1">URL Slug</label>
+              <label className="block font-semibold text-[#001F19] mb-1">URL Slug</label>
               <input
                 type="text"
                 value={slug}
@@ -238,7 +238,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block font-semibold text-[#0F1A16] mb-1">Description</label>
+              <label className="block font-semibold text-[#001F19] mb-1">Description</label>
               <textarea
                 rows={3}
                 value={description}
@@ -249,9 +249,9 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
           </div>
 
           {/* Pricing & Inventory */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-[#D4E5DC]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-[#D9DFCE]">
             <div>
-              <label className="block font-semibold text-[#0F1A16] mb-1">Base Price (BDT)</label>
+              <label className="block font-semibold text-[#001F19] mb-1">Base Price (BDT)</label>
               <input
                 type="number"
                 min={0}
@@ -261,7 +261,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
               />
             </div>
             <div>
-              <label className="block font-semibold text-[#0F1A16] mb-1">MOQ (pcs)</label>
+              <label className="block font-semibold text-[#001F19] mb-1">MOQ (pcs)</label>
               <input
                 type="number"
                 min={1}
@@ -271,7 +271,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
               />
             </div>
             <div>
-              <label className="block font-semibold text-[#0F1A16] mb-1">Stock Count</label>
+              <label className="block font-semibold text-[#001F19] mb-1">Stock Count</label>
               <input
                 type="number"
                 min={0}
@@ -283,9 +283,9 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
           </div>
 
           {/* Image URL with preview */}
-          <div className="pt-4 border-t border-[#D4E5DC] grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-start">
+          <div className="pt-4 border-t border-[#D9DFCE] grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-start">
             <div className="sm:col-span-9">
-              <label className="block font-semibold text-[#0F1A16] mb-1">Product Image URL</label>
+              <label className="block font-semibold text-[#001F19] mb-1">Product Image URL</label>
               <input
                 type="url"
                 value={imageUrl}
@@ -293,12 +293,12 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
                 placeholder="https://... or /assets/..."
                 className="w-full px-3.5 py-2.5 tlb-input text-xs"
               />
-              <p className="text-[11px] text-[#4D5E57] mt-1">
+              <p className="text-[11px] text-[#43544B] mt-1">
                 Paste a hosted HTTPS image URL or a path inside /public/assets/.
               </p>
             </div>
             <div className="sm:col-span-3">
-              <div className="aspect-[4/3] rounded-xl border border-[#D4E5DC] overflow-hidden bg-[#E1F6EA]">
+              <div className="aspect-[4/3] rounded-xl border border-[#D9DFCE] overflow-hidden bg-[#F5F4DC]">
                 <ResilientImage
                   src={imageUrl}
                   alt={name || 'Product preview'}
@@ -309,9 +309,9 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
           </div>
 
           {/* Variants */}
-          <div className="pt-4 border-t border-[#D4E5DC] grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="pt-4 border-t border-[#D9DFCE] grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block font-semibold text-[#0F1A16] mb-1">
+              <label className="block font-semibold text-[#001F19] mb-1">
                 Sizes (comma-separated)
               </label>
               <input
@@ -323,7 +323,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
               />
             </div>
             <div>
-              <label className="block font-semibold text-[#0F1A16] mb-1">
+              <label className="block font-semibold text-[#001F19] mb-1">
                 Colorways (comma-separated)
               </label>
               <input
@@ -335,7 +335,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block font-semibold text-[#0F1A16] mb-1">
+              <label className="block font-semibold text-[#001F19] mb-1">
                 Customization Fields (comma-separated)
               </label>
               <input
@@ -349,27 +349,27 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
           </div>
 
           {/* Bulk Tiers */}
-          <div className="pt-4 border-t border-[#D4E5DC] space-y-2.5">
+          <div className="pt-4 border-t border-[#D9DFCE] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-[#0F1A16]">Bulk Discount Tiers</span>
+              <span className="font-semibold text-[#001F19]">Bulk Discount Tiers</span>
               <button
                 type="button"
                 onClick={handleAddTier}
                 disabled={bulkTiers.length >= 6}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full tlb-btn-secondary text-[11px] font-bold uppercase tracking-wider cursor-pointer disabled:opacity-45"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[3px] tlb-btn-secondary text-[10px] font-heading font-semibold uppercase tracking-[0.12em] cursor-pointer disabled:opacity-45"
               >
                 <Plus className="w-3 h-3" aria-hidden="true" />
                 Add Tier
               </button>
             </div>
             {bulkTiers.length === 0 ? (
-              <p className="text-[11px] text-[#4D5E57]">No bulk discount tiers configured.</p>
+              <p className="text-[11px] text-[#43544B]">No bulk discount tiers configured.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {bulkTiers.map((tier, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2 p-2.5 rounded-xl border border-[#D4E5DC] bg-[#F2FBF6]"
+                    className="flex items-center gap-2 p-2.5 rounded-xl border border-[#D9DFCE] bg-[#FFFFFF]"
                   >
                     <input
                       type="number"
@@ -385,7 +385,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
                       }
                       className="w-20 px-2.5 py-1.5 tlb-input font-mono tabular-nums text-xs"
                     />
-                    <span className="text-[11px] text-[#4D5E57]">pcs →</span>
+                    <span className="text-[11px] text-[#43544B]">pcs →</span>
                     <input
                       type="number"
                       min={0}
@@ -401,12 +401,12 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
                       }
                       className="w-16 px-2.5 py-1.5 tlb-input font-mono tabular-nums text-xs"
                     />
-                    <span className="text-[11px] text-[#4D5E57]">% off</span>
+                    <span className="text-[11px] text-[#43544B]">% off</span>
                     <button
                       type="button"
                       onClick={() => setBulkTiers((prev) => prev.filter((_, i) => i !== idx))}
                       aria-label="Remove tier"
-                      className="ml-auto p-1.5 rounded-full text-[#4D5E57] hover:text-red-600 hover:bg-red-50 cursor-pointer"
+                      className="ml-auto p-1.5 rounded-full text-[#43544B] hover:text-red-600 hover:bg-red-50 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -417,13 +417,13 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
           </div>
 
           {/* Unit Costing */}
-          <div className="pt-4 border-t border-[#D4E5DC] space-y-3">
+          <div className="pt-4 border-t border-[#D9DFCE] space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-semibold text-[#0F1A16]">Unit Cost Breakdown (Internal)</span>
+              <span className="font-semibold text-[#001F19]">Unit Cost Breakdown (Internal)</span>
               <span
                 className={`font-mono text-[11px] font-bold px-2.5 py-1 rounded-full ${
                   marginBdt >= 0
-                    ? 'bg-[#E1F6EA] text-[#073D30]'
+                    ? 'bg-[#001F19] text-[#C8F34A]'
                     : 'bg-red-50 text-red-700'
                 }`}
               >
@@ -432,7 +432,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div>
-                <label className="block text-[11px] text-[#4D5E57] mb-1">Manufacturing</label>
+                <label className="block text-[11px] text-[#43544B] mb-1">Manufacturing</label>
                 <input
                   type="number"
                   min={0}
@@ -442,7 +442,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-[#4D5E57] mb-1">Packaging</label>
+                <label className="block text-[11px] text-[#43544B] mb-1">Packaging</label>
                 <input
                   type="number"
                   min={0}
@@ -452,7 +452,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-[#4D5E57] mb-1">Delivery</label>
+                <label className="block text-[11px] text-[#43544B] mb-1">Delivery</label>
                 <input
                   type="number"
                   min={0}
@@ -462,7 +462,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
                 />
               </div>
               <div>
-                <label className="block text-[11px] text-[#4D5E57] mb-1">Design</label>
+                <label className="block text-[11px] text-[#43544B] mb-1">Design</label>
                 <input
                   type="number"
                   min={0}
@@ -475,7 +475,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
           </div>
 
           {/* Toggles */}
-          <div className="pt-4 border-t border-[#D4E5DC] flex flex-wrap gap-6">
+          <div className="pt-4 border-t border-[#D9DFCE] flex flex-wrap gap-6">
             <div className="flex items-center gap-2.5">
               <SquashToggle
                 id="edit-prod-published"
@@ -484,7 +484,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
                 onChange={setPublished}
                 label="Published on storefront"
               />
-              <label htmlFor="edit-prod-published" className="font-semibold text-[#0F1A16] cursor-pointer">
+              <label htmlFor="edit-prod-published" className="font-semibold text-[#001F19] cursor-pointer">
                 Published on Storefront
               </label>
             </div>
@@ -496,7 +496,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
                 onChange={setFeatured}
                 label="Featured on home page"
               />
-              <label htmlFor="edit-prod-featured" className="font-semibold text-[#0F1A16] cursor-pointer">
+              <label htmlFor="edit-prod-featured" className="font-semibold text-[#001F19] cursor-pointer">
                 Featured Highlight
               </label>
             </div>
@@ -506,19 +506,19 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-5 sm:px-6 py-3.5 border-t border-[#D4E5DC] bg-[#F2FBF6] flex flex-wrap items-center justify-end gap-2.5 shrink-0 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+        <div className="px-5 sm:px-6 py-4 border-t border-[#D9DFCE] bg-[#F5F4DC] flex flex-wrap items-center justify-end gap-2.5 shrink-0 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[42px] px-5 py-2 rounded-full tlb-btn-secondary text-xs font-sugo font-bold uppercase tracking-wider cursor-pointer"
+            className="min-h-[42px] px-5 py-2 rounded-[3px] border border-[#001F19]/25 bg-[#FFFFFF] hover:bg-[#001F19] hover:text-[#C8F34A] text-[#001F19] text-[11px] font-heading font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer"
           >
             Cancel
           </button>
           <ProgressSubmitButton
             type="submit"
             loading={saving}
-            loadingLabel="SAVING CHANGES..."
-            className="min-h-[42px] px-6 py-2 rounded-full tlb-btn-primary font-newmotor text-xs font-bold uppercase tracking-wider cursor-pointer"
+            loadingLabel="Saving Changes..."
+            className="min-h-[42px] px-6 py-2 rounded-[3px] tlb-btn-primary text-[11px] font-heading font-semibold uppercase tracking-[0.14em] cursor-pointer"
           >
             Save Product Changes
           </ProgressSubmitButton>

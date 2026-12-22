@@ -211,65 +211,81 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
   if (!authReady) {
     return (
-      <div className="p-12 text-center text-sm text-[#4D5E57]">Verifying credentials...</div>
+      <div className="w-full min-h-[60vh] bg-[#001F19] flex items-center justify-center p-12 text-center text-xs font-heading font-semibold uppercase tracking-[0.2em] text-[#C8F34A]">
+        Verifying credentials...
+      </div>
     );
   }
 
   if (!user) {
     return (
-      <div className="pt-10 sm:pt-14 pb-8 max-w-xl mx-auto">
-        <div className="tlb-card overflow-hidden">
-          <div className="bg-[#033724] text-[#FFFFFF] px-6 sm:px-10 py-8 sm:py-10 text-center space-y-3">
-            <TlbDeskLockupSvg className="w-32 sm:w-36 h-auto mx-auto text-[#FFFFFF]" />
-            <p className="font-ethnocentric text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#D2EFE0]">
-              Operations · Control Center
-            </p>
-          </div>
-          <div className="p-8 sm:p-10 text-center space-y-4">
-            <h1 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#0F1A16]">
-              Admin Console Sign-In
-            </h1>
-            <p className="text-sm text-[#4D5E57] leading-relaxed max-w-md mx-auto">
-              Sign in with an authorized administrator Google account to manage products, orders,
-              quotations, ambassadors, and live website settings.
-            </p>
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={() => void signInWithGoogle()}
-                className="min-h-[46px] px-7 py-3 tlb-btn-primary text-xs font-newmotor font-bold uppercase tracking-[0.08em] rounded-full cursor-pointer"
-              >
-                Sign In with Google
-              </button>
-            </div>
+      <section className="w-full min-h-[78vh] bg-[#001F19] relative overflow-hidden flex items-center justify-center px-4 py-16">
+        <ResilientImage
+          src={BRAND_IMAGES.apparelStudio}
+          alt="THE LAST BENCH studio workspace"
+          priority
+          className="absolute inset-0 w-full h-full object-cover opacity-22"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#001F19]/85 via-[#001F19]/82 to-[#001F19]/92"
+        />
+        <div className="relative z-10 w-full max-w-lg rounded-[6px] bg-[#063D30]/92 backdrop-blur-md border border-[#C8F34A]/25 p-9 sm:p-12 text-center space-y-5 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.65)]">
+          <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-36 h-auto mx-auto" />
+          <p className="font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C8F34A]">
+            Operations · Control Center
+          </p>
+          <h1 className="font-serif font-medium text-4xl sm:text-5xl text-[#FFFFFF] leading-[1.04] tracking-[-0.02em]">
+            Admin console{' '}
+            <span className="font-editorial-italic text-[#C8F34A]">sign-in.</span>
+          </h1>
+          <p className="text-sm text-[#D3E5DC] leading-relaxed max-w-md mx-auto">
+            Sign in with an authorized administrator Google account to manage products, orders,
+            quotations, ambassadors, and live website settings.
+          </p>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => void signInWithGoogle()}
+              className="min-h-[48px] px-8 py-3 tlb-btn-primary text-[11px] font-heading font-semibold uppercase tracking-[0.16em] rounded-[3px] cursor-pointer"
+            >
+              Sign In with Google
+            </button>
           </div>
         </div>
-      </div>
+      </section>
     );
   }
 
   if (!isAdmin) {
     return (
-      <div className="pt-10 sm:pt-14 pb-8 max-w-xl mx-auto">
-        <div className="tlb-card overflow-hidden">
-          <div className="bg-[#033724] text-[#FFFFFF] px-6 sm:px-10 py-8 text-center space-y-3">
-            <TlbDeskLockupSvg className="w-28 sm:w-32 h-auto mx-auto text-[#FFFFFF]" />
-            <p className="font-ethnocentric text-[10px] uppercase tracking-[0.14em] text-[#D2EFE0]">
-              Operations · Restricted
-            </p>
-          </div>
-          <div className="p-8 sm:p-10 text-center space-y-3">
-            <h1 className="font-bauhaus uppercase text-2xl sm:text-3xl text-[#0F1A16]">
-              Restricted Access
-            </h1>
-            <p className="text-sm text-[#4D5E57] leading-relaxed">
-              Signed in as <span className="font-mono font-semibold text-[#0F1A16]">{user.email}</span>.
-              Administrator permissions are required to manage orders, commissions, and catalog
-              settings.
-            </p>
-          </div>
+      <section className="w-full min-h-[78vh] bg-[#001F19] relative overflow-hidden flex items-center justify-center px-4 py-16">
+        <ResilientImage
+          src={BRAND_IMAGES.apparelStudio}
+          alt="THE LAST BENCH studio workspace"
+          priority
+          className="absolute inset-0 w-full h-full object-cover opacity-22"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#001F19]/85 via-[#001F19]/85 to-[#001F19]/92"
+        />
+        <div className="relative z-10 w-full max-w-lg rounded-[6px] bg-[#063D30]/92 backdrop-blur-md border border-[#C8F34A]/25 p-9 sm:p-12 text-center space-y-5 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.65)]">
+          <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-32 h-auto mx-auto" />
+          <p className="font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C8F34A]">
+            Operations · Restricted
+          </p>
+          <h1 className="font-serif font-medium text-4xl sm:text-5xl text-[#FFFFFF] leading-[1.04]">
+            Restricted{' '}
+            <span className="font-editorial-italic text-[#C8F34A]">access.</span>
+          </h1>
+          <p className="text-sm text-[#D3E5DC] leading-relaxed">
+            Signed in as <span className="font-semibold text-[#C8F34A]">{user.email}</span>.
+            Administrator permissions are required to manage orders, commissions, and catalog
+            settings.
+          </p>
         </div>
-      </div>
+      </section>
     );
   }
 
@@ -347,89 +363,108 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
   ];
 
   return (
-    <div className="pt-8 sm:pt-10 space-y-6 sm:space-y-8">
-      {/* Website-Matched Signature Deep Forest Green Admin Masthead */}
-      <div className="bg-[#033724] text-[#FFFFFF] rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 space-y-6">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="flex items-center gap-4 sm:gap-6 min-w-0">
-            <TlbDeskLockupSvg className="w-24 sm:w-28 md:w-32 h-auto text-[#FFFFFF] shrink-0 hidden sm:block" />
-            <div className="min-w-0 space-y-1.5">
-              <p className="font-ethnocentric text-[10px] sm:text-xs uppercase tracking-[0.14em] text-[#D2EFE0]">
-                THE LAST BENCH · OPERATIONS CONTROL CENTER
-              </p>
-              <h1
-                className="font-bauhaus uppercase text-[#FFFFFF] leading-[0.96]"
-                style={{ fontSize: 'clamp(1.85rem, 3.6vw, 3rem)' }}
-              >
-                ADMIN CONSOLE
-              </h1>
-              <p className="text-xs sm:text-sm text-[#D2EFE0]/90 max-w-xl">
-                Manage your live storefront catalog, orders, bulk quotations, campus ambassadors,
-                and website CMS with the same workspace powered by Firestore.
-              </p>
+    <div className="w-full bg-[#FFFFFF] min-h-screen">
+      {/* Full-Bleed Photographic Midnight Admin Masthead */}
+      <section className="w-full bg-[#001F19] text-[#FFFFFF] relative overflow-hidden border-b border-[#C8F34A]/15">
+        <ResilientImage
+          src={BRAND_IMAGES.apparelStudio}
+          alt="THE LAST BENCH production control studio"
+          priority
+          className="absolute inset-0 w-full h-full object-cover opacity-22"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#001F19] via-[#001F19]/90 to-[#001F19]/70"
+        />
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-12 pb-10 space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="flex items-center gap-5 sm:gap-7 min-w-0">
+              <TlbDeskLockupSvg
+                variant="dark"
+                className="w-24 sm:w-28 md:w-32 h-auto shrink-0 hidden sm:block"
+              />
+              <div className="min-w-0 space-y-2">
+                <p className="font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C8F34A]">
+                  The Last Bench · Operations Control Center
+                </p>
+                <h1
+                  className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.02em]"
+                  style={{ fontSize: 'clamp(2.3rem, 4.4vw, 3.8rem)' }}
+                >
+                  Admin{' '}
+                  <span className="font-editorial-italic text-[#C8F34A]">console.</span>
+                </h1>
+                <p className="text-xs sm:text-sm text-[#D3E5DC] max-w-xl leading-relaxed">
+                  Manage your live storefront catalog, orders, bulk quotations, campus ambassadors,
+                  and website CMS in the exact same editorial design system powered by Firestore.
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            {products.length === 0 && (
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              {products.length === 0 && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    void runAction('Initializing Founding Catalog...', initializeFoundingCatalog)
+                  }
+                  className="min-h-[42px] px-5 py-2.5 text-[11px] font-heading font-semibold uppercase tracking-[0.14em] tlb-btn-primary rounded-[3px] cursor-pointer"
+                >
+                  Initialize Founding Catalog
+                </button>
+              )}
+              <a
+                href="/"
+                className="min-h-[42px] inline-flex items-center gap-1.5 px-5 py-2.5 text-[11px] font-heading font-semibold uppercase tracking-[0.14em] rounded-[3px] tlb-btn-ghost-dark"
+              >
+                View Live Site
+              </a>
               <button
                 type="button"
-                onClick={() =>
-                  void runAction('Initializing Founding Catalog...', initializeFoundingCatalog)
-                }
-                className="min-h-[42px] px-5 py-2.5 text-xs font-newmotor font-bold uppercase tracking-[0.07em] bg-[#D2EFE0] hover:bg-[#FFFFFF] text-[#073D30] rounded-full transition-colors cursor-pointer"
+                onClick={() => void loadAll()}
+                className="min-h-[42px] inline-flex items-center gap-1.5 px-5 py-2.5 text-[11px] font-heading font-semibold uppercase tracking-[0.14em] bg-[#F5F4DC] hover:bg-[#FFFFFF] text-[#001F19] rounded-[3px] transition-colors cursor-pointer"
               >
-                Initialize Founding Catalog
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Refresh</span>
               </button>
-            )}
-            <a
-              href="/"
-              className="min-h-[42px] inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-newmotor font-bold uppercase tracking-[0.07em] rounded-full border border-[#D2EFE0]/40 text-[#FFFFFF] hover:bg-[#FFFFFF]/10 transition-colors"
-            >
-              View Live Site
-            </a>
-            <button
-              type="button"
-              onClick={() => void loadAll()}
-              className="min-h-[42px] inline-flex items-center gap-1.5 px-5 py-2.5 text-xs font-newmotor font-bold uppercase tracking-[0.07em] bg-[#FFFFFF] hover:bg-[#E1F6EA] text-[#073D30] rounded-full transition-colors cursor-pointer"
-            >
-              <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-              Refresh
-            </button>
-          </div>
-        </div>
-
-        {/* Storefront-Style Quick Stat Strip */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-[#FFFFFF]/15">
-          {[
-            { label: 'Catalog SKUs', value: products.length },
-            { label: 'Orders', value: orders.length },
-            { label: 'Bulk Quotes', value: quotations.length },
-            { label: 'Partner Schools', value: schools.length },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="rounded-2xl bg-[#FFFFFF]/8 border border-[#FFFFFF]/10 px-4 py-3"
-            >
-              <div className="font-ethnocentric text-[10px] uppercase tracking-[0.12em] text-[#D2EFE0]">
-                {stat.label}
-              </div>
-              <div className="font-bauhaus text-2xl sm:text-3xl text-[#FFFFFF] tabular-nums mt-0.5">
-                {stat.value}
-              </div>
             </div>
-          ))}
+          </div>
+
+          {/* Storefront-Style Quick Stat Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-6 border-t border-[#FFFFFF]/12">
+            {[
+              { label: 'Catalog SKUs', value: products.length },
+              { label: 'Orders', value: orders.length },
+              { label: 'Bulk Quotes', value: quotations.length },
+              { label: 'Partner Schools', value: schools.length },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-[4px] bg-[#063D30]/90 border border-[#C8F34A]/18 px-5 py-4"
+              >
+                <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C8F34A]">
+                  {stat.label}
+                </div>
+                <div className="font-sans font-semibold text-2xl sm:text-3xl text-[#FFFFFF] tabular-nums mt-1 leading-none">
+                  {stat.value}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {busyMsg && (
+            <p className="text-[11px] font-heading font-semibold uppercase tracking-[0.16em] text-[#C8F34A]">
+              {busyMsg}
+            </p>
+          )}
         </div>
+      </section>
 
-        {busyMsg && (
-          <p className="text-xs font-sugo uppercase tracking-[0.08em] text-[#D2EFE0]">{busyMsg}</p>
-        )}
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Sidebar Navigation (scrollable pills on mobile, vertical sidebar on desktop) */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-12">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        {/* Evergreen Sidebar Navigation */}
         <LayoutGroup id="tlb-admin-nav">
-          <aside className="lg:col-span-3 tlb-card p-2.5 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible lg:sticky lg:top-20">
+          <aside className="lg:col-span-3 rounded-[6px] bg-[#022C23] border border-[#063D30] p-2.5 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible lg:sticky lg:top-24">
             {navTabs.map((item) => {
               const Icon = item.icon;
               const active = tab === item.id;
@@ -438,15 +473,15 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   key={item.id}
                   type="button"
                   onClick={() => setTab(item.id)}
-                  className={`relative shrink-0 lg:w-full min-h-[42px] flex items-center justify-between gap-2 px-3.5 py-2.5 font-sugo text-xs sm:text-[13px] font-bold uppercase tracking-[0.05em] rounded-xl text-left transition-colors cursor-pointer ${
-                    active ? 'text-[#FFFFFF]' : 'text-[#0F1A16] hover:bg-[#E1F6EA]/70 hover:text-[#073D30]'
+                  className={`relative shrink-0 lg:w-full min-h-[44px] flex items-center justify-between gap-2 px-4 py-2.5 font-heading text-[11px] font-semibold uppercase tracking-[0.12em] rounded-[4px] text-left transition-colors cursor-pointer ${
+                    active ? 'text-[#001F19]' : 'text-[#F5F4DC]/88 hover:bg-[#FFFFFF]/8 hover:text-[#FFFFFF]'
                   }`}
                 >
                   {active && (
                     <motion.span
-                      layoutId="tlb-admin-tab-pill"
+                      layoutId="tlb-admin-tab-rect"
                       transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.78 }}
-                      className="absolute inset-0 rounded-xl bg-[#073D30] shadow-[0_3px_10px_-3px_rgba(7,61,48,0.35)]"
+                      className="absolute inset-0 rounded-[4px] bg-[#C8F34A]"
                       aria-hidden="true"
                     />
                   )}
@@ -456,10 +491,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   </span>
                   {typeof item.count === 'number' && !loading && (
                     <span
-                      className={`relative z-10 text-[10px] tabular-nums px-2 py-0.5 rounded-full shrink-0 ${
+                      className={`relative z-10 text-[10px] font-mono font-bold tabular-nums px-2 py-0.5 rounded-[2px] shrink-0 ${
                         active
-                          ? 'bg-[#FFFFFF]/20 text-[#FFFFFF]'
-                          : 'bg-[#E1F6EA] text-[#073D30]'
+                          ? 'bg-[#001F19] text-[#C8F34A]'
+                          : 'bg-[#FFFFFF]/12 text-[#F5F4DC]'
                       }`}
                     >
                       {item.count}
@@ -501,7 +536,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                 <div className="space-y-6">
                   {/* Add Product */}
                   <div className="tlb-card p-6 space-y-4">
-                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
+                    <h2 className="font-serif font-medium text-2xl text-[#001F19]">
                       Add New Product SKU
                     </h2>
                     <form
@@ -568,7 +603,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         ))}
                       </select>
                       <div>
-                        <label className="block text-[11px] text-[#4D5E57] mb-0.5">
+                        <label className="block text-[11px] text-[#43544B] mb-0.5">
                           Price (BDT)
                         </label>
                         <input
@@ -579,7 +614,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] text-[#4D5E57] mb-0.5">
+                        <label className="block text-[11px] text-[#43544B] mb-0.5">
                           Mfg Cost (BDT)
                         </label>
                         <input
@@ -591,7 +626,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       </div>
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <label className="block text-[11px] text-[#4D5E57] mb-0.5">MOQ</label>
+                          <label className="block text-[11px] text-[#43544B] mb-0.5">MOQ</label>
                           <input
                             type="number"
                             value={newProdMoq}
@@ -600,7 +635,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           />
                         </div>
                         <div>
-                          <label className="block text-[11px] text-[#4D5E57] mb-0.5">Stock</label>
+                          <label className="block text-[11px] text-[#43544B] mb-0.5">Stock</label>
                           <input
                             type="number"
                             value={newProdStock}
@@ -618,7 +653,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       />
                       <button
                         type="submit"
-                        className="px-4 py-2 tlb-btn-primary text-xs font-newmotor font-bold uppercase tracking-wider rounded-full cursor-pointer"
+                        className="px-4 py-2.5 tlb-btn-primary text-[11px] font-heading font-semibold uppercase tracking-[0.14em] rounded-[3px] cursor-pointer"
                       >
                         Publish Product
                       </button>
@@ -627,12 +662,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                   {/* Product Table */}
                   <div className="tlb-card p-6">
-                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16] mb-4">
+                    <h2 className="font-serif font-medium text-2xl text-[#001F19] mb-4">
                       Product Pricing &amp; Inventory ({products.length})
                     </h2>
                     <div className="overflow-x-auto">
                       <table className="w-full text-xs text-left">
-                        <thead className="border-b border-[#D4E5DC] text-[#4D5E57]">
+                        <thead className="border-b border-[#D9DFCE] text-[#43544B]">
                           <tr>
                             <th className="py-2 pr-3 font-semibold">Product</th>
                             <th className="py-2 pr-3 font-semibold">Category</th>
@@ -642,12 +677,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                             <th className="py-2 text-right font-semibold">Actions</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#D4E5DC]">
+                        <tbody className="divide-y divide-[#D9DFCE]">
                           {products.map((p) => (
-                            <tr key={p.id} className="hover:bg-[#F2FBF6]/70 transition-colors">
+                            <tr key={p.id} className="hover:bg-[#FFFFFF]/70 transition-colors">
                               <td className="py-2.5 pr-3">
                                 <div className="flex items-center gap-3 min-w-[180px]">
-                                  <div className="w-11 h-11 rounded-xl overflow-hidden border border-[#D4E5DC] bg-[#E1F6EA] shrink-0">
+                                  <div className="w-11 h-11 rounded-xl overflow-hidden border border-[#D9DFCE] bg-[#F5F4DC] shrink-0">
                                     <ResilientImage
                                       src={p.imageUrl}
                                       alt={p.name}
@@ -655,16 +690,16 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                     />
                                   </div>
                                   <div className="min-w-0">
-                                    <div className="font-sugo text-sm font-bold uppercase text-[#0F1A16] truncate">
+                                    <div className="font-sugo text-sm font-bold uppercase text-[#001F19] truncate">
                                       {p.name}
                                     </div>
-                                    <div className="text-[11px] text-[#4D5E57] tabular-nums">
+                                    <div className="text-[11px] text-[#43544B] tabular-nums">
                                       MOQ {p.moq} pcs{p.featured ? ' · Featured' : ''}
                                     </div>
                                   </div>
                                 </div>
                               </td>
-                              <td className="py-2.5 pr-3 text-[#4D5E57] font-medium">{p.category}</td>
+                              <td className="py-2.5 pr-3 text-[#43544B] font-medium">{p.category}</td>
                               <td className="py-2.5 pr-3">
                                 <input
                                   type="number"
@@ -707,7 +742,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                       )
                                     }
                                   />
-                                  <span className="text-[11px] font-semibold text-[#0F1A16]">
+                                  <span className="text-[11px] font-semibold text-[#001F19]">
                                     {p.published ? 'Published' : 'Draft'}
                                   </span>
                                 </div>
@@ -718,7 +753,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                     type="button"
                                     onClick={() => setEditingProduct(p)}
                                     aria-label={`Edit ${p.name}`}
-                                    className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-sugo font-bold uppercase tracking-wider border border-[#D4E5DC] bg-[#FFFFFF] text-[#073D30] hover:bg-[#E1F6EA] hover:border-[#073D30]/40 transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-sugo font-bold uppercase tracking-wider border border-[#D9DFCE] bg-[#FFFFFF] text-[#063D30] hover:bg-[#F5F4DC] hover:border-[#063D30]/40 transition-colors cursor-pointer"
                                   >
                                     <Pencil className="w-3 h-3" aria-hidden="true" />
                                     <span>Edit</span>
@@ -745,7 +780,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                   {/* Categories Management */}
                   <div className="tlb-card p-6 space-y-4">
-                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
+                    <h2 className="font-serif font-medium text-2xl text-[#001F19]">
                       Product Categories ({categories.length})
                     </h2>
                     <form
@@ -798,7 +833,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                 <div className="tlb-card p-5 sm:p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
+                      <h2 className="font-serif font-medium text-2xl text-[#001F19]">
                         Order Lifecycle Management ({filteredOrders.length}
                         {hasOrderFilters ? ` of ${orders.length}` : ''})
                       </h2>
@@ -831,10 +866,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   </div>
 
                   {/* Order Search & Filter Bar */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 p-3.5 rounded-2xl bg-[#E1F6EA]/60 border border-[#D4E5DC]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 p-3.5 rounded-2xl bg-[#F5F4DC]/60 border border-[#D9DFCE]">
                     <div className="relative sm:col-span-2 lg:col-span-5">
                       <Search
-                        className="w-3.5 h-3.5 text-[#4D5E57] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                        className="w-3.5 h-3.5 text-[#43544B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                         aria-hidden="true"
                       />
                       <input
@@ -850,7 +885,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           type="button"
                           onClick={() => setOrderSearch('')}
                           aria-label="Clear order search"
-                          className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#4D5E57] hover:text-[#0F1A16] cursor-pointer"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#43544B] hover:text-[#001F19] cursor-pointer"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
@@ -899,8 +934,8 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                     {hasOrderFilters && (
                       <div className="sm:col-span-2 lg:col-span-12 flex items-center justify-between text-[11px] pt-1">
-                        <span className="text-[#4D5E57]">
-                          Showing <strong className="text-[#0F1A16]">{filteredOrders.length}</strong>{' '}
+                        <span className="text-[#43544B]">
+                          Showing <strong className="text-[#001F19]">{filteredOrders.length}</strong>{' '}
                           of {orders.length} orders
                         </span>
                         <button
@@ -911,7 +946,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                             setOrderPaymentFilter('all');
                             setOrderDeliveryFilter('all');
                           }}
-                          className="font-semibold text-[#073D30] hover:underline underline-offset-2 cursor-pointer"
+                          className="font-semibold text-[#063D30] hover:underline underline-offset-2 cursor-pointer"
                         >
                           Clear Filters
                         </button>
@@ -920,11 +955,11 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   </div>
 
                   {orders.length === 0 ? (
-                    <p className="text-xs text-[#4D5E57] py-8 text-center">
+                    <p className="text-xs text-[#43544B] py-8 text-center">
                       No orders recorded yet.
                     </p>
                   ) : filteredOrders.length === 0 ? (
-                    <p className="text-xs text-[#4D5E57] py-8 text-center">
+                    <p className="text-xs text-[#43544B] py-8 text-center">
                       No orders match your current search or filters.
                     </p>
                   ) : (
@@ -939,30 +974,30 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         return (
                           <div
                             key={ord.id}
-                            className="border border-[#D4E5DC] rounded-[16px] p-4 space-y-3 bg-[#F2FBF6]"
+                            className="border border-[#D9DFCE] rounded-[16px] p-4 space-y-3 bg-[#FFFFFF]"
                           >
                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                               <div>
-                                <span className="font-mono text-xs font-bold text-[#073D30]">
+                                <span className="font-mono text-xs font-bold text-[#063D30]">
                                   {ord.referenceCode}
                                 </span>
-                                <span className="mx-2 text-[#4D5E57]/50">·</span>
-                                <span className="text-xs font-semibold text-[#0F1A16]">
+                                <span className="mx-2 text-[#43544B]/50">·</span>
+                                <span className="text-xs font-semibold text-[#001F19]">
                                   {ord.schoolName}
                                 </span>
-                                <span className="mx-2 text-[#4D5E57]/50">·</span>
-                                <span className="text-xs text-[#4D5E57]">
+                                <span className="mx-2 text-[#43544B]/50">·</span>
+                                <span className="text-xs text-[#43544B]">
                                   {ord.customerName} ({ord.customerPhone})
                                 </span>
                               </div>
                               <div className="flex items-center gap-2.5 flex-wrap">
-                                <span className="font-mono text-sm font-bold text-[#0F1A16] tabular-nums">
+                                <span className="font-mono text-sm font-bold text-[#001F19] tabular-nums">
                                   ৳{ord.totalBdt.toLocaleString()} ({ord.quantity} pcs)
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => setPrintTarget({ type: 'order', data: ord })}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D4E5DC] bg-[#FFFFFF] hover:bg-[#E1F6EA] hover:border-[#073D30]/40 text-[#073D30] text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D9DFCE] bg-[#FFFFFF] hover:bg-[#F5F4DC] hover:border-[#063D30]/40 text-[#063D30] text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
                                 >
                                   <Printer className="w-3 h-3" aria-hidden="true" />
                                   <span>Invoice</span>
@@ -970,12 +1005,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                               </div>
                             </div>
 
-                            <div className="text-xs text-[#4D5E57]">
+                            <div className="text-xs text-[#43544B]">
                               {ord.productSummary} | Sizes: {ord.sizeBreakdown} | Custom:{' '}
                               {ord.customizationDetails}
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 border-t border-[#D4E5DC]">
+                            <div className="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 border-t border-[#D9DFCE]">
                               <select
                                 value={ord.stage}
                                 onChange={(e) =>
@@ -1052,14 +1087,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                             {matchedAmb && (
                               <div className="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
-                                <span className="text-[#4D5E57]">
+                                <span className="text-[#43544B]">
                                   Ambassador:{' '}
-                                  <strong className="text-[#0F1A16]">{matchedAmb.fullName}</strong>{' '}
+                                  <strong className="text-[#001F19]">{matchedAmb.fullName}</strong>{' '}
                                   ({matchedAmb.commissionRate}% on eligible ৳
                                   {ord.eligibleNetBdt.toLocaleString()})
                                 </span>
                                 {existingComm ? (
-                                  <span className="text-[#073D30] font-semibold">
+                                  <span className="text-[#063D30] font-semibold">
                                     Commission Issued: ৳
                                     {existingComm.commissionAmountBdt.toLocaleString()} (
                                     {existingComm.status})
@@ -1094,36 +1129,36 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               {tab === 'quotations' && (
                 <div className="space-y-6">
                   <div className="tlb-card p-6 space-y-4">
-                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
+                    <h2 className="font-serif font-medium text-2xl text-[#001F19]">
                       Bulk Order Quotations ({quotations.length})
                     </h2>
                     {quotations.length === 0 ? (
-                      <p className="text-xs text-[#4D5E57]">No bulk quotations submitted yet.</p>
+                      <p className="text-xs text-[#43544B]">No bulk quotations submitted yet.</p>
                     ) : (
                       <div className="space-y-3">
                         {quotations.map((q) => (
                           <div
                             key={q.id}
-                            className="border border-[#D4E5DC] rounded-[16px] p-4 bg-[#F2FBF6] space-y-2 text-xs"
+                            className="border border-[#D9DFCE] rounded-[16px] p-4 bg-[#FFFFFF] space-y-2 text-xs"
                           >
                             <div className="flex flex-wrap justify-between gap-2">
                               <div>
-                                <span className="font-mono font-bold text-[#073D30]">
+                                <span className="font-mono font-bold text-[#063D30]">
                                   {q.referenceCode}
                                 </span>{' '}
-                                · <strong className="text-[#0F1A16]">{q.schoolName}</strong> (
+                                · <strong className="text-[#001F19]">{q.schoolName}</strong> (
                                 {q.schoolLocation})
                               </div>
-                              <span className="text-[#4D5E57]">{toDateLabel(q.createdAt)}</span>
+                              <span className="text-[#43544B]">{toDateLabel(q.createdAt)}</span>
                             </div>
-                            <div className="text-[#4D5E57]">
+                            <div className="text-[#43544B]">
                               {q.contactName} · {q.contactPhone} · {q.contactEmail}
                             </div>
-                            <div className="text-[#0F1A16]">
+                            <div className="text-[#001F19]">
                               {q.productCategory} ({q.estimatedQuantity} units) · Sizes:{' '}
                               {q.sizeDistribution} · Delivery: {q.expectedDeliveryDate}
                             </div>
-                            <div className="text-[#4D5E57]">{q.customizationSummary}</div>
+                            <div className="text-[#43544B]">{q.customizationSummary}</div>
                             <div className="flex flex-wrap items-center gap-3 pt-2">
                               <input
                                 type="number"
@@ -1158,7 +1193,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                               <button
                                 type="button"
                                 onClick={() => setPrintTarget({ type: 'quotation', data: q })}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D4E5DC] bg-[#FFFFFF] hover:bg-[#E1F6EA] hover:border-[#073D30]/40 text-[#073D30] text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#D9DFCE] bg-[#FFFFFF] hover:bg-[#F5F4DC] hover:border-[#063D30]/40 text-[#063D30] text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
                               >
                                 <Printer className="w-3 h-3" aria-hidden="true" />
                                 <span>Print Quote</span>
@@ -1173,24 +1208,24 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   {/* School Partnership Inquiries & Contact Messages */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div className="tlb-card p-6 space-y-3">
-                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16]">
+                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#001F19]">
                         School Partnership Inquiries ({schoolInquiries.length})
                       </h3>
                       {schoolInquiries.length === 0 ? (
-                        <p className="text-xs text-[#4D5E57]">No inquiries yet.</p>
+                        <p className="text-xs text-[#43544B]">No inquiries yet.</p>
                       ) : (
                         schoolInquiries.map((si) => (
                           <div
                             key={si.id}
-                            className="border border-[#D4E5DC] rounded-[14px] p-3.5 bg-[#F2FBF6] text-xs space-y-1"
+                            className="border border-[#D9DFCE] rounded-[14px] p-3.5 bg-[#FFFFFF] text-xs space-y-1"
                           >
-                            <div className="font-semibold text-[#0F1A16]">
+                            <div className="font-semibold text-[#001F19]">
                               {si.schoolName} ({si.location})
                             </div>
-                            <div className="text-[#4D5E57]">
+                            <div className="text-[#43544B]">
                               {si.contactName} · {si.roleTitle} · {si.contactPhone}
                             </div>
-                            <p className="text-[#4D5E57]">{si.message}</p>
+                            <p className="text-[#43544B]">{si.message}</p>
                             <select
                               value={si.status}
                               onChange={(e) =>
@@ -1214,22 +1249,22 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                     </div>
 
                     <div className="tlb-card p-6 space-y-3">
-                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16]">
+                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#001F19]">
                         Contact &amp; Lead Messages ({messages.length})
                       </h3>
                       {messages.length === 0 ? (
-                        <p className="text-xs text-[#4D5E57]">No messages yet.</p>
+                        <p className="text-xs text-[#43544B]">No messages yet.</p>
                       ) : (
                         messages.map((m) => (
                           <div
                             key={m.id}
-                            className="border border-[#D4E5DC] rounded-[14px] p-3.5 bg-[#F2FBF6] text-xs space-y-1"
+                            className="border border-[#D9DFCE] rounded-[14px] p-3.5 bg-[#FFFFFF] text-xs space-y-1"
                           >
-                            <div className="font-semibold text-[#0F1A16]">{m.subject}</div>
-                            <div className="text-[#4D5E57]">
+                            <div className="font-semibold text-[#001F19]">{m.subject}</div>
+                            <div className="text-[#43544B]">
                               {m.name} · {m.phone} · {m.email}
                             </div>
-                            <p className="text-[#4D5E57]">{m.message}</p>
+                            <p className="text-[#43544B]">{m.message}</p>
                             <select
                               value={m.status}
                               onChange={(e) =>
@@ -1254,12 +1289,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                   {/* Registered Customers */}
                   <div className="tlb-card p-6">
-                    <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16] mb-3">
+                    <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#001F19] mb-3">
                       Registered Users &amp; Accounts ({users.length})
                     </h3>
                     <div className="overflow-x-auto">
                       <table className="w-full text-xs text-left">
-                        <thead className="border-b border-[#D4E5DC] text-[#4D5E57]">
+                        <thead className="border-b border-[#D9DFCE] text-[#43544B]">
                           <tr>
                             <th className="py-2 pr-3 font-semibold">Name</th>
                             <th className="py-2 pr-3 font-semibold">Email</th>
@@ -1267,15 +1302,15 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                             <th className="py-2 text-right font-semibold">Joined</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#D4E5DC]">
+                        <tbody className="divide-y divide-[#D9DFCE]">
                           {users.map((u) => (
                             <tr key={u.uid}>
-                              <td className="py-2.5 pr-3 font-semibold text-[#0F1A16]">
+                              <td className="py-2.5 pr-3 font-semibold text-[#001F19]">
                                 {u.displayName}
                               </td>
-                              <td className="py-2.5 pr-3 text-[#4D5E57]">{u.email}</td>
-                              <td className="py-2.5 pr-3 capitalize text-[#0F1A16]">{u.role}</td>
-                              <td className="py-2.5 text-right text-[#4D5E57] font-mono tabular-nums">
+                              <td className="py-2.5 pr-3 text-[#43544B]">{u.email}</td>
+                              <td className="py-2.5 pr-3 capitalize text-[#001F19]">{u.role}</td>
+                              <td className="py-2.5 text-right text-[#43544B] font-mono tabular-nums">
                                 {toDateLabel(u.createdAt)}
                               </td>
                             </tr>
@@ -1291,29 +1326,29 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               {tab === 'ambassadors' && (
                 <div className="space-y-6">
                   <div className="tlb-card p-6 space-y-4">
-                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
+                    <h2 className="font-serif font-medium text-2xl text-[#001F19]">
                       Ambassador Applications &amp; Tier Management ({ambassadors.length})
                     </h2>
                     {ambassadors.length === 0 ? (
-                      <p className="text-xs text-[#4D5E57]">No ambassador applications yet.</p>
+                      <p className="text-xs text-[#43544B]">No ambassador applications yet.</p>
                     ) : (
                       <div className="space-y-3">
                         {ambassadors.map((amb) => (
                           <div
                             key={amb.uid}
-                            className="border border-[#D4E5DC] rounded-[16px] p-4 bg-[#F2FBF6] space-y-2 text-xs"
+                            className="border border-[#D9DFCE] rounded-[16px] p-4 bg-[#FFFFFF] space-y-2 text-xs"
                           >
                             <div className="flex flex-wrap justify-between gap-2">
                               <div>
-                                <span className="font-mono font-bold text-[#073D30]">
+                                <span className="font-mono font-bold text-[#063D30]">
                                   {amb.ambassadorCode}
                                 </span>{' '}
-                                · <strong className="text-[#0F1A16]">{amb.fullName}</strong> (
+                                · <strong className="text-[#001F19]">{amb.fullName}</strong> (
                                 {amb.schoolName} · {amb.classBatch})
                               </div>
-                              <div className="font-mono text-[#0F1A16]">Ref: {amb.referralCode}</div>
+                              <div className="font-mono text-[#001F19]">Ref: {amb.referralCode}</div>
                             </div>
-                            <div className="text-[#4D5E57]">
+                            <div className="text-[#43544B]">
                               {amb.email} · {amb.phone} · Verified Sales: ৳
                               {amb.verifiedSalesBdt.toLocaleString()} · Balance: ৳
                               {amb.commissionBalanceBdt.toLocaleString()}
@@ -1383,18 +1418,18 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   {/* Referrals & Commissions */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div className="tlb-card p-6 space-y-3">
-                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16]">
+                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#001F19]">
                         Submitted Referrals ({referrals.length})
                       </h3>
                       {referrals.map((r) => (
                         <div
                           key={r.id}
-                          className="border border-[#D4E5DC] rounded-[14px] p-3.5 bg-[#F2FBF6] text-xs space-y-1.5"
+                          className="border border-[#D9DFCE] rounded-[14px] p-3.5 bg-[#FFFFFF] text-xs space-y-1.5"
                         >
-                          <div className="font-semibold text-[#0F1A16]">
+                          <div className="font-semibold text-[#001F19]">
                             {r.schoolName} · {r.productCategory} ({r.estimatedQuantity} pcs)
                           </div>
-                          <div className="text-[#4D5E57]">
+                          <div className="text-[#43544B]">
                             By {r.ambassadorName} ({r.referralCode}) · Lead: {r.contactName}{' '}
                             {r.contactPhone}
                           </div>
@@ -1434,7 +1469,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                     </div>
 
                     <div className="tlb-card p-6 space-y-3">
-                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16]">
+                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#001F19]">
                         Commission Payouts ({commissions.length})
                       </h3>
                       {commissions.map((c) => {
@@ -1442,15 +1477,15 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         return (
                           <div
                             key={c.id}
-                            className="border border-[#D4E5DC] rounded-[14px] p-3.5 bg-[#F2FBF6] text-xs space-y-1.5"
+                            className="border border-[#D9DFCE] rounded-[14px] p-3.5 bg-[#FFFFFF] text-xs space-y-1.5"
                           >
                             <div className="flex justify-between font-semibold">
-                              <span className="font-mono text-[#0F1A16]">{c.orderReference}</span>
-                              <span className="font-mono text-[#073D30]">
+                              <span className="font-mono text-[#001F19]">{c.orderReference}</span>
+                              <span className="font-mono text-[#063D30]">
                                 ৳{c.commissionAmountBdt.toLocaleString()} ({c.ratePercent}%)
                               </span>
                             </div>
-                            <div className="text-[#4D5E57]">
+                            <div className="text-[#43544B]">
                               Ambassador: {amb?.fullName || c.ambassadorId} · Status: {c.status}
                             </div>
                             {c.status === 'approved' && amb && (
@@ -1478,7 +1513,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                   {/* Publish Announcement */}
                   <div className="tlb-card p-6 space-y-3">
-                    <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16]">
+                    <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#001F19]">
                       Publish Ambassador Announcement ({announcements.length})
                     </h3>
                     <form
@@ -1526,7 +1561,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
               {/* 6. SCHOOLS DATABASE */}
               {tab === 'schools' && (
                 <div className="tlb-card p-6 space-y-6">
-                  <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
+                  <h2 className="font-serif font-medium text-2xl text-[#001F19]">
                     School Database ({schools.length})
                   </h2>
 
@@ -1589,7 +1624,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs text-left">
-                      <thead className="border-b border-[#D4E5DC] text-[#4D5E57]">
+                      <thead className="border-b border-[#D9DFCE] text-[#43544B]">
                         <tr>
                           <th className="py-2 pr-3 font-semibold">Institution</th>
                           <th className="py-2 pr-3 font-semibold">Location</th>
@@ -1598,14 +1633,14 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           <th className="py-2 text-right font-semibold">Assigned Rep</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#D4E5DC]">
+                      <tbody className="divide-y divide-[#D9DFCE]">
                         {schools.map((sch) => (
                           <tr key={sch.id}>
-                            <td className="py-2.5 pr-3 font-semibold text-[#0F1A16]">{sch.name}</td>
-                            <td className="py-2.5 pr-3 text-[#4D5E57]">
+                            <td className="py-2.5 pr-3 font-semibold text-[#001F19]">{sch.name}</td>
+                            <td className="py-2.5 pr-3 text-[#43544B]">
                               {sch.city}, {sch.district}
                             </td>
-                            <td className="py-2.5 pr-3 text-[#0F1A16]">{sch.institutionType}</td>
+                            <td className="py-2.5 pr-3 text-[#001F19]">{sch.institutionType}</td>
                             <td className="py-2.5 pr-3">
                               <select
                                 value={sch.partnerStatus}
@@ -1657,7 +1692,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                 <div className="space-y-6">
                   {/* Coupons */}
                   <div className="tlb-card p-6 space-y-4">
-                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
+                    <h2 className="font-serif font-medium text-2xl text-[#001F19]">
                       Discount &amp; Coupon Management ({coupons.length})
                     </h2>
                     <form
@@ -1720,10 +1755,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       {coupons.map((cp) => (
                         <div
                           key={cp.code}
-                          className="border border-[#D4E5DC] bg-[#F2FBF6] rounded-full px-4 py-2 text-xs flex items-center gap-3"
+                          className="border border-[#D9DFCE] bg-[#FFFFFF] rounded-full px-4 py-2 text-xs flex items-center gap-3"
                         >
-                          <span className="font-mono font-bold text-[#0F1A16]">{cp.code}</span>
-                          <span className="text-[#4D5E57]">
+                          <span className="font-mono font-bold text-[#001F19]">{cp.code}</span>
+                          <span className="text-[#43544B]">
                             {cp.discountType === 'percent' ? `${cp.value}%` : `৳${cp.value}`} (Min
                             ৳{cp.minOrderBdt})
                           </span>
@@ -1738,7 +1773,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                 )
                               }
                             />
-                            <span className="text-[#073D30] font-semibold">
+                            <span className="text-[#063D30] font-semibold">
                               {cp.active ? 'Active' : 'Paused'}
                             </span>
                           </div>
@@ -1749,7 +1784,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                   {/* Campaigns */}
                   <div className="tlb-card p-6 space-y-4">
-                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
+                    <h2 className="font-serif font-medium text-2xl text-[#001F19]">
                       Event &amp; Seasonal Campaigns ({campaigns.length})
                     </h2>
                     <form
@@ -1816,24 +1851,24 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   {/* Customer Feedback & Operational Expenses */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div className="tlb-card p-6 space-y-3">
-                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16]">
+                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#001F19]">
                         Customer Feedback Moderation ({reviews.length})
                       </h3>
                       {reviews.length === 0 ? (
-                        <p className="text-xs text-[#4D5E57]">No submitted reviews yet.</p>
+                        <p className="text-xs text-[#43544B]">No submitted reviews yet.</p>
                       ) : (
                         reviews.map((rev) => (
                           <div
                             key={rev.id}
-                            className="border border-[#D4E5DC] rounded-[14px] p-3.5 bg-[#F2FBF6] text-xs space-y-1.5"
+                            className="border border-[#D9DFCE] rounded-[14px] p-3.5 bg-[#FFFFFF] text-xs space-y-1.5"
                           >
-                            <div className="flex justify-between font-semibold text-[#0F1A16]">
+                            <div className="flex justify-between font-semibold text-[#001F19]">
                               <span>
                                 {rev.authorName} · {rev.roleSchool}
                               </span>
-                              <span className="text-[#073D30]">{'★'.repeat(rev.rating)}</span>
+                              <span className="text-[#063D30]">{'★'.repeat(rev.rating)}</span>
                             </div>
-                            <p className="text-[#4D5E57]">{rev.quote}</p>
+                            <p className="text-[#43544B]">{rev.quote}</p>
                             <button
                               type="button"
                               onClick={() =>
@@ -1841,7 +1876,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                                   adminUpdateReviewPublish(rev, !rev.published),
                                 )
                               }
-                              className="text-[#073D30] font-semibold cursor-pointer hover:underline"
+                              className="text-[#063D30] font-semibold cursor-pointer hover:underline"
                             >
                               {rev.published
                                 ? 'Published (Click to Hide)'
@@ -1853,7 +1888,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                     </div>
 
                     <div className="tlb-card p-6 space-y-3">
-                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#0F1A16]">
+                      <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.06em] text-[#001F19]">
                         Operational Expenses Ledger ({expenses.length})
                       </h3>
                       <form
@@ -1909,12 +1944,12 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         {expenses.map((ex) => (
                           <div
                             key={ex.id}
-                            className="flex justify-between text-xs py-1.5 border-b border-[#D4E5DC] text-[#0F1A16]"
+                            className="flex justify-between text-xs py-1.5 border-b border-[#D9DFCE] text-[#001F19]"
                           >
                             <span>
-                              {ex.title} <span className="text-[#4D5E57]">({ex.category})</span>
+                              {ex.title} <span className="text-[#43544B]">({ex.category})</span>
                             </span>
-                            <span className="font-mono tabular-nums font-semibold text-[#073D30]">
+                            <span className="font-mono tabular-nums font-semibold text-[#063D30]">
                               ৳{ex.amountBdt.toLocaleString()}
                             </span>
                           </div>
@@ -1935,10 +1970,10 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   className="tlb-card p-6 sm:p-8 space-y-6"
                 >
                   <div>
-                    <h2 className="font-bauhaus uppercase text-xl text-[#0F1A16]">
+                    <h2 className="font-serif font-medium text-2xl text-[#001F19]">
                       Website CMS, Commission Rules &amp; Activation Flags
                     </h2>
-                    <p className="text-xs text-[#4D5E57] mt-1">
+                    <p className="text-xs text-[#43544B] mt-1">
                       Manage storefront headlines, WhatsApp desk, commission rates, and pre-launch
                       activation without editing code.
                     </p>
@@ -1946,7 +1981,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#0F1A16] mb-1">
+                      <label className="block text-xs font-semibold text-[#001F19] mb-1">
                         Announcement Bar Text
                       </label>
                       <input
@@ -1959,7 +1994,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#0F1A16] mb-1">
+                      <label className="block text-xs font-semibold text-[#001F19] mb-1">
                         Hero Headline
                       </label>
                       <input
@@ -1972,7 +2007,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#0F1A16] mb-1">
+                      <label className="block text-xs font-semibold text-[#001F19] mb-1">
                         Hero Subheadline
                       </label>
                       <textarea
@@ -1987,7 +2022,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-semibold text-[#0F1A16] mb-1">
+                        <label className="block text-xs font-semibold text-[#001F19] mb-1">
                           WhatsApp Business Number
                         </label>
                         <input
@@ -2000,7 +2035,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#0F1A16] mb-1">
+                        <label className="block text-xs font-semibold text-[#001F19] mb-1">
                           Contact Email
                         </label>
                         <input
@@ -2016,7 +2051,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
 
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2">
                       <div>
-                        <label className="block text-[11px] font-semibold text-[#4D5E57] mb-1">
+                        <label className="block text-[11px] font-semibold text-[#43544B] mb-1">
                           Starter Rate %
                         </label>
                         <input
@@ -2033,7 +2068,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-[#4D5E57] mb-1">
+                        <label className="block text-[11px] font-semibold text-[#43544B] mb-1">
                           Active Rate %
                         </label>
                         <input
@@ -2050,7 +2085,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-[#4D5E57] mb-1">
+                        <label className="block text-[11px] font-semibold text-[#43544B] mb-1">
                           Top Rate %
                         </label>
                         <input
@@ -2067,7 +2102,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-[#4D5E57] mb-1">
+                        <label className="block text-[11px] font-semibold text-[#43544B] mb-1">
                           Name/Roll Fee ৳
                         </label>
                         <input
@@ -2083,7 +2118,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-[#4D5E57] mb-1">
+                        <label className="block text-[11px] font-semibold text-[#43544B] mb-1">
                           Custom Design ৳
                         </label>
                         <input
@@ -2100,7 +2135,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                       </div>
                     </div>
 
-                    <div className="space-y-3.5 pt-4 border-t border-[#D4E5DC] text-sm text-[#0F1A16]">
+                    <div className="space-y-3.5 pt-4 border-t border-[#D9DFCE] text-sm text-[#001F19]">
                       <div className="flex items-center gap-3">
                         <SquashToggle
                           id="cms-announcement-toggle"
@@ -2182,6 +2217,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
             </motion.div>
           )}
         </div>
+      </div>
       </div>
 
       <AnimatePresence>

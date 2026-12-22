@@ -65,18 +65,18 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             const isError = toast.variant === 'error';
             const Icon = isSuccess ? CheckCircle2 : isError ? AlertCircle : Info;
             const toneClass = isSuccess
-              ? 'bg-[#073D30] text-[#FFFFFF] border-[#063227]'
+              ? 'bg-[#001F19] text-[#FFFFFF] border-[#C8F34A]/35'
               : isError
                 ? 'bg-[#7F1D1D] text-[#FFFFFF] border-[#991B1B]'
-                : 'bg-[#FFFFFF] text-[#0F1A16] border-[#D4E5DC]';
+                : 'bg-[#F5F4DC] text-[#001F19] border-[#D9DFCE]';
             const iconClass = isSuccess
-              ? 'text-[#D2EFE0]'
+              ? 'text-[#C8F34A]'
               : isError
                 ? 'text-[#FECACA]'
-                : 'text-[#073D30]';
+                : 'text-[#063D30]';
             const closeClass = isSuccess || isError
               ? 'text-[#FFFFFF]/75 hover:text-[#FFFFFF] hover:bg-[#FFFFFF]/10'
-              : 'text-[#4D5E57] hover:text-[#0F1A16] hover:bg-[#E1F6EA]';
+              : 'text-[#43544B] hover:text-[#001F19] hover:bg-[#DCEDC1]';
 
             return (
               <motion.div
@@ -87,7 +87,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
                 exit={{ opacity: 0, y: 10, scale: 0.96 }}
                 transition={{ type: 'spring', stiffness: 460, damping: 34 }}
                 role={isError ? 'alert' : 'status'}
-                className={`pointer-events-auto w-full sm:w-auto max-w-sm flex items-center gap-3 pl-4 pr-2.5 py-3 rounded-2xl border shadow-[0_14px_32px_-12px_rgba(7,61,48,0.32)] ${toneClass}`}
+                className={`pointer-events-auto w-full sm:w-auto max-w-sm flex items-center gap-3 pl-4 pr-2.5 py-3 rounded-2xl border shadow-[0_14px_32px_-12px_rgba(0,31,25,0.38)] ${toneClass}`}
               >
                 <Icon className={`w-4 h-4 shrink-0 ${iconClass}`} aria-hidden="true" />
                 <span className="text-xs sm:text-[13px] font-medium leading-snug flex-1 min-w-0 break-words">

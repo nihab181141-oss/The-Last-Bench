@@ -133,7 +133,7 @@ function parseSearchQueryFromLocation(): string {
 function RouteFallback() {
   return (
     <div className="py-16 flex items-center justify-center">
-      <div className="h-8 w-8 rounded-full border-2 border-[#073D30] border-t-transparent animate-spin" />
+      <div className="h-8 w-8 rounded-full border-2 border-[#063D30] border-t-transparent animate-spin" />
     </div>
   );
 }

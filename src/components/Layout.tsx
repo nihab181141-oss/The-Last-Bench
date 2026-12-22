@@ -1,14 +1,22 @@
 import React, { useEffect, useState } from 'react';
-import { Award, Heart, LogOut, Menu, PackageCheck, Shield, ShoppingBag, User, X } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  Heart,
+  LogOut,
+  Menu,
+  PackageCheck,
+  Shield,
+  ShoppingBag,
+  User,
+  X,
+} from 'lucide-react';
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { OFFICIAL_SOCIAL_LINKS, routeToPath, SeoRouteId } from '../lib/seo';
 import { SiteSettings } from '../types/domain';
 import { MagneticButton, OriginDropdown, OriginDropdownItem } from './motion/PremiumInteractions';
-import { TlbBenchLogoSvg } from './TlbBenchLogoSvg';
 import { TlbDeskLockupSvg } from './TlbDeskLockupSvg';
-import { TlbStackedCrestSvg } from './TlbStackedCrestSvg';
-import { TlbWordmarkSvg } from './TlbWordmarkSvg';
 
 export type AppRoute =
   | 'home'
@@ -45,6 +53,14 @@ export const Layout: React.FC<LayoutProps> = ({
 }) => {
   const { user, isAdmin, ambassadorProfile, signInWithGoogle, signOutUser } = useFirebase();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -56,25 +72,24 @@ export const Layout: React.FC<LayoutProps> = ({
   }, [drawerOpen]);
 
   const primaryNav: { id: AppRoute; label: string }[] = [
-    { id: 'shop', label: 'SHOP' },
-    { id: 'collections', label: 'COLLECTIONS' },
-    { id: 'custom-order', label: 'CUSTOM ORDERS' },
-    { id: 'track', label: 'TRACK ORDER' },
-    { id: 'about', label: 'ABOUT & FAQ' },
-    { id: 'contact', label: 'CONTACT' },
+    { id: 'shop', label: 'Collection' },
+    { id: 'collections', label: 'Editions' },
+    { id: 'custom-order', label: 'Custom Batch' },
+    { id: 'schools', label: 'Campuses' },
+    { id: 'track', label: 'Track' },
   ];
 
   const allNav: { id: AppRoute; label: string }[] = [
-    { id: 'home', label: 'HOME' },
-    { id: 'shop', label: 'SHOP' },
-    { id: 'collections', label: 'COLLECTIONS' },
-    { id: 'custom-order', label: 'CUSTOM ORDERS' },
-    { id: 'track', label: 'TRACK ORDER' },
-    { id: 'schools', label: 'SCHOOL NETWORK' },
-    { id: 'ambassadors', label: 'AMBASSADORS' },
-    { id: 'about', label: 'ABOUT & FAQ' },
-    { id: 'contact', label: 'CONTACT' },
-    ...(isAdmin ? [{ id: 'admin' as AppRoute, label: 'ADMIN CONSOLE' }] : []),
+    { id: 'home', label: 'Home' },
+    { id: 'shop', label: 'Collection' },
+    { id: 'collections', label: 'Editions' },
+    { id: 'custom-order', label: 'Custom Orders' },
+    { id: 'track', label: 'Track Order' },
+    { id: 'schools', label: 'School Network' },
+    { id: 'ambassadors', label: 'Ambassadors' },
+    { id: 'about', label: 'About & FAQ' },
+    { id: 'contact', label: 'Contact' },
+    ...(isAdmin ? [{ id: 'admin' as AppRoute, label: 'Admin Console' }] : []),
   ];
 
   const handleNav = (target: AppRoute) => {
@@ -83,174 +98,161 @@ export const Layout: React.FC<LayoutProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, target: AppRoute) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    handleNav(target);
-  };
+  const isHomeTop = route === 'home' && !scrolled;
+
+  const accountItems: OriginDropdownItem[] = user
+    ? [
+        ...(isAdmin
+          ? [
+              {
+                id: 'admin',
+                label: 'Admin Console',
+                icon: <Shield className="w-3.5 h-3.5" aria-hidden="true" />,
+                onSelect: () => handleNav('admin'),
+              },
+            ]
+          : []),
+        {
+          id: 'ambassadors',
+          label: ambassadorProfile ? 'Ambassador Portal' : 'Become Ambassador',
+          icon: <Award className="w-3.5 h-3.5" aria-hidden="true" />,
+          onSelect: () => handleNav('ambassadors'),
+        },
+        {
+          id: 'track',
+          label: 'Track Orders',
+          icon: <PackageCheck className="w-3.5 h-3.5" aria-hidden="true" />,
+          onSelect: () => handleNav('track'),
+        },
+        {
+          id: 'signout',
+          label: 'Sign Out',
+          icon: <LogOut className="w-3.5 h-3.5" aria-hidden="true" />,
+          danger: true,
+          onSelect: () => void signOutUser(),
+        },
+      ]
+    : [
+        {
+          id: 'signin',
+          label: 'Sign In with Google',
+          icon: <User className="w-3.5 h-3.5" aria-hidden="true" />,
+          onSelect: () => void signInWithGoogle(),
+        },
+        {
+          id: 'track',
+          label: 'Track Existing Order',
+          icon: <PackageCheck className="w-3.5 h-3.5" aria-hidden="true" />,
+          onSelect: () => handleNav('track'),
+        },
+      ];
 
   return (
-    <div className="min-h-screen w-full bg-[#F2FBF6] text-[#0F1A16] flex flex-col">
-      {/* Slim Optional Announcement Strip (Controlled from Admin CMS) */}
+    <div className="min-h-screen w-full flex flex-col bg-[#001F19] text-[#202823] overflow-x-clip">
+      {/* Optional Announcement Strip */}
       {settings.announcementEnabled && settings.announcementText && (
-        <div className="bg-[#073D30] text-[#FFFFFF] text-center px-4 py-2 text-[11px] sm:text-xs font-sugo tracking-[0.06em]">
-          {settings.announcementText}
+        <div className="w-full bg-[#C8F34A] text-[#001F19] px-4 py-1.5 text-center text-[11px] font-heading font-semibold uppercase tracking-[0.14em]">
+          <span>{settings.announcementText}</span>
         </div>
       )}
 
-      {/* Top Sticky Editorial Utility Bar */}
-      <div className="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#D4E5DC]">
-        <div className="max-w-[1360px] mx-auto px-3 sm:px-6 md:px-8 h-14 flex items-center justify-between gap-4 text-[11px] font-sugo font-bold uppercase tracking-[0.07em]">
-          <div className="flex items-center gap-5 sm:gap-7 min-w-0">
-            <a
-              href={routeToPath('home')}
-              onClick={(e) => handleLinkClick(e, 'home')}
-              className="inline-flex items-center gap-2 text-[#0F1A16] hover:text-[#073D30] transition-colors cursor-pointer min-w-0 whitespace-nowrap"
+      {/* Minimal Editorial Header */}
+      <header
+        className={`sticky top-0 z-40 w-full transition-all duration-300 ${
+          isHomeTop
+            ? 'bg-[#001F19]/80 backdrop-blur-md border-b border-transparent'
+            : scrolled
+              ? 'bg-[#001F19]/95 backdrop-blur-md border-b border-[#A5C99A]/15 shadow-[0_12px_36px_-22px_rgba(0,0,0,0.8)]'
+              : 'bg-[#001F19] border-b border-[#A5C99A]/12'
+        }`}
+      >
+        <div
+          className={`max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4 transition-all duration-300 ${
+            scrolled ? 'h-20' : 'h-[92px]'
+          }`}
+        >
+          {/* Official Transparent THE LAST BENCH Logo */}
+          <a
+            href={routeToPath('home')}
+            onClick={(e) => {
+              e.preventDefault();
+              handleNav('home');
+            }}
+            className="group flex items-center gap-3 min-w-0 shrink-0 py-1"
+            aria-label="THE LAST BENCH home"
+          >
+            <TlbDeskLockupSvg
+              variant="dark"
+              layout="wordmark"
+              className="w-40 sm:w-52 lg:w-60 h-auto group-hover:scale-[1.03]"
+            />
+          </a>
+
+          {/* Minimal Center Navigation */}
+          <LayoutGroup id="tlb-editorial-nav">
+            <nav
+              aria-label="Primary"
+              className="hidden lg:flex items-center gap-1"
             >
-              <TlbStackedCrestSvg className="w-6 h-6 shrink-0 text-[#073D30]" />
-              <span className="truncate font-ethnocentric text-[10px] sm:text-[11px]">
-                THE LAST BENCH
-              </span>
-            </a>
+              {primaryNav.map((item) => {
+                const active = route === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={routeToPath(item.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNav(item.id);
+                    }}
+                    className={`relative px-4 py-2 text-[12px] font-heading font-medium uppercase tracking-[0.12em] whitespace-nowrap transition-colors ${
+                      active ? 'text-[#C8F34A]' : 'text-[#F5F4DC]/80 hover:text-[#FFFFFF]'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {active && (
+                      <motion.span
+                        layoutId="tlb-nav-underline"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute left-4 right-4 -bottom-0.5 h-[1.5px] bg-[#C8F34A]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </a>
+                );
+              })}
+            </nav>
+          </LayoutGroup>
 
-            <div className="hidden md:flex items-center gap-5">
-              <a
-                href={routeToPath('schools')}
-                onClick={(e) => handleLinkClick(e, 'schools')}
-                className={`whitespace-nowrap transition-colors cursor-pointer py-1 ${
-                  route === 'schools'
-                    ? 'text-[#073D30] underline decoration-2 underline-offset-4'
-                    : 'text-[#4D5E57] hover:text-[#0F1A16]'
-                }`}
-              >
-                SCHOOLS
-              </a>
-              <a
-                href={routeToPath('ambassadors')}
-                onClick={(e) => handleLinkClick(e, 'ambassadors')}
-                className={`whitespace-nowrap transition-colors cursor-pointer py-1 ${
-                  route === 'ambassadors'
-                    ? 'text-[#073D30] underline decoration-2 underline-offset-4'
-                    : 'text-[#4D5E57] hover:text-[#0F1A16]'
-                }`}
-              >
-                AMBASSADORS
-              </a>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2.5 sm:gap-4 shrink-0">
-            <a
-              href={routeToPath('track')}
-              onClick={(e) => handleLinkClick(e, 'track')}
-              className={`hidden sm:inline-block whitespace-nowrap px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                route === 'track'
-                  ? 'bg-[#D2EFE0] text-[#073D30]'
-                  : 'text-[#4D5E57] hover:text-[#0F1A16]'
-              }`}
-            >
-              TRACK ORDER
-            </a>
-
+          {/* Right Utility Controls */}
+          <div className="flex items-center gap-2 shrink-0">
             {isAdmin && (
-              <a
-                href={routeToPath('admin')}
-                rel="nofollow"
-                onClick={(e) => handleLinkClick(e, 'admin')}
-                className={`hidden md:inline-block whitespace-nowrap px-3 py-1.5 rounded-lg border transition-colors cursor-pointer ${
-                  route === 'admin'
-                    ? 'bg-[#073D30] border-[#073D30] text-[#FFFFFF]'
-                    : 'border-[#D4E5DC] bg-[#FFFFFF] text-[#0F1A16] hover:border-[#073D30] hover:text-[#073D30]'
-                }`}
-              >
-                ADMIN
-              </a>
-            )}
-
-            {user ? (
-              <div className="hidden md:inline-block">
-                <OriginDropdown
-                  align="right"
-                  ariaLabel="Open account menu"
-                  triggerLabel={
-                    <span className="inline-flex items-center gap-1.5">
-                      <User className="w-3.5 h-3.5 text-[#073D30]" aria-hidden="true" />
-                      <span>
-                        {user.displayName?.split(' ')[0] ||
-                          (ambassadorProfile ? 'AMBASSADOR' : 'ACCOUNT')}
-                      </span>
-                    </span>
-                  }
-                  triggerClassName="px-3 py-1.5 rounded-full border border-[#D4E5DC] bg-[#F2FBF6] text-[#0F1A16] hover:border-[#073D30]/40 hover:bg-[#E1F6EA] transition-colors"
-                  items={
-                    [
-                      {
-                        id: 'track',
-                        label: 'Track Orders',
-                        href: routeToPath('track'),
-                        active: route === 'track',
-                        icon: <PackageCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
-                        onSelect: () => handleNav('track'),
-                      },
-                      {
-                        id: 'ambassadors',
-                        label: 'Ambassador Portal',
-                        href: routeToPath('ambassadors'),
-                        active: route === 'ambassadors',
-                        icon: <Award className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
-                        onSelect: () => handleNav('ambassadors'),
-                      },
-                      ...(isAdmin
-                        ? [
-                            {
-                              id: 'admin',
-                              label: 'Admin Console',
-                              href: routeToPath('admin'),
-                              active: route === 'admin',
-                              icon: <Shield className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
-                              onSelect: () => handleNav('admin'),
-                            },
-                          ]
-                        : []),
-                      {
-                        id: 'signout',
-                        label: 'Sign Out',
-                        danger: true,
-                        icon: <LogOut className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />,
-                        onSelect: () => void signOutUser(),
-                      },
-                    ] satisfies OriginDropdownItem[]
-                  }
-                />
-              </div>
-            ) : (
               <button
                 type="button"
-                onClick={() => void signInWithGoogle()}
-                className="hidden md:inline-block whitespace-nowrap px-4 py-1.5 rounded-full tlb-btn-secondary text-[11px] font-sugo font-bold cursor-pointer"
+                onClick={() => handleNav('admin')}
+                className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-heading font-semibold uppercase tracking-[0.1em] text-[#C8F34A] border border-[#C8F34A]/35 rounded-full hover:bg-[#C8F34A]/12 transition-colors cursor-pointer"
               >
-                SIGN IN
+                <Shield className="w-3.5 h-3.5" aria-hidden="true" />
+                Admin
               </button>
             )}
+
+            <OriginDropdown
+              triggerLabel={user ? user.displayName?.split(' ')[0] || 'Account' : 'Account'}
+              items={accountItems}
+              triggerClassName="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-heading font-medium uppercase tracking-[0.1em] text-[#F5F4DC]/85 hover:text-[#C8F34A] transition-colors cursor-pointer"
+              align="right"
+            />
 
             {onOpenSaved && (
               <button
                 type="button"
                 onClick={onOpenSaved}
-                aria-label={`Open saved items (${savedCount})`}
-                className="relative min-w-[38px] min-h-[38px] inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full border border-[#D4E5DC] bg-[#FFFFFF] hover:bg-[#E1F6EA] hover:border-[#073D30]/40 text-[#0F1A16] transition-colors cursor-pointer shrink-0"
+                aria-label={`Saved items (${savedCount})`}
+                className="relative inline-flex items-center justify-center w-9 h-9 rounded-full text-[#F5F4DC]/85 hover:text-[#C8F34A] hover:bg-[#FFFFFF]/8 transition-colors cursor-pointer"
               >
-                <Heart
-                  className={`w-3.5 h-3.5 shrink-0 ${
-                    savedCount > 0 ? 'fill-[#073D30] text-[#073D30]' : 'text-[#073D30]'
-                  }`}
-                  aria-hidden="true"
-                />
-                <span className="hidden sm:inline font-sugo text-[11px] font-bold">
-                  SAVED{savedCount > 0 ? ` (${savedCount})` : ''}
-                </span>
+                <Heart className="w-4 h-4" aria-hidden="true" />
                 {savedCount > 0 && (
-                  <span className="sm:hidden absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#073D30] text-[#FFFFFF] font-mono text-[10px] font-bold flex items-center justify-center tabular-nums">
+                  <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#C8F34A] text-[#001F19] text-[9px] font-bold flex items-center justify-center tabular-nums">
                     {savedCount}
                   </span>
                 )}
@@ -260,382 +262,268 @@ export const Layout: React.FC<LayoutProps> = ({
             <MagneticButton
               type="button"
               onClick={onOpenCart}
-              strength={3.5}
-              labelStrength={5.5}
-              className="min-h-[38px] inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full tlb-btn-primary font-newmotor text-[11px] font-bold tracking-wider cursor-pointer whitespace-nowrap"
+              aria-label={`Shopping bag (${cartCount} items)`}
+              className="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#F5F4DC] hover:bg-[#C8F34A] text-[#001F19] text-[11px] font-heading font-bold uppercase tracking-[0.1em] transition-colors cursor-pointer"
             >
-              <ShoppingBag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span className="tabular-nums">BAG ({cartCount})</span>
+              <span className="inline-flex items-center gap-2">
+                <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="hidden sm:inline">Bag</span>
+                <span className="tabular-nums">({cartCount})</span>
+              </span>
             </MagneticButton>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content Wrapper */}
-      <div className="flex-1 flex flex-col max-w-[1360px] w-full mx-auto px-3 sm:px-6 md:px-8 pt-4 sm:pt-6 min-w-0">
-        {/* =====================================================================
-            HEADER — Preserved Giant Signature Brand Banner + Refined Navigation
-        ===================================================================== */}
-        <header className="space-y-3 sm:space-y-4">
-          {/* Preserved Giant Deep Forest Green Brand Masthead Block */}
-          <div className="bg-[#033724] text-[#FFFFFF] rounded-2xl sm:rounded-3xl min-h-[140px] sm:min-h-[210px] md:min-h-[270px] lg:min-h-[330px] px-3.5 sm:px-7 md:px-10 lg:px-12 py-6 sm:py-9 md:py-11 lg:py-12 flex items-center justify-between gap-2.5 sm:gap-5 md:gap-7">
-            <a
-              href={routeToPath('home')}
-              onClick={(e) => handleLinkClick(e, 'home')}
-              className="flex-1 min-w-0 flex items-center gap-2 sm:gap-4 md:gap-6 text-left cursor-pointer group focus-visible:outline-none"
-              aria-label="THE LAST BENCH Home"
-            >
-              <TlbBenchLogoSvg
-                preserveAspectRatio="none"
-                className="shrink-0 h-[52px] w-[68px] sm:h-[96px] sm:w-[124px] md:h-[132px] md:w-[172px] lg:h-[176px] lg:w-[228px] xl:h-[224px] xl:w-[288px] block text-[#FFFFFF] group-hover:text-[#D2EFE0] transition-colors select-none"
-              />
-              <TlbWordmarkSvg
-                preserveAspectRatio="none"
-                className="flex-1 min-w-0 w-full h-[52px] sm:h-[96px] md:h-[132px] lg:h-[176px] xl:h-[224px] block text-[#FFFFFF] group-hover:text-[#D2EFE0] transition-colors select-none"
-              />
-            </a>
 
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              aria-label="Open navigation menu"
-              className="shrink-0 w-11 h-11 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 xl:w-28 xl:h-28 rounded-full border-[3px] sm:border-[5px] border-[#FFFFFF] bg-transparent hover:bg-[#FFFFFF]/15 hover:border-[#D2EFE0] flex items-center justify-center text-[#FFFFFF] transition-all cursor-pointer"
+              aria-label="Open menu"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#A5C99A]/30 text-[#F5F4DC] hover:border-[#C8F34A] hover:text-[#C8F34A] transition-colors cursor-pointer"
             >
-              <Menu className="w-5 h-5 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12" aria-hidden="true" />
+              <Menu className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>
+        </div>
+      </header>
 
-          {/* Desktop 6-Column Clean Editorial Navigation Bar */}
-          <LayoutGroup id="tlb-desktop-nav">
-            <nav
-              className="hidden lg:grid grid-cols-6 bg-[#FFFFFF] border border-[#D4E5DC] rounded-2xl p-1.5 gap-1 shadow-[0_1px_2px_rgba(15,26,22,0.03)]"
-              aria-label="Primary Navigation"
-            >
-              {primaryNav.map((item) => {
-                const isActive = route === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={routeToPath(item.id)}
-                    onClick={(e) => handleLinkClick(e, item.id)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`relative min-h-[44px] py-2.5 px-3 rounded-xl text-center font-newmotor text-xs xl:text-[13px] font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer whitespace-nowrap flex items-center justify-center ${
-                      isActive
-                        ? 'text-[#FFFFFF]'
-                        : 'text-[#0F1A16] hover:bg-[#E1F6EA]/70 hover:text-[#073D30]'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="tlb-desktop-nav-pill"
-                        transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.78 }}
-                        className="absolute inset-0 rounded-xl bg-[#073D30] shadow-[0_3px_10px_-3px_rgba(7,61,48,0.35)]"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span className="relative z-10">{item.label}</span>
-                  </a>
-                );
-              })}
-            </nav>
-          </LayoutGroup>
+      {/* Main Content — Edge-to-Edge Editorial Bands */}
+      <main className="flex-1 w-full min-w-0 bg-[#FFFFFF]">{children}</main>
 
-          {/* Compact Mobile & Tablet Quick Navigation Bar */}
-          <LayoutGroup id="tlb-mobile-nav">
-            <nav
-              className="lg:hidden grid grid-cols-4 bg-[#FFFFFF] border border-[#D4E5DC] rounded-2xl p-1 gap-1"
-              aria-label="Mobile Quick Navigation"
-            >
-              {[
-                { id: 'shop' as AppRoute, label: 'SHOP' },
-                { id: 'collections' as AppRoute, label: 'CATALOG' },
-                { id: 'custom-order' as AppRoute, label: 'CUSTOM' },
-                { id: 'track' as AppRoute, label: 'TRACK' },
-              ].map((item) => {
-                const isActive = route === item.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={routeToPath(item.id)}
-                    onClick={(e) => handleLinkClick(e, item.id)}
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`relative min-h-[44px] py-2 px-1.5 rounded-xl text-center font-sugo text-[11px] sm:text-xs font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer truncate flex items-center justify-center ${
-                      isActive ? 'text-[#FFFFFF]' : 'text-[#0F1A16] hover:bg-[#E1F6EA]/70'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="tlb-mobile-nav-pill"
-                        transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.78 }}
-                        className="absolute inset-0 rounded-xl bg-[#073D30]"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span className="relative z-10 truncate">{item.label}</span>
-                  </a>
-                );
-              })}
-            </nav>
-          </LayoutGroup>
-        </header>
-
-        {/* Right-to-Left Slide-Over Hamburger Drawer (Velocity Drag-to-Dismiss) */}
-        <AnimatePresence>
-          {drawerOpen && (
-            <div
-              className="fixed inset-0 z-50 flex justify-end"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Site navigation drawer"
-            >
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.18 }}
-                onClick={() => setDrawerOpen(false)}
-                className="fixed inset-0 bg-[#0F1A16]/40 backdrop-blur-xs"
-              />
-
-              <motion.aside
-                initial={{ x: '100%' }}
-                animate={{ x: 0 }}
-                exit={{ x: '100%' }}
-                transition={{ type: 'spring', damping: 32, stiffness: 340 }}
-                drag="x"
-                dragDirectionLock
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={{ left: 0.04, right: 0.45 }}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x > 85 || info.velocity.x > 420) {
-                    setDrawerOpen(false);
-                  }
-                }}
-                className="relative z-10 w-80 max-w-[88vw] h-[100dvh] bg-[#FFFFFF] border-l border-[#D4E5DC] rounded-l-3xl shadow-2xl flex flex-col justify-between overflow-hidden touch-pan-y"
-              >
-                <div className="overflow-y-auto flex-1">
-                  <div className="flex items-center justify-between px-5 sm:px-6 py-4 bg-[#073D30] text-[#FFFFFF]">
-                    <TlbDeskLockupSvg className="w-32 sm:w-36 h-auto text-[#FFFFFF]" />
-                    <button
-                      type="button"
-                      onClick={() => setDrawerOpen(false)}
-                      aria-label="Close navigation menu"
-                      className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#FFFFFF]/10 transition-colors cursor-pointer"
-                    >
-                      <X className="w-5 h-5" />
-                    </button>
-                  </div>
-
-                  <nav className="p-4 space-y-1" aria-label="Full Site Navigation">
-                    {allNav.map((item) => (
-                      <a
-                        key={item.id}
-                        href={routeToPath(item.id)}
-                        rel={item.id === 'admin' ? 'nofollow' : undefined}
-                        onClick={(e) => handleLinkClick(e, item.id)}
-                        className={`w-full min-h-[44px] text-left px-4 py-2.5 rounded-xl font-sugo text-sm sm:text-base font-bold uppercase tracking-[0.05em] transition-colors cursor-pointer flex items-center ${
-                          route === item.id
-                            ? 'bg-[#E1F6EA] text-[#073D30] border border-[#D2EFE0]'
-                            : 'text-[#0F1A16] hover:bg-[#F2FBF6]'
-                        }`}
-                      >
-                        {item.label}
-                      </a>
-                    ))}
-                    {onOpenSaved && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setDrawerOpen(false);
-                          onOpenSaved();
-                        }}
-                        className="w-full min-h-[44px] text-left px-4 py-2.5 rounded-xl font-sugo text-sm sm:text-base font-bold uppercase tracking-[0.05em] transition-colors cursor-pointer flex items-center justify-between text-[#0F1A16] hover:bg-[#F2FBF6]"
-                      >
-                        <span className="inline-flex items-center gap-2.5">
-                          <Heart
-                            className={`w-4 h-4 ${
-                              savedCount > 0 ? 'fill-[#073D30] text-[#073D30]' : 'text-[#073D30]'
-                            }`}
-                            aria-hidden="true"
-                          />
-                          SAVED ITEMS
-                        </span>
-                        <span className="font-mono text-xs text-[#073D30] tabular-nums">
-                          {savedCount}
-                        </span>
-                      </button>
-                    )}
-                  </nav>
-                </div>
-
-                <div className="p-4 sm:p-5 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[#D4E5DC] space-y-2.5 bg-[#F2FBF6]">
-                  <a
-                    href={routeToPath('custom-order')}
-                    onClick={(e) => handleLinkClick(e, 'custom-order')}
-                    className="w-full min-h-[44px] py-3 px-5 rounded-full tlb-btn-primary font-newmotor text-xs font-bold uppercase tracking-[0.08em] cursor-pointer flex items-center justify-center"
-                  >
-                    START YOUR CUSTOM ORDER →
-                  </a>
-                  {user ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        void signOutUser();
-                        setDrawerOpen(false);
-                      }}
-                      className="w-full min-h-[44px] py-3 px-5 rounded-full tlb-btn-secondary text-xs font-sugo font-bold uppercase tracking-[0.08em] cursor-pointer"
-                    >
-                      SIGN OUT ({user.displayName?.split(' ')[0] || 'USER'})
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        void signInWithGoogle();
-                        setDrawerOpen(false);
-                      }}
-                      className="w-full min-h-[44px] py-3 px-5 rounded-full tlb-btn-secondary text-xs font-sugo font-bold uppercase tracking-[0.08em] cursor-pointer"
-                    >
-                      SIGN IN WITH GOOGLE
-                    </button>
-                  )}
-                </div>
-              </motion.aside>
-            </div>
-          )}
-        </AnimatePresence>
-
-        {/* Main Editorial Content */}
-        <main className="flex-1 w-full min-w-0">{children}</main>
-      </div>
-
-      {/* Full-Width Refined Editorial Footer */}
-      <footer className="mt-16 sm:mt-24 w-full bg-[#073D30] text-[#FFFFFF] border-t border-[#063227]">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 md:px-10 pt-12 sm:pt-16 pb-10 space-y-10">
-          <div className="grid grid-cols-2 md:grid-cols-12 gap-8 lg:gap-10">
-            <div className="col-span-2 md:col-span-5 space-y-4">
+      {/* Premium Editorial Footer — Midnight / Dark Evergreen */}
+      <footer className="w-full bg-[#001F19] text-[#F5F4DC] border-t border-[#A5C99A]/15">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-16 pb-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-[#A5C99A]/15">
+            {/* Brand Column */}
+            <div className="md:col-span-5 space-y-5">
               <a
                 href={routeToPath('home')}
-                onClick={(e) => handleLinkClick(e, 'home')}
-                aria-label="THE LAST BENCH Home"
-                className="block text-left cursor-pointer group w-fit"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleNav('home');
+                }}
+                className="inline-flex items-center gap-5 group"
               >
-                <TlbDeskLockupSvg className="w-44 sm:w-52 h-auto text-[#FFFFFF] group-hover:text-[#D2EFE0] transition-colors" />
+                <TlbDeskLockupSvg
+                  variant="dark"
+                  className="w-28 sm:w-36 h-auto group-hover:scale-[1.03]"
+                />
+                <div className="border-l border-[#A5C99A]/20 pl-5 hidden sm:block">
+                  <p className="font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C8F34A]">
+                    Made for Every Memory
+                  </p>
+                  <p className="font-editorial-italic text-lg text-[#F5F4DC]/85 mt-1">
+                    Dhaka, Bangladesh
+                  </p>
+                </div>
               </a>
-              <p className="font-ethnocentric text-[11px] uppercase tracking-[0.12em] text-[#D2EFE0]">
-                MADE FOR EVERY MEMORY.
+              <p className="text-sm text-[#A5C99A] leading-relaxed max-w-sm">
+                A student lifestyle and custom merchandise house turning school friendships,
+                batch identities, and campus stories into wearable keepsakes across Bangladesh.
               </p>
-              <p className="text-sm text-[#FFFFFF]/80 leading-relaxed max-w-sm">
-                Student lifestyle apparel and custom institutional merchandise crafted in Bangladesh
-                for schools, colleges, universities, medical and engineering institutions, clubs,
-                and campus crews.
-              </p>
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <div className="flex items-center gap-4 pt-1">
                 <a
                   href={OFFICIAL_SOCIAL_LINKS.facebook}
                   target="_blank"
-                  rel="me noopener noreferrer"
-                  aria-label="THE LAST BENCH on Facebook"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#D2EFE0]/30 hover:border-[#FFFFFF] hover:bg-[#FFFFFF]/10 text-[#FFFFFF] font-sugo text-xs font-bold uppercase tracking-[0.06em] transition-colors"
+                  rel="noopener noreferrer"
+                  className="text-[11px] font-heading font-semibold uppercase tracking-[0.14em] text-[#F5F4DC] hover:text-[#C8F34A] underline underline-offset-4 transition-colors"
                 >
-                  <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.5l.5-3H13v-1.5c0-.28.22-.5.5-.5Z" />
-                  </svg>
-                  <span>Facebook</span>
+                  Facebook
                 </a>
                 <a
                   href={OFFICIAL_SOCIAL_LINKS.instagram}
                   target="_blank"
-                  rel="me noopener noreferrer"
-                  aria-label="THE LAST BENCH on Instagram"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#D2EFE0]/30 hover:border-[#FFFFFF] hover:bg-[#FFFFFF]/10 text-[#FFFFFF] font-sugo text-xs font-bold uppercase tracking-[0.06em] transition-colors"
+                  rel="noopener noreferrer"
+                  className="text-[11px] font-heading font-semibold uppercase tracking-[0.14em] text-[#F5F4DC] hover:text-[#C8F34A] underline underline-offset-4 transition-colors"
                 >
-                  <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z" />
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                  </svg>
-                  <span>Instagram</span>
+                  Instagram
                 </a>
               </div>
             </div>
 
-            <div className="col-span-1 md:col-span-2 space-y-3">
-              <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.08em] text-[#D2EFE0]">
-                Navigation
+            {/* Explore */}
+            <div className="md:col-span-2 space-y-4">
+              <h3 className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C8F34A]">
+                Explore
               </h3>
-              <div className="space-y-1.5">
-                {[
-                  { id: 'about' as AppRoute, label: 'About' },
-                  { id: 'shop' as AppRoute, label: 'Shop' },
-                  { id: 'collections' as AppRoute, label: 'Collections' },
-                  { id: 'custom-order' as AppRoute, label: 'Custom Orders' },
-                ].map((link) => (
-                  <a
-                    key={link.id}
-                    href={routeToPath(link.id)}
-                    onClick={(e) => handleLinkClick(e, link.id)}
-                    className="block py-1 font-sugo text-sm tracking-[0.03em] text-[#FFFFFF]/85 hover:text-[#FFFFFF] transition-colors cursor-pointer text-left"
-                  >
-                    {link.label}
-                  </a>
+              <ul className="space-y-2.5 text-sm text-[#F5F4DC]/80">
+                {(
+                  [
+                    ['shop', 'Collection'],
+                    ['collections', 'Editions'],
+                    ['custom-order', 'Custom Batch'],
+                    ['schools', 'School Network'],
+                  ] as [AppRoute, string][]
+                ).map(([id, label]) => (
+                  <li key={id}>
+                    <a
+                      href={routeToPath(id)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNav(id);
+                      }}
+                      className="hover:text-[#C8F34A] transition-colors"
+                    >
+                      {label}
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            <div className="col-span-1 md:col-span-2 space-y-3">
-              <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.08em] text-[#D2EFE0]">
-                Network
+            {/* Community */}
+            <div className="md:col-span-2 space-y-4">
+              <h3 className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C8F34A]">
+                Community
               </h3>
-              <div className="space-y-1.5">
-                {[
-                  { id: 'schools' as AppRoute, label: 'School Network' },
-                  { id: 'ambassadors' as AppRoute, label: 'Ambassadors' },
-                  { id: 'track' as AppRoute, label: 'Track Order' },
-                  { id: 'contact' as AppRoute, label: 'Contact' },
-                ].map((link) => (
-                  <a
-                    key={link.id}
-                    href={routeToPath(link.id)}
-                    onClick={(e) => handleLinkClick(e, link.id)}
-                    className="block py-1 font-sugo text-sm tracking-[0.03em] text-[#FFFFFF]/85 hover:text-[#FFFFFF] transition-colors cursor-pointer text-left"
-                  >
-                    {link.label}
-                  </a>
+              <ul className="space-y-2.5 text-sm text-[#F5F4DC]/80">
+                {(
+                  [
+                    ['ambassadors', 'Ambassadors'],
+                    ['track', 'Track Order'],
+                    ['about', 'About & FAQ'],
+                    ['contact', 'Contact'],
+                  ] as [AppRoute, string][]
+                ).map(([id, label]) => (
+                  <li key={id}>
+                    <a
+                      href={routeToPath(id)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNav(id);
+                      }}
+                      className="hover:text-[#C8F34A] transition-colors"
+                    >
+                      {label}
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
 
-            <div className="col-span-2 md:col-span-3 space-y-3 text-sm">
-              <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.08em] text-[#D2EFE0]">
-                Studio Desk
+            {/* Contact / Start CTA */}
+            <div className="md:col-span-3 space-y-4">
+              <h3 className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C8F34A]">
+                Start a Batch
               </h3>
-              <div className="space-y-1 text-[#FFFFFF]/85">
-                <p className="break-all">{settings.contactEmail}</p>
-                {settings.whatsappNumber && (
-                  <p className="font-mono text-xs">{settings.whatsappNumber}</p>
+              <div className="space-y-1.5 text-sm text-[#A5C99A]">
+                <p>Dhaka, Bangladesh</p>
+                {settings.contactEmail && (
+                  <p className="text-[#F5F4DC]">{settings.contactEmail}</p>
                 )}
-                <p className="text-xs text-[#D2EFE0]/85">Dhaka, Bangladesh</p>
+                {settings.whatsappNumber && (
+                  <p className="tabular-nums text-[#F5F4DC]">
+                    WhatsApp: {settings.whatsappNumber}
+                  </p>
+                )}
               </div>
-              <a
-                href={routeToPath('custom-order')}
-                onClick={(e) => handleLinkClick(e, 'custom-order')}
-                className="mt-2 w-full min-h-[44px] py-3 px-5 rounded-full bg-[#FFFFFF] hover:bg-[#E1F6EA] text-[#073D30] font-newmotor text-xs font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer flex items-center justify-center"
+              <button
+                type="button"
+                onClick={() => handleNav('custom-order')}
+                className="inline-flex items-center gap-2 px-5 py-2.5 tlb-btn-primary text-[11px] rounded-[4px] cursor-pointer"
               >
-                START YOUR CUSTOM ORDER →
-              </a>
+                Request Batch Quote
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
             </div>
           </div>
 
-          <div className="pt-6 border-t border-[#FFFFFF]/15 flex flex-col sm:flex-row items-center justify-between gap-3 font-ethnocentric text-[10px] uppercase tracking-[0.1em] text-[#D2EFE0]/85 text-center sm:text-left">
-            <div className="inline-flex items-center gap-2.5">
-              <TlbStackedCrestSvg className="w-6 h-6 shrink-0 text-[#D2EFE0]" />
-              <span>© {new Date().getFullYear()} THE LAST BENCH (TLB). ALL RIGHTS RESERVED.</span>
-            </div>
-            <span>MADE FOR EVERY MEMORY</span>
+          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#A5C99A]">
+            <p>© {new Date().getFullYear()} THE LAST BENCH. All rights reserved.</p>
+            <p className="font-editorial-italic text-sm text-[#F5F4DC]/75">
+              School ends. The memories don&rsquo;t.
+            </p>
           </div>
         </div>
       </footer>
+
+      {/* Mobile Editorial Navigation Drawer */}
+      <AnimatePresence>
+        {drawerOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setDrawerOpen(false);
+            }}
+            className="fixed inset-0 z-50 bg-[#001F19]/80 backdrop-blur-sm flex justify-end"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+          >
+            <motion.aside
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', stiffness: 360, damping: 34 }}
+              className="w-full max-w-xs h-full bg-[#022C23] border-l border-[#A5C99A]/20 text-[#F5F4DC] flex flex-col p-6"
+            >
+              <div className="flex items-center justify-between pb-6 border-b border-[#A5C99A]/15">
+                <TlbDeskLockupSvg variant="dark" className="w-24 h-auto" />
+                <button
+                  type="button"
+                  onClick={() => setDrawerOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="w-9 h-9 rounded-full border border-[#A5C99A]/30 flex items-center justify-center hover:border-[#C8F34A] hover:text-[#C8F34A] transition-colors cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <nav className="flex-1 overflow-y-auto py-6 space-y-1">
+                {allNav.map((item) => {
+                  const active = route === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => handleNav(item.id)}
+                      className={`w-full flex items-center justify-between py-3 px-2 border-b border-[#A5C99A]/10 text-left transition-colors cursor-pointer ${
+                        active ? 'text-[#C8F34A]' : 'text-[#F5F4DC] hover:text-[#C8F34A]'
+                      }`}
+                    >
+                      <span className="font-serif text-xl">{item.label}</span>
+                      <ArrowRight className="w-4 h-4 opacity-60" aria-hidden="true" />
+                    </button>
+                  );
+                })}
+              </nav>
+
+              <div className="pt-5 border-t border-[#A5C99A]/15 space-y-3">
+                <button
+                  type="button"
+                  onClick={() => handleNav('custom-order')}
+                  className="w-full py-3 tlb-btn-primary text-xs rounded-[4px] cursor-pointer"
+                >
+                  Start Your Batch Collection
+                </button>
+                {user ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void signOutUser();
+                      setDrawerOpen(false);
+                    }}
+                    className="w-full py-2.5 text-xs font-heading uppercase tracking-[0.12em] text-[#A5C99A] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                  >
+                    Sign Out ({user.displayName?.split(' ')[0] || 'Account'})
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void signInWithGoogle();
+                      setDrawerOpen(false);
+                    }}
+                    className="w-full py-2.5 text-xs font-heading uppercase tracking-[0.12em] text-[#F5F4DC] border border-[#A5C99A]/30 rounded-[4px] hover:border-[#C8F34A] transition-colors cursor-pointer"
+                  >
+                    Sign In with Google
+                  </button>
+                )}
+              </div>
+            </motion.aside>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

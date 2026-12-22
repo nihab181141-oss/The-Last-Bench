@@ -55,9 +55,9 @@ export const SquashToggle: React.FC<SquashToggleProps> = ({
       aria-label={label}
       disabled={disabled}
       onClick={handleToggle}
-      className={`group relative inline-flex items-center shrink-0 rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#073D30]/40 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+      className={`group relative inline-flex items-center shrink-0 rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8F34A]/60 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
         dims.track
-      } ${checked ? 'bg-[#073D30]' : 'bg-[#D4E5DC] hover:bg-[#BFE0CE]'} ${className}`}
+      } ${checked ? 'bg-[#C8F34A]' : 'bg-[#D9DFCE] hover:bg-[#B2CA9E]'} ${className}`}
     >
       <motion.span
         key={pulseKey}
@@ -80,7 +80,9 @@ export const SquashToggle: React.FC<SquashToggleProps> = ({
           scaleX: { duration: 0.28, times: [0, 0.35, 0.72, 1], ease: 'easeOut' },
           scaleY: { duration: 0.28, times: [0, 0.35, 0.72, 1], ease: 'easeOut' },
         }}
-        className={`block rounded-full bg-[#FFFFFF] shadow-[0_1px_3px_rgba(7,61,48,0.28)] ${dims.knob}`}
+        className={`block rounded-full shadow-[0_1px_3px_rgba(0,31,25,0.3)] ${
+          checked ? 'bg-[#001F19]' : 'bg-[#FFFFFF]'
+        } ${dims.knob}`}
       />
     </button>
   );
@@ -157,9 +159,9 @@ export const HoldToConfirmButton: React.FC<HoldToConfirmButtonProps> = ({
   const baseStyles =
     variant === 'danger'
       ? 'border border-red-200 bg-[#FFFFFF] text-red-700 hover:border-red-300'
-      : 'border border-[#D4E5DC] bg-[#FFFFFF] text-[#073D30] hover:border-[#073D30]/40';
+      : 'border border-[#D9DFCE] bg-[#FFFFFF] text-[#001F19] hover:border-[#001F19]/50';
 
-  const fillStyles = variant === 'danger' ? 'bg-red-600/15' : 'bg-[#073D30]/15';
+  const fillStyles = variant === 'danger' ? 'bg-red-600/15' : 'bg-[#C8F34A]/45';
 
   return (
     <button
@@ -385,7 +387,7 @@ export const CatalogSkeletonGrid: React.FC<{ count?: number }> = ({ count = 3 })
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" aria-busy="true">
       {Array.from({ length: count }).map((_, idx) => (
         <div key={idx} className="tlb-card p-5 space-y-4">
-          <div className="aspect-[4/3] rounded-2xl tlb-shimmer-bar border border-[#D4E5DC]" />
+          <div className="aspect-[4/3] rounded-2xl tlb-shimmer-bar border border-[#D9DFCE]" />
           <div className="space-y-2.5 pt-1">
             <div className="flex justify-between gap-3">
               <div className="h-3 w-28 rounded-full tlb-shimmer-bar" />
@@ -398,7 +400,7 @@ export const CatalogSkeletonGrid: React.FC<{ count?: number }> = ({ count = 3 })
             <div className="h-3 w-full rounded-full tlb-shimmer-bar" />
             <div className="h-3 w-3/4 rounded-full tlb-shimmer-bar" />
           </div>
-          <div className="pt-4 border-t border-[#D4E5DC] flex items-center justify-between">
+          <div className="pt-4 border-t border-[#D9DFCE] flex items-center justify-between">
             <div className="h-3.5 w-20 rounded-full tlb-shimmer-bar" />
             <div className="h-9 w-36 rounded-full tlb-shimmer-bar" />
           </div>
@@ -409,7 +411,7 @@ export const CatalogSkeletonGrid: React.FC<{ count?: number }> = ({ count = 3 })
 };
 
 export const DirectorySkeletonList: React.FC<{ rows?: number }> = ({ rows = 4 }) => (
-  <div className="tlb-card divide-y divide-[#D4E5DC] overflow-hidden" aria-busy="true">
+  <div className="tlb-card divide-y divide-[#D9DFCE] overflow-hidden" aria-busy="true">
     {Array.from({ length: rows }).map((_, idx) => (
       <div
         key={idx}
@@ -490,8 +492,8 @@ export const ProgressSubmitButton: React.FC<ProgressSubmitButtonProps> = ({
               />
               <span>{loadingLabel}</span>
             </span>
-            <span className="w-24 h-[2px] rounded-full bg-[#FFFFFF]/25 tlb-progress-track block">
-              <span className="block h-full w-1/2 rounded-full bg-[#D2EFE0] tlb-progress-runner" />
+            <span className="w-24 h-[2px] rounded-full bg-current/25 tlb-progress-track block">
+              <span className="block h-full w-1/2 rounded-full bg-current tlb-progress-runner" />
             </span>
           </motion.span>
         ) : (
@@ -598,7 +600,7 @@ export const OriginDropdown: React.FC<OriginDropdownProps> = ({
             exit={{ opacity: 0, scale: 0.92, y: -4 }}
             transition={{ type: 'spring', stiffness: 460, damping: 30, mass: 0.7 }}
             style={{ transformOrigin: originStyle }}
-            className={`absolute ${alignPosition} mt-2 z-50 rounded-2xl bg-[#FFFFFF] border border-[#D4E5DC] shadow-[0_14px_34px_-10px_rgba(7,61,48,0.22)] p-1.5 space-y-0.5 ${menuClassName}`}
+            className={`absolute ${alignPosition} mt-2 z-50 rounded-2xl bg-[#063D30] border border-[#C8F34A]/25 shadow-[0_18px_40px_-10px_rgba(0,31,25,0.55)] p-1.5 space-y-0.5 ${menuClassName}`}
           >
             {items.map((item) =>
               item.href ? (
@@ -612,12 +614,12 @@ export const OriginDropdown: React.FC<OriginDropdownProps> = ({
                     setOpen(false);
                     item.onSelect();
                   }}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-sugo font-bold uppercase tracking-[0.05em] transition-colors cursor-pointer text-left ${
+                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-sugo font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer text-left ${
                     item.active
-                      ? 'bg-[#073D30] text-[#FFFFFF]'
+                      ? 'bg-[#C8F34A] text-[#001F19]'
                       : item.danger
-                        ? 'text-red-700 hover:bg-red-50'
-                        : 'text-[#0F1A16] hover:bg-[#E1F6EA] hover:text-[#073D30]'
+                        ? 'text-red-300 hover:bg-red-500/15'
+                        : 'text-[#F5F4DC] hover:bg-[#001F19] hover:text-[#C8F34A]'
                   }`}
                 >
                   {item.icon}
@@ -632,12 +634,12 @@ export const OriginDropdown: React.FC<OriginDropdownProps> = ({
                     setOpen(false);
                     item.onSelect();
                   }}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-sugo font-bold uppercase tracking-[0.05em] transition-colors cursor-pointer text-left ${
+                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-sugo font-bold uppercase tracking-[0.06em] transition-colors cursor-pointer text-left ${
                     item.active
-                      ? 'bg-[#073D30] text-[#FFFFFF]'
+                      ? 'bg-[#C8F34A] text-[#001F19]'
                       : item.danger
-                        ? 'text-red-700 hover:bg-red-50'
-                        : 'text-[#0F1A16] hover:bg-[#E1F6EA] hover:text-[#073D30]'
+                        ? 'text-red-300 hover:bg-red-500/15'
+                        : 'text-[#F5F4DC] hover:bg-[#001F19] hover:text-[#C8F34A]'
                   }`}
                 >
                   {item.icon}
@@ -693,8 +695,8 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
       className={`relative flex items-center h-[44px] rounded-full bg-[#FFFFFF] border transition-colors ${
         expanded
-          ? 'w-full sm:w-64 lg:w-72 border-[#073D30]/55 shadow-[0_2px_10px_-4px_rgba(7,61,48,0.18)]'
-          : 'w-full sm:w-[44px] border-[#D4E5DC] hover:border-[#073D30]'
+          ? 'w-full sm:w-64 lg:w-72 border-[#001F19] shadow-[0_2px_10px_-4px_rgba(0,31,25,0.2)]'
+          : 'w-full sm:w-[44px] border-[#D9DFCE] hover:border-[#001F19]'
       }`}
     >
       <motion.button
@@ -703,8 +705,8 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
         onClick={handleOpen}
         aria-label={expanded ? undefined : ariaLabel}
         aria-expanded={expanded}
-        className={`h-[42px] w-[42px] shrink-0 flex items-center justify-center rounded-full text-[#4D5E57] hover:text-[#073D30] cursor-pointer ${
-          expanded ? 'pointer-events-none text-[#073D30]' : ''
+        className={`h-[42px] w-[42px] shrink-0 flex items-center justify-center rounded-full text-[#43544B] hover:text-[#001F19] cursor-pointer ${
+          expanded ? 'pointer-events-none text-[#001F19]' : ''
         }`}
       >
         <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -729,7 +731,7 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
           }
         }}
         onChange={(e) => onChange(e.target.value)}
-        className={`bg-transparent text-sm text-[#0F1A16] placeholder:text-[#4D5E57]/75 focus:outline-none transition-opacity duration-150 ${
+        className={`bg-transparent text-sm text-[#001F19] placeholder:text-[#43544B]/75 focus:outline-none transition-opacity duration-150 ${
           expanded ? 'flex-1 min-w-0 pr-3 opacity-100' : 'w-full sm:w-0 sm:opacity-0 sm:pointer-events-none pr-3 sm:pr-0'
         }`}
       />
@@ -748,7 +750,7 @@ export const ExpandableSearch: React.FC<ExpandableSearchProps> = ({
               inputRef.current?.focus();
             }}
             aria-label="Clear search query"
-            className="mr-1.5 w-7 h-7 rounded-full flex items-center justify-center text-[#4D5E57] hover:bg-[#E1F6EA] hover:text-[#073D30] cursor-pointer shrink-0"
+            className="mr-1.5 w-7 h-7 rounded-full flex items-center justify-center text-[#43544B] hover:bg-[#F5F4DC] hover:text-[#063D30] cursor-pointer shrink-0"
           >
             <X className="w-3.5 h-3.5" aria-hidden="true" />
           </motion.button>
@@ -785,7 +787,7 @@ export const LiquidHeartButton: React.FC<LiquidHeartButtonProps> = ({
       aria-label={label}
       onClick={onToggle}
       whileTap={prefersReduced ? undefined : { scale: 0.88 }}
-      className={`relative w-9 h-9 rounded-full bg-[#FFFFFF]/92 backdrop-blur-xs border border-[#D4E5DC] hover:border-[#073D30] shadow-xs flex items-center justify-center cursor-pointer transition-colors ${className}`}
+      className={`relative w-9 h-9 rounded-full bg-[#FFFFFF]/92 backdrop-blur-xs border border-[#D9DFCE] hover:border-[#001F19] shadow-xs flex items-center justify-center cursor-pointer transition-colors ${className}`}
     >
       <svg viewBox="0 0 24 24" className="w-4.5 h-4.5 overflow-visible" aria-hidden="true">
         <defs>
@@ -802,7 +804,7 @@ export const LiquidHeartButton: React.FC<LiquidHeartButtonProps> = ({
           >
             <path
               d="M0 4 Q 6 0, 12 4 T 24 4 T 36 4 T 48 4 L 48 28 L 0 28 Z"
-              fill="#073D30"
+              fill="#001F19"
               className="tlb-liquid-wave"
             />
           </motion.g>
@@ -811,7 +813,7 @@ export const LiquidHeartButton: React.FC<LiquidHeartButtonProps> = ({
         <path
           d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
           fill="none"
-          stroke={saved ? '#073D30' : '#4D5E57'}
+          stroke={saved ? '#001F19' : '#43544B'}
           strokeWidth="1.9"
           strokeLinejoin="round"
         />
@@ -836,7 +838,7 @@ export const LiquidFillBar: React.FC<LiquidFillBarProps> = ({
   return (
     <div
       className={`relative h-2.5 w-full rounded-full overflow-hidden border ${
-        inverted ? 'bg-[#FFFFFF]/15 border-[#FFFFFF]/25' : 'bg-[#FFFFFF] border-[#D4E5DC]'
+        inverted ? 'bg-[#FFFFFF]/15 border-[#C8F34A]/25' : 'bg-[#F5F4DC] border-[#D9DFCE]'
       } ${className}`}
       role="progressbar"
       aria-valuenow={Math.round(clamped)}
@@ -848,7 +850,7 @@ export const LiquidFillBar: React.FC<LiquidFillBarProps> = ({
         animate={{ width: `${clamped}%` }}
         transition={{ type: 'spring', stiffness: 220, damping: 28 }}
         className={`relative h-full rounded-full overflow-hidden ${
-          inverted ? 'bg-[#D2EFE0]' : 'bg-[#073D30]'
+          inverted ? 'bg-[#C8F34A]' : 'bg-[#001F19]'
         }`}
       >
         <div

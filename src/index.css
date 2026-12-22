@@ -1,43 +1,69 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: 'Oswald', sans-serif;
-  --font-heading: 'Barlow Condensed', sans-serif;
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
-  --font-mono: 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-serif-accent: 'Cormorant Garamond', Georgia, serif;
+  --font-serif-display: 'DM Serif Display', Georgia, serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-heading: 'DM Sans', 'Inter', sans-serif;
+  --font-sans: 'Inter', 'DM Sans', sans-serif;
+  --font-mono: 'Inter', 'DM Sans', sans-serif;
+
+  --color-forest: #063D30;
+  --color-evergreen: #022C23;
+  --color-midnight: #001F19;
+  --color-lime: #C8F34A;
+  --color-lime-hover: #D4F86A;
+  --color-leaf: #39B96B;
+  --color-sage: #A5C99A;
+  --color-ivory: #F5F4DC;
+  --color-ivory-soft: #FAF9EC;
+  --color-charcoal: #202823;
 }
 
 @layer base {
   :root {
-    --tlb-bg-primary: #F2FBF6;
-    --tlb-bg-secondary: #E1F6EA;
-    --tlb-green: #073D30;
-    --tlb-green-hover: #0B5241;
-    --tlb-text-primary: #0F1A16;
-    --tlb-text-secondary: #4D5E57;
-    --tlb-soft-green: #D2EFE0;
+    --tlb-bg-midnight: #001F19;
+    --tlb-bg-evergreen: #022C23;
+    --tlb-bg-forest: #063D30;
+    --tlb-bg-primary: #FFFFFF;
+    --tlb-bg-ivory: #F5F4DC;
+    --tlb-bg-ivory-soft: #FAF9EC;
+    --tlb-bg-sage: #A5C99A;
+    --tlb-lime: #C8F34A;
+    --tlb-lime-hover: #D4F86A;
+    --tlb-leaf: #39B96B;
+    --tlb-text-primary: #202823;
+    --tlb-text-forest: #063D30;
+    --tlb-text-secondary: #43544B;
+    --tlb-text-on-dark: #F5F4DC;
+    --tlb-text-muted-dark: #A5C99A;
+    --tlb-border: #D9DFCE;
+    --tlb-border-dark: rgba(200, 243, 74, 0.2);
     --tlb-card: #FFFFFF;
-    --tlb-border: #D4E5DC;
     --tlb-white: #FFFFFF;
 
-    --font-oswald: 'Oswald', sans-serif;
-    --font-barlow: 'Barlow Condensed', sans-serif;
-    --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+    --font-playfair: 'Playfair Display', Georgia, serif;
+    --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+    --font-dm-serif: 'DM Serif Display', Georgia, serif;
+    --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-dm-sans: 'DM Sans', 'Inter', sans-serif;
 
-    --font-bauhaus: var(--font-oswald);
-    --font-atomic: var(--font-oswald);
-    --font-newmotor: var(--font-barlow);
-    --font-ethnocentric: var(--font-barlow);
-    --font-sugo: var(--font-barlow);
-    --font-display: var(--font-oswald);
-    --font-heading: var(--font-barlow);
-    --font-sans: var(--font-jakarta);
-    --font-mono: var(--font-jakarta);
+    /* Map all legacy font tokens cleanly to the new Editorial System */
+    --font-bauhaus: var(--font-playfair);
+    --font-atomic: var(--font-playfair);
+    --font-newmotor: var(--font-dm-sans);
+    --font-ethnocentric: var(--font-dm-sans);
+    --font-sugo: var(--font-dm-sans);
+    --font-display: var(--font-playfair);
+    --font-heading: var(--font-dm-sans);
+    --font-sans: var(--font-inter);
+    --font-mono: var(--font-inter);
   }
 
   html {
-    font-family: var(--font-jakarta);
-    background-color: var(--tlb-bg-primary);
+    font-family: var(--font-inter);
+    background-color: var(--tlb-bg-midnight);
     color: var(--tlb-text-primary);
     scroll-behavior: smooth;
     overflow-x: clip;
@@ -45,133 +71,214 @@
 
   body {
     overflow-x: clip;
-    font-family: var(--font-jakarta);
-    font-weight: 500;
-    background-color: var(--tlb-bg-primary);
+    font-family: var(--font-inter);
+    font-weight: 400;
+    background-color: var(--tlb-bg-midnight);
     color: var(--tlb-text-primary);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
 
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  /* Editorial Serif Typography */
+  .font-editorial,
+  .font-serif-editorial {
+    font-family: var(--font-playfair);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .font-editorial-italic {
+    font-family: var(--font-cormorant);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
   .font-masthead,
-  .font-display {
-    font-family: var(--font-oswald);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-
-  .font-heading {
-    font-family: var(--font-barlow);
-    font-weight: 700;
-    letter-spacing: 0.03em;
-  }
-
-  .font-bauhaus {
-    font-family: var(--font-oswald);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-
+  .font-display,
+  .font-bauhaus,
   .font-atomic {
-    font-family: var(--font-oswald);
-    font-weight: 700;
-    letter-spacing: 0em;
+    font-family: var(--font-playfair);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-transform: none;
   }
 
-  .font-newmotor {
-    font-family: var(--font-barlow);
-    font-weight: 700;
-    letter-spacing: 0.05em;
+  .font-heading,
+  .font-newmotor,
+  .font-sugo {
+    font-family: var(--font-dm-sans);
+    font-weight: 600;
+    letter-spacing: 0.04em;
   }
 
   .font-ethnocentric {
-    font-family: var(--font-barlow);
-    font-weight: 700;
-    letter-spacing: 0.09em;
-  }
-
-  .font-sugo {
-    font-family: var(--font-barlow);
-    font-weight: 700;
-    letter-spacing: 0.03em;
+    font-family: var(--font-dm-sans);
+    font-weight: 600;
+    letter-spacing: 0.14em;
   }
 
   .font-mono,
   .tabular-nums {
-    font-family: var(--font-jakarta);
+    font-family: var(--font-inter);
     font-variant-numeric: tabular-nums;
   }
 }
 
 /* ============================================================================
-   THE LAST BENCH — Editorial Design System Surfaces & Controls
-============================================================================ */
+   THE LAST BENCH — Editorial Lifestyle & Merchandise Design System
+   Deep Forest #063D30 · Evergreen #022C23 · Midnight #001F19
+   Fresh Lime #C8F34A · Leaf #39B96B · Soft Sage #A5C99A · Warm Ivory #F5F4DC
+   ============================================================================ */
 
 .tlb-card {
   background-color: var(--tlb-card);
   border: 1px solid var(--tlb-border);
-  border-radius: 20px;
-  box-shadow: 0 1px 2px rgba(21, 23, 19, 0.03);
+  border-radius: 16px;
+  box-shadow: 0 2px 10px -4px rgba(0, 31, 25, 0.06);
   transition:
-    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms ease,
-    box-shadow 180ms ease;
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 240ms ease;
 }
 
 .tlb-card-hover:hover {
-  transform: translateY(-2px);
-  border-color: #9FD1B8;
-  box-shadow: 0 8px 24px -10px rgba(7, 61, 48, 0.14);
+  transform: translateY(-3px);
+  border-color: #A5C99A;
+  box-shadow: 0 18px 34px -16px rgba(0, 31, 25, 0.2);
+}
+
+.tlb-surface-ivory {
+  background-color: var(--tlb-bg-ivory);
+  color: var(--tlb-text-forest);
 }
 
 .tlb-surface-mint {
-  background-color: var(--tlb-bg-secondary);
+  background-color: var(--tlb-bg-ivory);
   border: 1px solid var(--tlb-border);
-  border-radius: 20px;
+  border-radius: 16px;
+}
+
+.tlb-surface-dark {
+  background-color: var(--tlb-bg-midnight);
+  color: var(--tlb-text-on-dark);
+}
+
+.tlb-surface-evergreen {
+  background-color: var(--tlb-bg-evergreen);
+  color: var(--tlb-text-on-dark);
+}
+
+.tlb-surface-forest {
+  background-color: var(--tlb-bg-forest);
+  color: var(--tlb-text-on-dark);
+}
+
+.tlb-surface-lime {
+  background-color: var(--tlb-lime);
+  color: var(--tlb-bg-midnight);
 }
 
 .tlb-surface-green {
-  background-color: var(--tlb-green);
+  background-color: var(--tlb-bg-midnight);
   color: var(--tlb-white);
-  border: 1px solid #063227;
-  border-radius: 20px;
+  border: 1px solid rgba(200, 243, 74, 0.2);
+  border-radius: 16px;
 }
 
-/* Primary & Secondary Button System */
+.tlb-emerald-gradient {
+  background: linear-gradient(180deg, #39B96B 0%, #0D6444 48%, #022C23 100%);
+}
+
+.tlb-radial-ivory {
+  background:
+    radial-gradient(circle at 50% 56%, rgba(200, 243, 74, 0.16) 0%, rgba(165, 201, 154, 0.24) 36%, rgba(255, 255, 255, 1) 72%);
+}
+
+/* Primary Fresh Lime Editorial CTA (Matches Reference Rectangle/Soft-Edge Button) */
 .tlb-btn-primary {
-  background-color: var(--tlb-green);
-  color: var(--tlb-white);
-  border: 1px solid var(--tlb-green);
+  background-color: var(--tlb-lime);
+  color: var(--tlb-bg-midnight);
+  border: 1px solid var(--tlb-lime);
+  font-family: var(--font-dm-sans);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   transition:
-    background-color 150ms ease,
-    transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 150ms ease;
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms ease;
 }
 
 .tlb-btn-primary:hover:not(:disabled) {
-  background-color: var(--tlb-green-hover);
-  border-color: var(--tlb-green-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px -6px rgba(7, 61, 48, 0.35);
+  background-color: var(--tlb-lime-hover);
+  border-color: var(--tlb-lime-hover);
+  transform: translateY(-1.5px);
+  box-shadow: 0 12px 28px -10px rgba(200, 243, 74, 0.55);
 }
 
 .tlb-btn-primary:active:not(:disabled) {
   transform: translateY(0);
 }
 
-.tlb-btn-secondary {
-  background-color: var(--tlb-white);
-  color: var(--tlb-green);
-  border: 1px solid rgba(7, 61, 48, 0.25);
+/* Solid Deep Forest Button (For Light / Ivory Surfaces) */
+.tlb-btn-dark {
+  background-color: var(--tlb-bg-forest);
+  color: var(--tlb-bg-ivory);
+  border: 1px solid var(--tlb-bg-forest);
+  font-family: var(--font-dm-sans);
+  font-weight: 600;
+  letter-spacing: 0.07em;
   transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+    background-color 180ms ease,
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms ease;
+}
+
+.tlb-btn-dark:hover:not(:disabled) {
+  background-color: var(--tlb-bg-midnight);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -10px rgba(0, 31, 25, 0.45);
+}
+
+/* Secondary Outlined Button */
+.tlb-btn-secondary {
+  background-color: transparent;
+  color: var(--tlb-bg-forest);
+  border: 1px solid rgba(6, 61, 48, 0.28);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .tlb-btn-secondary:hover:not(:disabled) {
-  background-color: var(--tlb-bg-secondary);
-  border-color: var(--tlb-green);
+  background-color: var(--tlb-bg-ivory);
+  border-color: var(--tlb-bg-forest);
+  transform: translateY(-1px);
+}
+
+/* Ghost Button on Dark Forest Surfaces */
+.tlb-btn-ghost-dark {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--tlb-text-on-dark);
+  border: 1px solid rgba(245, 244, 220, 0.3);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tlb-btn-ghost-dark:hover:not(:disabled) {
+  background-color: rgba(200, 243, 74, 0.14);
+  border-color: var(--tlb-lime);
+  color: #FFFFFF;
   transform: translateY(-1px);
 }
 
@@ -179,32 +286,75 @@
   background-color: var(--tlb-white);
   color: var(--tlb-text-primary);
   border: 1px solid var(--tlb-border);
-  border-radius: 12px;
+  border-radius: 10px;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .tlb-input:focus {
   outline: none;
-  border-color: var(--tlb-green);
-  box-shadow: 0 0 0 3px rgba(7, 61, 48, 0.1);
+  border-color: var(--tlb-bg-forest);
+  box-shadow: 0 0 0 3px rgba(200, 243, 74, 0.35);
 }
 
-/* Signature Brand Surfaces */
+.tlb-input-dark {
+  background-color: #022C23;
+  color: #F5F4DC;
+  border: 1px solid rgba(165, 201, 154, 0.28);
+  border-radius: 10px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.tlb-input-dark::placeholder {
+  color: rgba(165, 201, 154, 0.6);
+}
+
+.tlb-input-dark:focus {
+  outline: none;
+  border-color: var(--tlb-lime);
+  box-shadow: 0 0 0 3px rgba(200, 243, 74, 0.2);
+}
+
 .paper-texture {
   background-color: var(--tlb-bg-primary);
 }
 
 .ink-texture {
-  background-color: #033724;
+  background-color: var(--tlb-bg-midnight);
 }
 
 .vintage-photo {
-  filter: contrast(1.02) saturate(0.96);
+  filter: contrast(1.03) saturate(0.95);
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid #C8F34A;
+  outline-offset: 2px;
 }
 
 /* ============================================================================
-   GPU-Composited Micro-Interaction Keyframes
+   GPU-Composited Marquee & Editorial Animations
    ============================================================================ */
+
+@keyframes tlb-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tlb-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: tlb-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.tlb-marquee-wrap:hover .tlb-marquee-track {
+  animation-play-state: paused;
+}
 
 @keyframes tlb-shimmer {
   0% {
@@ -218,7 +368,7 @@
 .tlb-shimmer-bar {
   position: relative;
   overflow: hidden;
-  background-color: #E1F6EA;
+  background-color: #F5F4DC;
 }
 
 .tlb-shimmer-bar::after {
@@ -272,6 +422,20 @@
   will-change: transform;
 }
 
+@keyframes tlb-orbit-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.tlb-orbit-slow {
+  animation: tlb-orbit-slow 96s linear infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -279,6 +443,8 @@
     transition-duration: 0.01ms !important;
   }
 
+  .tlb-marquee-track,
+  .tlb-orbit-slow,
   .tlb-shimmer-bar::after,
   .tlb-liquid-wave,
   .tlb-progress-runner {
@@ -299,7 +465,7 @@
   html,
   body {
     background: #FFFFFF !important;
-    color: #0F1A16 !important;
+    color: #001F19 !important;
     overflow: visible !important;
   }
 
@@ -331,9 +497,7 @@
     padding: 0 !important;
   }
 
-  /* Hide everything outside the portaled print modal overlay */
   body > :not(.tlb-print-overlay) {
     display: none !important;
   }
 }
-
