@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Printer, X } from 'lucide-react';
+import { FileText, Printer, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { toDateLabel } from '../../services/firestoreService';
 import { Order, Quotation, SiteSettings } from '../../types/domain';
@@ -63,18 +63,19 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 8 }}
         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-        className="w-full max-w-3xl max-h-[92dvh] flex flex-col rounded-[6px] bg-[#FFFFFF] border border-[#D9DFCE] shadow-[0_28px_70px_-18px_rgba(0,31,25,0.5)] overflow-hidden"
+        className="w-full max-w-3xl max-h-[92dvh] flex flex-col rounded-[24px] bg-[#FFFFFF] border border-[#D9DFCE] shadow-[0_28px_70px_-18px_rgba(0,31,25,0.5)] overflow-hidden"
       >
         {/* Non-print Action Bar */}
-        <div className="tlb-no-print bg-[#001F19] text-[#FFFFFF] px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3 shrink-0 border-b border-[#063D30]">
-          <div className="font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C8F34A] truncate">
-            {docTitle} · {refCode}
+        <div className="tlb-no-print bg-[#001F19] tlb-bg-grid-dark text-[#FFFFFF] px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3 shrink-0 border-b border-[#C8F34A]/18">
+          <div className="inline-flex items-center gap-2 font-heading text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C8F34A] truncate">
+            <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">{docTitle} · {refCode}</span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => window.print()}
-              className="min-h-[38px] inline-flex items-center gap-2 px-4 py-1.5 rounded-[3px] bg-[#C8F34A] hover:bg-[#D4F86A] text-[#001F19] font-heading text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+              className="min-h-[40px] inline-flex items-center gap-2 px-4 py-1.5 tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Print / PDF</span>
@@ -83,7 +84,7 @@ export const InvoicePrintModal: React.FC<InvoicePrintModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close print preview"
-              className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-[3px] border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#C8F34A] hover:text-[#001F19] hover:border-[#C8F34A] transition-colors cursor-pointer"
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[12px] border border-[#FFFFFF]/25 bg-[#FFFFFF]/6 text-[#FFFFFF] hover:bg-[#C8F34A] hover:text-[#001F19] hover:border-[#C8F34A] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

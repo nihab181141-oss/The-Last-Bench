@@ -1,5 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, MessageCircle, Ruler, Upload } from 'lucide-react';
+import {
+  Building2,
+  Calculator,
+  CheckCircle2,
+  ClipboardList,
+  MessageCircle,
+  Palette,
+  Ruler,
+  Scissors,
+  Send,
+  ShieldCheck,
+  Shirt,
+  Sparkles,
+  Truck,
+  Upload,
+} from 'lucide-react';
 import {
   LiquidFillBar,
   ProgressSubmitButton,
@@ -244,12 +259,13 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
         />
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 space-y-8">
           <div className="space-y-4 max-w-3xl">
-            <TlbDeskLockupSvg variant="dark" className="w-24 sm:w-28 h-auto" />
-            <div className="font-heading text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8F34A]">
+            <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-32 h-auto" />
+            <span className="tlb-eyebrow-dark">
+              <Scissors className="w-3.5 h-3.5" aria-hidden="true" />
               The Last Bench · Custom Merchandise Studio
-            </div>
+            </span>
             <h1
-              className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.02em] text-balance"
+              className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.03em] text-balance"
               style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.75rem)' }}
             >
               Your idea.{' '}
@@ -265,22 +281,25 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
 
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-1">
             {[
-              { num: '01', label: 'Share Idea & Refs' },
-              { num: '02', label: 'Pick Specs & Sizes' },
-              { num: '03', label: 'Get Studio Quote' },
-              { num: '04', label: 'Approve Production' },
-              { num: '05', label: 'QC & Delivery' },
-            ].map((step) => (
+              { num: '01', icon: Palette, label: 'Share Idea & Refs' },
+              { num: '02', icon: Ruler, label: 'Pick Specs & Sizes' },
+              { num: '03', icon: Calculator, label: 'Get Studio Quote' },
+              { num: '04', icon: ShieldCheck, label: 'Approve Production' },
+              { num: '05', icon: Truck, label: 'QC & Delivery' },
+            ].map(({ num, icon: Icon, label }) => (
               <div
-                key={step.num}
-                className="rounded-[4px] border border-[#C8F34A]/22 bg-[#063D30]/85 backdrop-blur-xs px-4 py-3 flex items-center gap-2.5 text-xs"
+                key={num}
+                className="tlb-card-dark px-4 py-3.5 flex items-center gap-2.5 text-xs"
               >
-                <span className="font-mono text-[11px] font-bold text-[#C8F34A] shrink-0 tabular-nums">
-                  {step.num}
-                </span>
-                <span className="font-heading font-semibold uppercase tracking-[0.08em] text-[#FFFFFF] text-[10px] truncate">
-                  {step.label}
-                </span>
+                <Icon className="w-4 h-4 text-[#C8F34A] shrink-0" aria-hidden="true" />
+                <div className="min-w-0">
+                  <span className="block font-mono text-[10px] font-bold text-[#C8F34A]/80">
+                    {num}
+                  </span>
+                  <span className="block font-heading font-bold uppercase tracking-[0.06em] text-[#FFFFFF] text-[10px] truncate">
+                    {label}
+                  </span>
+                </div>
               </div>
             ))}
           </div>
@@ -332,12 +351,17 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <form
               onSubmit={handleSubmit}
-              className="lg:col-span-8 rounded-[6px] border border-[#D9DFCE] bg-[#FAF9EC] p-6 sm:p-10 space-y-10"
+              className="lg:col-span-8 tlb-card-ivory p-6 sm:p-10 space-y-10"
             >
               <div>
-                <h2 className="font-serif font-medium text-2xl sm:text-3xl text-[#001F19] mb-5 pb-3 border-b border-[#D9DFCE]">
-                  <span className="font-mono text-sm text-[#063D30] mr-2">01.</span>
-                  Institution &amp; organizer details
+                <h2 className="flex items-center gap-3 font-serif font-medium text-2xl sm:text-3xl text-[#001F19] mb-5 pb-3 border-b border-[#D9DFCE]">
+                  <span className="tlb-icon-box-sm">
+                    <Building2 className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="font-mono text-sm text-[#063D30] mr-2">01.</span>
+                    Institution &amp; organizer details
+                  </span>
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -407,9 +431,14 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
               </div>
 
               <div>
-                <h2 className="font-serif font-medium text-2xl sm:text-3xl text-[#001F19] mb-5 pb-3 border-b border-[#D9DFCE]">
-                  <span className="font-mono text-sm text-[#063D30] mr-2">02.</span>
-                  Merchandise category &amp; size distribution
+                <h2 className="flex items-center gap-3 font-serif font-medium text-2xl sm:text-3xl text-[#001F19] mb-5 pb-3 border-b border-[#D9DFCE]">
+                  <span className="tlb-icon-box-sm">
+                    <Shirt className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="font-mono text-sm text-[#063D30] mr-2">02.</span>
+                    Merchandise category &amp; size distribution
+                  </span>
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
                   <div>
@@ -506,24 +535,31 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
               </div>
 
               <div className="space-y-5">
-                <h2 className="font-serif font-medium text-2xl sm:text-3xl text-[#001F19] pb-3 border-b border-[#D9DFCE]">
-                  <span className="font-mono text-sm text-[#063D30] mr-2">03.</span>
-                  Design services, fabric &amp; customization
+                <h2 className="flex items-center gap-3 font-serif font-medium text-2xl sm:text-3xl text-[#001F19] pb-3 border-b border-[#D9DFCE]">
+                  <span className="tlb-icon-box-sm">
+                    <Palette className="w-4 h-4" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="font-mono text-sm text-[#063D30] mr-2">03.</span>
+                    Design services, fabric &amp; customization
+                  </span>
                 </h2>
 
                 <div>
-                  <label className="block font-heading text-[10px] font-semibold uppercase tracking-[0.14em] text-[#063D30] mb-2">
+                  <label className="block font-heading text-[10px] font-bold uppercase tracking-[0.14em] text-[#063D30] mb-2">
                     Choose Your Design Service Option *
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {[
                       {
                         id: 'ready-made' as const,
+                        icon: Upload,
                         title: 'Ready-Made Design',
                         desc: 'Submit your own design files',
                       },
                       {
                         id: 'hire-designer' as const,
+                        icon: Sparkles,
                         title: 'Hire TLB Designers',
                         desc: qualifiesFreeDesigner
                           ? 'Free for 150+ hoodie orders'
@@ -531,27 +567,34 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                       },
                       {
                         id: 'existing-collection' as const,
+                        icon: Scissors,
                         title: 'Customize Collection',
                         desc: 'Adapt an existing TLB design',
                       },
-                    ].map((opt) => (
+                    ].map(({ id, icon: Icon, title, desc }) => (
                       <button
-                        key={opt.id}
+                        key={id}
                         type="button"
-                        onClick={() => setDesignService(opt.id)}
-                        className={`p-4 rounded-[4px] text-left border transition-colors cursor-pointer ${
-                          designService === opt.id
-                            ? 'border-[#001F19] bg-[#001F19] text-[#FFFFFF]'
+                        onClick={() => setDesignService(id)}
+                        className={`p-4 rounded-[14px] text-left border transition-all cursor-pointer space-y-2 ${
+                          designService === id
+                            ? 'border-[#063D30] bg-gradient-to-b from-[#063D30] to-[#001F19] text-[#FFFFFF] shadow-md'
                             : 'border-[#D9DFCE] bg-[#FFFFFF] text-[#001F19] hover:border-[#063D30]'
                         }`}
                       >
-                        <div className="font-serif font-medium text-lg">{opt.title}</div>
+                        <Icon
+                          className={`w-4 h-4 ${
+                            designService === id ? 'text-[#C8F34A]' : 'text-[#39B96B]'
+                          }`}
+                          aria-hidden="true"
+                        />
+                        <div className="font-serif font-medium text-lg leading-tight">{title}</div>
                         <div
-                          className={`text-xs mt-0.5 ${
-                            designService === opt.id ? 'text-[#C8F34A]' : 'text-[#43544B]'
+                          className={`text-xs ${
+                            designService === id ? 'text-[#C8F34A]' : 'text-[#43544B]'
                           }`}
                         >
-                          {opt.desc}
+                          {desc}
                         </div>
                       </button>
                     ))}
@@ -752,14 +795,15 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                 type="submit"
                 loading={submitting}
                 loadingLabel="Submitting Quotation..."
-                className="w-full min-h-[52px] py-4 rounded-[3px] tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] disabled:opacity-60 cursor-pointer"
+                className="w-full min-h-[54px] inline-flex items-center justify-center gap-2 py-4 tlb-btn-primary text-xs disabled:opacity-60 cursor-pointer"
               >
-                Submit Bulk Quotation Request
+                <Send className="w-4 h-4" aria-hidden="true" />
+                <span>Submit Bulk Quotation Request</span>
               </ProgressSubmitButton>
             </form>
 
             {/* Sticky Live Batch Summary Card */}
-            <aside className="lg:col-span-4 rounded-[6px] overflow-hidden border border-[#063D30] bg-[#001F19] text-[#FFFFFF] lg:sticky lg:top-24">
+            <aside className="lg:col-span-4 rounded-[20px] overflow-hidden border border-[#C8F34A]/22 bg-[#001F19] text-[#FFFFFF] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)] lg:sticky lg:top-24">
               <div className="relative aspect-[16/9] w-full overflow-hidden">
                 <ResilientImage
                   src={CATEGORY_IMAGES[productCategory] || BRAND_IMAGES.batchHoodie}
@@ -836,8 +880,9 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                   </div>
                 </div>
 
-                <div className="rounded-[4px] bg-[#063D30] border border-[#C8F34A]/20 p-4 space-y-2 text-xs">
-                  <div className="font-heading text-[10px] uppercase tracking-[0.16em] text-[#C8F34A] font-semibold">
+                <div className="rounded-[14px] bg-[#063D30] border border-[#C8F34A]/25 p-4 space-y-2 text-xs">
+                  <div className="inline-flex items-center gap-1.5 font-heading text-[10px] uppercase tracking-[0.16em] text-[#C8F34A] font-bold">
+                    <ClipboardList className="w-3.5 h-3.5" aria-hidden="true" />
                     Quick Readiness Check
                   </div>
                   <div className="flex justify-between">

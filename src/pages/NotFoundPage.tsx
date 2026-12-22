@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Compass, ShoppingBag } from 'lucide-react';
 import { AppRoute } from '../components/Layout';
 import { ResilientImage } from '../components/ResilientImage';
 import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
@@ -17,7 +17,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <section className="relative w-full min-h-[76vh] bg-[#001F19] text-[#F5F4DC] overflow-hidden flex items-center justify-center px-4 sm:px-6 py-24">
+    <section className="relative w-full min-h-[76vh] bg-[#001F19] tlb-bg-grid-dark text-[#F5F4DC] overflow-hidden flex items-center justify-center px-4 sm:px-6 py-24">
       <ResilientImage
         src={BRAND_IMAGES.spotlightLifestyle}
         alt="Students celebrating together outdoors"
@@ -26,15 +26,16 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
       <div className="absolute inset-0 bg-gradient-to-t from-[#001F19] via-[#001F19]/82 to-[#001F19]/88" />
 
       <div className="relative z-10 max-w-2xl mx-auto text-center space-y-6">
-        <TlbDeskLockupSvg variant="dark" className="w-32 sm:w-40 h-auto mx-auto" />
+        <TlbDeskLockupSvg variant="dark" className="w-36 sm:w-44 h-auto mx-auto" />
 
-        <p className="font-heading text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C8F34A]">
+        <span className="tlb-eyebrow-dark">
+          <Compass className="w-3.5 h-3.5" aria-hidden="true" />
           Error 404 · Page Not Found
-        </p>
+        </span>
 
         <h1
-          className="font-serif font-medium text-[#FFFFFF] leading-[1.06] tracking-[-0.02em]"
-          style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4.4rem)' }}
+          className="font-serif font-medium text-[#FFFFFF] leading-[1.05] tracking-[-0.03em]"
+          style={{ fontSize: 'clamp(2.4rem, 5.2vw, 4.5rem)' }}
         >
           Wrong bench.{' '}
           <span className="font-editorial-italic text-[#C8F34A]">Page not found.</span>
@@ -49,7 +50,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
           <a
             href={routeToPath('home')}
             onClick={(e) => go(e, 'home')}
-            className="w-full sm:w-auto px-7 py-3.5 tlb-btn-primary text-xs rounded-[3px] inline-flex items-center justify-center gap-2 whitespace-nowrap"
+            className="w-full sm:w-auto px-7 py-3.5 tlb-btn-primary text-xs inline-flex items-center justify-center gap-2 whitespace-nowrap"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Back to Home</span>
@@ -57,8 +58,9 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
           <a
             href={routeToPath('shop')}
             onClick={(e) => go(e, 'shop')}
-            className="w-full sm:w-auto px-7 py-3.5 tlb-btn-ghost-dark text-xs font-heading font-semibold uppercase tracking-[0.12em] rounded-[3px] inline-flex items-center justify-center gap-2 whitespace-nowrap"
+            className="w-full sm:w-auto px-7 py-3.5 tlb-btn-ghost-dark text-xs uppercase inline-flex items-center justify-center gap-2 whitespace-nowrap"
           >
+            <ShoppingBag className="w-4 h-4 text-[#C8F34A]" aria-hidden="true" />
             <span>Explore Collection</span>
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </a>

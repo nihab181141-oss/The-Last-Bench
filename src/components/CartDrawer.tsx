@@ -1,5 +1,26 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Minus, Plus, Trash2, X } from 'lucide-react';
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  CreditCard,
+  Gift,
+  Hash,
+  KeyRound,
+  Mail,
+  MapPin,
+  Minus,
+  Phone,
+  Plus,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  Tag,
+  Trash2,
+  Truck,
+  User,
+  X,
+} from 'lucide-react';
 import { motion } from 'motion/react';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { submitOrder, validateCoupon } from '../services/firestoreService';
@@ -193,51 +214,65 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         }}
         className="relative z-10 w-full max-w-lg bg-[#FFFFFF] border-l border-[#D9DFCE] h-[100dvh] flex flex-col overflow-hidden shadow-2xl touch-pan-y"
       >
-        <div className="bg-[#001F19] text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between border-b border-[#C8F34A]/18 shrink-0">
+        <div className="bg-[#001F19] tlb-bg-grid-dark text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between border-b border-[#C8F34A]/18 shrink-0">
           <div className="flex items-center gap-3.5 min-w-0">
-            <TlbStackedCrestSvg className="w-11 h-11 shrink-0" />
-            <h2 className="font-heading text-xs font-semibold uppercase tracking-[0.18em] truncate">
-              Bag ({totalQty})
-            </h2>
+            <TlbStackedCrestSvg className="w-12 h-12 shrink-0" />
+            <div className="min-w-0">
+              <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C8F34A] inline-flex items-center gap-1.5">
+                <ShoppingBag className="w-3 h-3" aria-hidden="true" />
+                <span>Your Selection</span>
+              </div>
+              <h2 className="font-serif font-medium text-xl text-[#FFFFFF] leading-tight truncate">
+                Bag <span className="font-mono text-base text-[#C8F34A]">({totalQty})</span>
+              </h2>
+            </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close bag"
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[3px] border border-[#FFFFFF]/22 text-[#FFFFFF] hover:border-[#C8F34A] hover:text-[#C8F34A] transition-colors cursor-pointer shrink-0"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[12px] border border-[#FFFFFF]/22 bg-[#FFFFFF]/6 text-[#FFFFFF] hover:border-[#C8F34A] hover:text-[#C8F34A] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-6">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-6 bg-[#FAF9EC]">
           {confirmedOrder ? (
-            <div className="rounded-[6px] bg-[#F5F4DC] border border-[#D9DFCE] p-6 space-y-4">
-              <TlbDeskLockupSvg variant="light" className="w-28 sm:w-32 h-auto" />
-              <div className="flex items-center gap-2 text-[#063D30] font-serif font-medium text-2xl sm:text-3xl">
-                <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
+            <div className="tlb-card-ivory p-6 space-y-4">
+              <TlbDeskLockupSvg variant="light" className="w-32 sm:w-36 h-auto" />
+              <div className="flex items-center gap-2.5 text-[#063D30] font-serif font-medium text-2xl sm:text-3xl">
+                <span className="tlb-icon-box-dark !w-9 !h-9 !rounded-[10px] shrink-0">
+                  <CheckCircle2 className="w-4.5 h-4.5" aria-hidden="true" />
+                </span>
                 <span>Order reservation logged</span>
               </div>
               <p className="text-xs text-[#43544B] leading-relaxed">
                 Your order inquiry is registered in the TLB production queue. Save your reference
                 and PIN below to track every milestone.
               </p>
-              <div className="rounded-[16px] bg-[#FFFFFF] border border-[#D9DFCE] p-4 space-y-2 text-xs">
-                <div className="flex justify-between">
-                  <span className="text-[#43544B]">Order Reference</span>
+              <div className="tlb-card-lux p-4 space-y-2.5 text-xs">
+                <div className="flex justify-between items-center">
+                  <span className="text-[#43544B] inline-flex items-center gap-1.5">
+                    <Hash className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
+                    Order Reference
+                  </span>
                   <span className="font-mono font-bold text-[#001F19]">
                     {confirmedOrder.referenceCode}
                   </span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-[#43544B]">Tracking PIN (Phone Last 4)</span>
+                <div className="flex justify-between items-center">
+                  <span className="text-[#43544B] inline-flex items-center gap-1.5">
+                    <KeyRound className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
+                    Tracking PIN (Phone Last 4)
+                  </span>
                   <span className="font-mono font-bold text-[#001F19]">
                     {confirmedOrder.trackingPin}
                   </span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-[#43544B]">Reserved Total</span>
-                  <span className="font-mono font-bold text-[#001F19]">
+                <div className="flex justify-between items-center pt-2 border-t border-[#D9DFCE]">
+                  <span className="text-[#43544B] font-medium">Reserved Total</span>
+                  <span className="font-mono font-bold text-sm text-[#063D30]">
                     ৳{confirmedOrder.totalBdt.toLocaleString()}
                   </span>
                 </div>
@@ -248,13 +283,17 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   setConfirmedOrder(null);
                   onClose();
                 }}
-                className="w-full py-3.5 rounded-[3px] tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 py-3.5 tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer"
               >
-                Done
+                <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                <span>Done</span>
               </button>
             </div>
           ) : items.length === 0 ? (
-            <div className="py-16 text-center space-y-4">
+            <div className="py-16 text-center space-y-5">
+              <div className="tlb-icon-box mx-auto !w-16 !h-16 !rounded-[18px]">
+                <ShoppingBag className="w-7 h-7" strokeWidth={1.7} aria-hidden="true" />
+              </div>
               <div className="space-y-2">
                 <p className="font-serif font-medium text-3xl text-[#001F19]">
                   Your bag is empty.
@@ -270,9 +309,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     onClose();
                     onBrowseShop();
                   }}
-                  className="min-h-[44px] px-7 py-3 rounded-[3px] tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer"
+                  className="min-h-[46px] inline-flex items-center gap-2 px-7 py-3 tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer"
                 >
-                  Browse Catalog
+                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Browse Catalog</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -355,19 +396,23 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               {/* Coupon */}
               <div className="space-y-2">
                 <div className="flex gap-2">
-                  <input
-                    type="text"
-                    placeholder="Promo / Coupon Code"
-                    value={couponInput}
-                    onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                    className="flex-1 px-3.5 py-2.5 text-xs tlb-input font-mono uppercase"
-                  />
+                  <div className="relative flex-1">
+                    <Tag className="w-3.5 h-3.5 text-[#063D30] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                    <input
+                      type="text"
+                      placeholder="Promo / Coupon Code"
+                      value={couponInput}
+                      onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                      className="w-full pl-9 pr-3.5 py-2.5 text-xs tlb-input font-mono uppercase"
+                    />
+                  </div>
                   <button
                     type="button"
                     onClick={() => void handleApplyCoupon()}
-                    className="px-5 py-2.5 rounded-full tlb-btn-secondary font-sugo text-xs font-bold uppercase tracking-wider cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-5 py-2.5 tlb-btn-secondary font-heading text-[11px] font-semibold uppercase tracking-[0.12em] cursor-pointer"
                   >
-                    Apply
+                    <Gift className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Apply</span>
                   </button>
                 </div>
                 {couponMessage && <p className="text-xs text-[#063D30] font-medium">{couponMessage}</p>}
@@ -376,64 +421,87 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               {settings.enableDirectCheckout ? (
                 <form
                   onSubmit={handleCheckout}
-                  className="space-y-3 pt-4 border-t border-[#D9DFCE]"
+                  className="space-y-3.5 pt-4 border-t border-[#D9DFCE]"
                 >
-                  <h3 className="font-serif font-medium text-xl text-[#001F19]">
-                    Delivery &amp; reservation details
-                  </h3>
+                  <div className="flex items-center gap-2.5">
+                    <span className="tlb-icon-box-sm !w-8 !h-8 !rounded-[10px]">
+                      <Truck className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-serif font-medium text-xl text-[#001F19]">
+                      Delivery &amp; reservation details
+                    </h3>
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div className="relative">
+                      <User className="w-3.5 h-3.5 text-[#063D30]/75 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                      <input
+                        type="text"
+                        required
+                        placeholder="Full Name *"
+                        value={customerName}
+                        onChange={(e) => setCustomerName(e.target.value)}
+                        className="w-full pl-9 pr-3.5 py-2.5 text-xs tlb-input"
+                      />
+                    </div>
+                    <div className="relative">
+                      <Mail className="w-3.5 h-3.5 text-[#063D30]/75 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                      <input
+                        type="email"
+                        required
+                        placeholder="Email Address *"
+                        value={customerEmail}
+                        onChange={(e) => setCustomerEmail(e.target.value)}
+                        className="w-full pl-9 pr-3.5 py-2.5 text-xs tlb-input"
+                      />
+                    </div>
+                    <div className="relative">
+                      <Phone className="w-3.5 h-3.5 text-[#063D30]/75 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                      <input
+                        type="tel"
+                        required
+                        placeholder="Phone / WhatsApp *"
+                        value={customerPhone}
+                        onChange={(e) => setCustomerPhone(e.target.value)}
+                        className="w-full pl-9 pr-3.5 py-2.5 text-xs tlb-input"
+                      />
+                    </div>
+                    <div className="relative">
+                      <Building2 className="w-3.5 h-3.5 text-[#063D30]/75 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                      <input
+                        type="text"
+                        required
+                        placeholder="School / Institution *"
+                        value={schoolName}
+                        onChange={(e) => setSchoolName(e.target.value)}
+                        className="w-full pl-9 pr-3.5 py-2.5 text-xs tlb-input"
+                      />
+                    </div>
+                  </div>
+                  <div className="relative">
+                    <MapPin className="w-3.5 h-3.5 text-[#063D30]/75 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
                     <input
                       type="text"
                       required
-                      placeholder="Full Name *"
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                      className="px-3.5 py-2.5 text-xs tlb-input"
-                    />
-                    <input
-                      type="email"
-                      required
-                      placeholder="Email Address *"
-                      value={customerEmail}
-                      onChange={(e) => setCustomerEmail(e.target.value)}
-                      className="px-3.5 py-2.5 text-xs tlb-input"
-                    />
-                    <input
-                      type="tel"
-                      required
-                      placeholder="Phone / WhatsApp *"
-                      value={customerPhone}
-                      onChange={(e) => setCustomerPhone(e.target.value)}
-                      className="px-3.5 py-2.5 text-xs tlb-input"
-                    />
-                    <input
-                      type="text"
-                      required
-                      placeholder="School / Institution *"
-                      value={schoolName}
-                      onChange={(e) => setSchoolName(e.target.value)}
-                      className="px-3.5 py-2.5 text-xs tlb-input"
+                      placeholder="Full Delivery Address *"
+                      value={shippingAddress}
+                      onChange={(e) => setShippingAddress(e.target.value)}
+                      className="w-full pl-9 pr-3.5 py-2.5 text-xs tlb-input"
                     />
                   </div>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Full Delivery Address *"
-                    value={shippingAddress}
-                    onChange={(e) => setShippingAddress(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-xs tlb-input"
-                  />
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <select
-                      value={paymentMethod}
-                      onChange={(e) => setPaymentMethod(e.target.value as Order['paymentMethod'])}
-                      className="px-3.5 py-2.5 text-xs tlb-input"
-                    >
-                      <option value="bkash_ready">bKash Merchant (Invoice Ready)</option>
-                      <option value="nagad_ready">Nagad Merchant (Invoice Ready)</option>
-                      <option value="bank_transfer">Bank Transfer / Cheque</option>
-                      <option value="cod">Cash on Delivery</option>
-                    </select>
+                    <div className="relative">
+                      <CreditCard className="w-3.5 h-3.5 text-[#063D30]/75 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+                      <select
+                        value={paymentMethod}
+                        onChange={(e) => setPaymentMethod(e.target.value as Order['paymentMethod'])}
+                        className="w-full pl-9 pr-3.5 py-2.5 text-xs tlb-input"
+                      >
+                        <option value="bkash_ready">bKash Merchant (Invoice Ready)</option>
+                        <option value="nagad_ready">Nagad Merchant (Invoice Ready)</option>
+                        <option value="bank_transfer">Bank Transfer / Cheque</option>
+                        <option value="cod">Cash on Delivery</option>
+                      </select>
+                    </div>
                     <input
                       type="text"
                       placeholder="Referral Code (Optional)"
@@ -443,15 +511,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     />
                   </div>
 
-                  <div className="rounded-[18px] border border-[#001F19]/15 bg-[#F5F4DC] p-4 space-y-1.5 text-xs text-[#001F19]">
+                  <div className="tlb-card-dark p-4 space-y-2 text-xs text-[#FFFFFF]">
                     <div className="flex justify-between">
-                      <span className="text-[#43544B]">Subtotal ({totalQty} units)</span>
+                      <span className="text-[#D3E5DC]">Subtotal ({totalQty} units)</span>
                       <span className="font-mono tabular-nums font-medium">
                         ৳{subtotalBdt.toLocaleString()}
                       </span>
                     </div>
                     {discountBdt > 0 && (
-                      <div className="flex justify-between text-[#063D30] font-medium">
+                      <div className="flex justify-between text-[#C8F34A] font-medium">
                         <span>Discount</span>
                         <span className="font-mono tabular-nums">
                           -৳{discountBdt.toLocaleString()}
@@ -459,30 +527,32 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       </div>
                     )}
                     <div className="flex justify-between">
-                      <span className="text-[#43544B]">Delivery (Free above ৳5,000)</span>
-                      <span className="font-mono tabular-nums font-medium">
+                      <span className="text-[#D3E5DC]">Delivery (Free above ৳5,000)</span>
+                      <span className="font-mono tabular-nums font-medium text-[#C8F34A]">
                         {deliveryChargeBdt === 0 ? 'FREE' : `৳${deliveryChargeBdt}`}
                       </span>
                     </div>
-                    <div className="flex justify-between font-bold text-sm pt-2 border-t border-[#D9DFCE]">
+                    <div className="flex justify-between font-bold text-sm pt-2 border-t border-[#FFFFFF]/15">
                       <span>Estimated Total</span>
-                      <span className="font-mono tabular-nums">৳{totalBdt.toLocaleString()}</span>
+                      <span className="font-mono tabular-nums text-[#C8F34A]">৳{totalBdt.toLocaleString()}</span>
                     </div>
                   </div>
 
-                  {errorMsg && <p className="text-xs text-red-600">{errorMsg}</p>}
+                  {errorMsg && <p className="text-xs text-red-600 font-medium">{errorMsg}</p>}
 
                   <ProgressSubmitButton
                     type="submit"
                     loading={submitting}
                     loadingLabel="Logging Reservation..."
-                    className="w-full min-h-[50px] py-3.5 rounded-[3px] tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer"
+                    className="w-full min-h-[50px] inline-flex items-center justify-center gap-2 py-3.5 tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer"
                   >
-                    Confirm Order Reservation
+                    <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                    <span>Confirm Order Reservation</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </ProgressSubmitButton>
                 </form>
               ) : (
-                <p className="text-xs rounded-[16px] border border-[#D9DFCE] bg-[#FFFFFF] text-[#43544B] p-4">
+                <p className="text-xs tlb-card-lux text-[#43544B] p-4">
                   Direct checkout is paused. Please submit a Custom Bulk Order inquiry.
                 </p>
               )}

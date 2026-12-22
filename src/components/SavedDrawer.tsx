@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowRight, Heart, Trash2, X } from 'lucide-react';
+import { ArrowRight, Heart, ShoppingBag, Sparkles, Tag, Trash2, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Product } from '../types/domain';
 import { HoldToConfirmButton } from './motion/PremiumInteractions';
@@ -75,29 +75,35 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
         className="relative z-10 w-full max-w-md bg-[#FFFFFF] border-l border-[#D9DFCE] h-[100dvh] flex flex-col overflow-hidden shadow-2xl touch-pan-y"
       >
         {/* Header */}
-        <div className="bg-[#001F19] text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between border-b border-[#C8F34A]/18 shrink-0">
+        <div className="bg-[#001F19] tlb-bg-grid-dark text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between border-b border-[#C8F34A]/18 shrink-0">
           <div className="flex items-center gap-3.5 min-w-0">
-            <TlbStackedCrestSvg className="w-11 h-11 shrink-0" />
-            <h2 className="font-heading text-xs font-semibold uppercase tracking-[0.18em] truncate">
-              Saved ({savedProducts.length})
-            </h2>
+            <TlbStackedCrestSvg className="w-12 h-12 shrink-0" />
+            <div className="min-w-0">
+              <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C8F34A] inline-flex items-center gap-1.5">
+                <Heart className="w-3 h-3" aria-hidden="true" />
+                <span>Shortlisted</span>
+              </div>
+              <h2 className="font-serif font-medium text-xl text-[#FFFFFF] leading-tight truncate">
+                Saved <span className="font-mono text-base text-[#C8F34A]">({savedProducts.length})</span>
+              </h2>
+            </div>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close saved items"
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[3px] border border-[#FFFFFF]/22 text-[#FFFFFF] hover:border-[#C8F34A] hover:text-[#C8F34A] transition-colors cursor-pointer shrink-0"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[12px] border border-[#FFFFFF]/22 bg-[#FFFFFF]/6 text-[#FFFFFF] hover:border-[#C8F34A] hover:text-[#C8F34A] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4 bg-[#FAF9EC]">
           {savedProducts.length === 0 ? (
-            <div className="py-16 text-center space-y-4">
-              <div className="w-14 h-14 mx-auto rounded-[4px] bg-[#F5F4DC] border border-[#D9DFCE] flex items-center justify-center text-[#001F19]">
-                <Heart className="w-6 h-6" aria-hidden="true" />
+            <div className="py-16 text-center space-y-5">
+              <div className="tlb-icon-box mx-auto !w-16 !h-16 !rounded-[18px]">
+                <Heart className="w-7 h-7" strokeWidth={1.7} aria-hidden="true" />
               </div>
               <div className="space-y-1.5">
                 <p className="font-serif font-medium text-3xl text-[#001F19]">
@@ -114,8 +120,9 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
                   onClose();
                   onBrowseShop();
                 }}
-                className="min-h-[44px] inline-flex items-center gap-2 px-6 py-3 rounded-[3px] tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer"
+                className="min-h-[46px] inline-flex items-center gap-2 px-6 py-3 tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer"
               >
+                <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Browse Catalog</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
@@ -141,7 +148,7 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
                 {savedProducts.map((product) => (
                   <div
                     key={product.id}
-                    className="flex gap-3.5 p-3.5 rounded-[18px] border border-[#D9DFCE] bg-[#FFFFFF]"
+                    className="tlb-card-lux flex gap-3.5 p-3.5"
                   >
                     <button
                       type="button"
@@ -162,7 +169,8 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
                     <div className="flex-1 min-w-0 flex flex-col justify-between">
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <span className="text-[10px] font-sugo font-bold uppercase tracking-[0.08em] text-[#43544B] truncate">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-heading font-semibold uppercase tracking-[0.12em] text-[#43544B] truncate">
+                            <Tag className="w-3 h-3 text-[#063D30]" aria-hidden="true" />
                             {product.category}
                           </span>
                           <button
@@ -174,7 +182,7 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
-                        <h3 className="font-sugo font-bold uppercase text-base text-[#001F19] truncate leading-tight">
+                        <h3 className="font-serif font-medium text-lg text-[#001F19] truncate leading-tight mt-0.5">
                           {product.name}
                         </h3>
                       </div>
@@ -189,9 +197,10 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
                             onClose();
                             onSelectProduct(product);
                           }}
-                          className="min-h-[36px] px-4 py-1.5 rounded-[3px] tlb-btn-primary font-heading text-[10px] font-semibold uppercase tracking-[0.14em] cursor-pointer whitespace-nowrap"
+                          className="min-h-[36px] inline-flex items-center gap-1.5 px-4 py-1.5 tlb-btn-primary font-heading text-[10px] font-semibold uppercase tracking-[0.14em] cursor-pointer whitespace-nowrap"
                         >
-                          Customize
+                          <Sparkles className="w-3 h-3" aria-hidden="true" />
+                          <span>Customize</span>
                         </button>
                       </div>
                     </div>
@@ -211,9 +220,10 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
                 onClose();
                 onBrowseShop();
               }}
-              className="w-full min-h-[44px] py-3 rounded-[3px] tlb-btn-secondary font-heading text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer"
+              className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 py-3 tlb-btn-secondary font-heading text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer"
             >
-              Continue Exploring Shop
+              <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Continue Exploring Shop</span>
             </button>
           </div>
         )}

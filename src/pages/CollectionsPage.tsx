@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Layers, Scissors, Shirt, ShoppingBag, Sparkles, Tag } from 'lucide-react';
 import { motion } from 'motion/react';
 import { DirectorySkeletonList } from '../components/motion/PremiumInteractions';
 import { ResilientImage } from '../components/ResilientImage';
@@ -68,13 +68,14 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
 
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
           <div className="max-w-2xl space-y-5">
-            <TlbDeskLockupSvg variant="dark" className="w-24 sm:w-28 h-auto" />
-            <p className="font-heading text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8F34A]">
+            <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-32 h-auto" />
+            <span className="tlb-eyebrow-dark">
+              <Layers className="w-3.5 h-3.5" aria-hidden="true" />
               Merchandise Editions · Directory
-            </p>
+            </span>
             <h1
-              className="font-serif font-medium text-[#FFFFFF] leading-[1.05] tracking-[-0.02em]"
-              style={{ fontSize: 'clamp(2.4rem, 5vw, 4.4rem)' }}
+              className="font-serif font-medium text-[#FFFFFF] leading-[1.04] tracking-[-0.03em]"
+              style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)' }}
             >
               Find your crew.{' '}
               <span className="font-editorial-italic text-[#C8F34A]">Find your silhouette.</span>
@@ -91,9 +92,10 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
               e.preventDefault();
               onStartCustomOrder();
             }}
-            className="inline-flex items-center gap-2 px-7 py-3.5 tlb-btn-primary text-xs rounded-[3px] self-start lg:self-auto whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-7 py-3.5 tlb-btn-primary text-xs self-start lg:self-auto whitespace-nowrap"
           >
-            Request Custom Quote
+            <Scissors className="w-4 h-4" aria-hidden="true" />
+            <span>Request Custom Quote</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
@@ -116,7 +118,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
               return (
                 <article
                   key={cat.id}
-                  className="group flex flex-col border border-[#D9DFCE] hover:border-[#063D30] bg-[#FFFFFF] transition-colors"
+                  className="group tlb-card-lux flex flex-col overflow-hidden"
                 >
                   <div className="relative aspect-[16/11] overflow-hidden bg-[#F5F4DC]">
                     <ResilientImage
@@ -124,15 +126,19 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
                       alt={cat.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     />
-                    <span className="absolute top-3 left-3 bg-[#001F19]/80 backdrop-blur-sm text-[#C8F34A] px-2.5 py-1 text-[10px] font-heading font-semibold uppercase tracking-[0.16em] tabular-nums">
-                      Edition {String(idx + 1).padStart(2, '0')}
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-[#001F19]/85 border border-[#C8F34A]/30 backdrop-blur-sm text-[#C8F34A] px-3 py-1 text-[10px] font-heading font-bold uppercase tracking-[0.14em]">
+                      <Tag className="w-3 h-3" aria-hidden="true" />
+                      Edition <span className="font-mono">{String(idx + 1).padStart(2, '0')}</span>
                     </span>
                   </div>
 
                   <div className="p-6 flex-1 flex flex-col justify-between gap-6">
                     <div className="space-y-2">
-                      <h2 className="font-serif text-2xl font-medium text-[#001F19] leading-snug">
-                        {cat.name}
+                      <h2 className="flex items-center gap-2.5 font-serif text-2xl font-medium text-[#001F19] leading-snug">
+                        <span className="tlb-icon-box-sm">
+                          <Shirt className="w-4 h-4" aria-hidden="true" />
+                        </span>
+                        <span>{cat.name}</span>
                       </h2>
                       {cat.description && (
                         <p className="text-xs sm:text-sm text-[#43544B] leading-relaxed">
@@ -141,16 +147,17 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#D9DFCE]">
+                    <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-[#D9DFCE]">
                       <a
                         href={routeToPath('shop')}
                         onClick={(e) => {
                           e.preventDefault();
                           onSelectCollectionCategory(cat.name);
                         }}
-                        className="px-4 py-2 tlb-btn-secondary text-[11px] font-heading font-semibold uppercase tracking-[0.1em] rounded-[3px] whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 tlb-btn-secondary text-[11px] uppercase whitespace-nowrap"
                       >
-                        Browse Shop
+                        <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Browse Shop</span>
                       </a>
                       <a
                         href={routeToPath('custom-order')}
@@ -158,8 +165,9 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
                           e.preventDefault();
                           onStartCustomOrder(cat.name);
                         }}
-                        className="px-4 py-2 tlb-btn-dark text-[11px] uppercase rounded-[3px] inline-flex items-center gap-1.5 whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 tlb-btn-dark text-[11px] uppercase whitespace-nowrap"
                       >
+                        <Scissors className="w-3.5 h-3.5 text-[#C8F34A]" aria-hidden="true" />
                         <span>Order Custom</span>
                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </a>
@@ -173,12 +181,13 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
       </section>
 
       {/* Warm Ivory Bottom Editorial Callout */}
-      <section className="w-full bg-[#F5F4DC] border-t border-[#D9DFCE] py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
+      <section className="w-full bg-[#F5F4DC] tlb-bg-dot-ivory border-t border-[#D9DFCE] py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <p className="font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-[#063D30]">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#063D30] text-[#C8F34A] font-heading text-[10px] font-bold uppercase tracking-[0.2em]">
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
               150+ Hoodie Design Perk
-            </p>
+            </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#001F19] leading-tight">
               Need help creating your{' '}
               <span className="font-editorial-italic text-[#063D30]">batch artwork?</span>
@@ -188,7 +197,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
               support free of charge — from crest digitization to final mockup approval.
             </p>
           </div>
-          <div className="lg:col-span-5 aspect-[16/10] overflow-hidden bg-[#001F19]">
+          <div className="lg:col-span-5 aspect-[16/10] rounded-[18px] overflow-hidden bg-[#001F19] border border-[#063D30]/15 shadow-[0_18px_40px_-22px_rgba(0,31,25,0.45)]">
             <ResilientImage
               src={BRAND_IMAGES.heroCampus}
               alt="The Last Bench hoodie and oversized tee models"

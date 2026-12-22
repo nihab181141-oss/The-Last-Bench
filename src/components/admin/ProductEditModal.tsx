@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Trash2, X } from 'lucide-react';
+import { Boxes, Coins, Image as ImageIcon, Layers, Package, Plus, Save, Tag, Trash2, Wallet, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BulkTier, Product, PRODUCT_CATEGORIES, ProductCost } from '../../types/domain';
 import { ProgressSubmitButton, SquashToggle } from '../motion/PremiumInteractions';
@@ -172,15 +172,16 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 8 }}
         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-        className="w-full max-w-3xl max-h-[92dvh] flex flex-col rounded-[6px] bg-[#FFFFFF] border border-[#D9DFCE] shadow-[0_28px_70px_-18px_rgba(0,31,25,0.5)] overflow-hidden"
+        className="w-full max-w-3xl max-h-[92dvh] flex flex-col rounded-[24px] bg-[#FFFFFF] border border-[#D9DFCE] shadow-[0_28px_70px_-18px_rgba(0,31,25,0.5)] overflow-hidden"
       >
         {/* Header */}
-        <div className="bg-[#001F19] text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0 border-b border-[#063D30]">
+        <div className="bg-[#001F19] tlb-bg-grid-dark text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0 border-b border-[#C8F34A]/18">
           <div className="flex items-center gap-4 min-w-0">
-            <TlbDeskLockupSvg variant="dark" className="w-16 sm:w-20 h-auto shrink-0" />
+            <TlbDeskLockupSvg variant="dark" className="w-20 sm:w-24 h-auto shrink-0" />
             <div className="min-w-0">
-              <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C8F34A]">
-                Edit Product SKU
+              <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C8F34A] inline-flex items-center gap-1.5">
+                <Package className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Edit Product SKU</span>
               </div>
               <h2
                 id="tlb-edit-product-title"
@@ -194,7 +195,7 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close product editor"
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[3px] border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#C8F34A] hover:text-[#001F19] hover:border-[#C8F34A] transition-colors cursor-pointer shrink-0"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[12px] border border-[#FFFFFF]/25 bg-[#FFFFFF]/6 text-[#FFFFFF] hover:bg-[#C8F34A] hover:text-[#001F19] hover:border-[#C8F34A] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -251,7 +252,10 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
           {/* Pricing & Inventory */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-[#D9DFCE]">
             <div>
-              <label className="block font-semibold text-[#001F19] mb-1">Base Price (BDT)</label>
+              <label className="inline-flex items-center gap-1.5 font-semibold text-[#001F19] mb-1">
+                <Wallet className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
+                Base Price (BDT)
+              </label>
               <input
                 type="number"
                 min={0}
@@ -261,7 +265,10 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
               />
             </div>
             <div>
-              <label className="block font-semibold text-[#001F19] mb-1">MOQ (pcs)</label>
+              <label className="inline-flex items-center gap-1.5 font-semibold text-[#001F19] mb-1">
+                <Tag className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
+                MOQ (pcs)
+              </label>
               <input
                 type="number"
                 min={1}
@@ -271,7 +278,10 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
               />
             </div>
             <div>
-              <label className="block font-semibold text-[#001F19] mb-1">Stock Count</label>
+              <label className="inline-flex items-center gap-1.5 font-semibold text-[#001F19] mb-1">
+                <Boxes className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
+                Stock Count
+              </label>
               <input
                 type="number"
                 min={0}
@@ -285,7 +295,10 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
           {/* Image URL with preview */}
           <div className="pt-4 border-t border-[#D9DFCE] grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-start">
             <div className="sm:col-span-9">
-              <label className="block font-semibold text-[#001F19] mb-1">Product Image URL</label>
+              <label className="inline-flex items-center gap-1.5 font-semibold text-[#001F19] mb-1">
+                <ImageIcon className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
+                Product Image URL
+              </label>
               <input
                 type="url"
                 value={imageUrl}
@@ -351,12 +364,15 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
           {/* Bulk Tiers */}
           <div className="pt-4 border-t border-[#D9DFCE] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-[#001F19]">Bulk Discount Tiers</span>
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#001F19]">
+                <Layers className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
+                Bulk Discount Tiers
+              </span>
               <button
                 type="button"
                 onClick={handleAddTier}
                 disabled={bulkTiers.length >= 6}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-[3px] tlb-btn-secondary text-[10px] font-heading font-semibold uppercase tracking-[0.12em] cursor-pointer disabled:opacity-45"
+                className="inline-flex items-center gap-1 px-3.5 py-1.5 tlb-btn-secondary text-[10px] font-heading font-semibold uppercase tracking-[0.12em] cursor-pointer disabled:opacity-45"
               >
                 <Plus className="w-3 h-3" aria-hidden="true" />
                 Add Tier
@@ -419,9 +435,12 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
           {/* Unit Costing */}
           <div className="pt-4 border-t border-[#D9DFCE] space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-semibold text-[#001F19]">Unit Cost Breakdown (Internal)</span>
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#001F19]">
+                <Coins className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
+                Unit Cost Breakdown (Internal)
+              </span>
               <span
-                className={`font-mono text-[11px] font-bold px-2.5 py-1 rounded-full ${
+                className={`font-mono text-[11px] font-bold px-3 py-1 rounded-full ${
                   marginBdt >= 0
                     ? 'bg-[#001F19] text-[#C8F34A]'
                     : 'bg-red-50 text-red-700'
@@ -510,17 +529,19 @@ export const ProductEditModal: React.FC<ProductEditModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[42px] px-5 py-2 rounded-[3px] border border-[#001F19]/25 bg-[#FFFFFF] hover:bg-[#001F19] hover:text-[#C8F34A] text-[#001F19] text-[11px] font-heading font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+            className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2 tlb-btn-secondary text-[11px] font-heading font-semibold uppercase tracking-[0.14em] cursor-pointer"
           >
-            Cancel
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Cancel</span>
           </button>
           <ProgressSubmitButton
             type="submit"
             loading={saving}
             loadingLabel="Saving Changes..."
-            className="min-h-[42px] px-6 py-2 rounded-[3px] tlb-btn-primary text-[11px] font-heading font-semibold uppercase tracking-[0.14em] cursor-pointer"
+            className="min-h-[44px] inline-flex items-center gap-2 px-6 py-2 tlb-btn-primary text-[11px] font-heading font-semibold uppercase tracking-[0.14em] cursor-pointer"
           >
-            Save Product Changes
+            <Save className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Save Product Changes</span>
           </ProgressSubmitButton>
         </div>
       </motion.form>

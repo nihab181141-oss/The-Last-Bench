@@ -3,16 +3,30 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Check,
+  Award,
+  BadgeCheck,
+  Building2,
+  Calculator,
+  Camera,
   CheckCircle2,
+  Compass,
+  Eye,
   GraduationCap,
   Layers,
+  MapPin,
   Minus,
   PackageCheck,
   Palette,
+  Quote,
+  Ruler,
   Scissors,
+  ShieldCheck,
+  Shirt,
   Sparkles,
+  Star,
+  Tag,
   Truck,
+  Users,
 } from 'lucide-react';
 import {
   AnimatePresence,
@@ -381,33 +395,47 @@ export const HomePage: React.FC<HomePageProps> = ({
           initial={prefersReduced ? false : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 w-[320px] h-[320px] sm:w-[460px] sm:h-[460px] lg:w-[530px] lg:h-[530px] rounded-full bg-[#022C23]/96 border border-[#A5C99A]/22 shadow-[0_32px_90px_-16px_rgba(0,0,0,0.8)] flex flex-col items-center justify-center text-center px-7 sm:px-12"
+          className="relative z-10 w-[332px] h-[332px] sm:w-[476px] sm:h-[476px] lg:w-[548px] lg:h-[548px] rounded-full bg-[#022C23]/96 border border-[#C8F34A]/28 shadow-[0_36px_100px_-14px_rgba(0,0,0,0.86),inset_0_1px_0_rgba(200,243,74,0.28)] flex flex-col items-center justify-center text-center px-7 sm:px-12"
         >
-          <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-36 lg:w-44 h-auto mb-3 sm:mb-4" />
+          <span className="tlb-eyebrow-dark mb-2 sm:mb-3 hidden sm:inline-flex">
+            <Sparkles className="w-3 h-3" strokeWidth={2} aria-hidden="true" />
+            Student Lifestyle · Bangladesh
+          </span>
+
+          <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-40 lg:w-48 h-auto mb-2.5 sm:mb-4" />
 
           <h1
-            className="font-serif font-medium text-[#FFFFFF] leading-[1.06] tracking-[-0.02em]"
-            style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2.6rem)' }}
+            className="font-serif font-medium text-[#FFFFFF] leading-[1.04] tracking-[-0.03em]"
+            style={{ fontSize: 'clamp(1.48rem, 2.8vw, 2.6rem)' }}
           >
             {heroTitle}
           </h1>
 
-          <p className="mt-3 sm:mt-4 text-[12px] sm:text-[14px] text-[#F5F4DC]/85 leading-relaxed max-w-[30ch]">
-            Wear the moments that last forever.
+          <p className="mt-2.5 sm:mt-3.5 text-[12px] sm:text-[14px] text-[#F5F4DC]/85 leading-relaxed max-w-[30ch]">
+            Wear the moments that <span className="font-editorial-italic text-[#C8F34A] text-[1.16em]">last forever.</span>
           </p>
 
-          <div className="mt-5 sm:mt-7">
+          <div className="mt-5 sm:mt-6 flex flex-wrap items-center justify-center gap-2.5">
             <a
               href={routeToPath('shop')}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('shop');
               }}
-              className="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 tlb-btn-primary text-[10px] sm:text-[11px] rounded-[3px]"
+              className="inline-flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 tlb-btn-primary text-[10px] sm:text-[11px]"
             >
-              Explore the Collection
+              <Shirt className="w-3.5 h-3.5" strokeWidth={2.1} aria-hidden="true" />
+              <span>Explore Collection</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
+            <button
+              type="button"
+              onClick={() => onNavigate('custom-order')}
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-3 tlb-btn-ghost-dark text-[10px] uppercase cursor-pointer"
+            >
+              <Scissors className="w-3.5 h-3.5 text-[#C8F34A]" aria-hidden="true" />
+              <span>Custom Batch</span>
+            </button>
           </div>
         </motion.div>
       </section>
@@ -415,66 +443,80 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ====================================================================
           BAND 2 — THREE-COLUMN WARM IVORY EDITORIAL STRIP (#F5F4DC)
           ==================================================================== */}
-      <section className="w-full bg-[#001F19] border-t border-b border-[#001F19]">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-[2px] bg-[#001F19]">
+      <section className="w-full bg-[#001F19] py-4 sm:py-5 px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
           {[
             {
               num: '01',
+              icon: GraduationCap,
               title: 'Made for your batch',
               desc: 'Custom hoodies, varsity jackets, and tees designed around your batch identity.',
             },
             {
               num: '02',
+              icon: Palette,
               title: 'Your design. Your identity.',
               desc: 'Bring your own creative ideas or collaborate directly with our studio designers.',
             },
             {
               num: '03',
+              icon: ShieldCheck,
               title: 'Quality that lasts',
               desc: 'Thoughtful fabric selection, durable detailing, and quality-focused inspection.',
             },
-          ].map((card) => (
-            <div
-              key={card.num}
-              className="bg-[#F5F4DC] px-7 sm:px-10 py-8 sm:py-9 text-center flex flex-col items-center justify-center"
-            >
-              <span className="font-heading text-[10px] font-semibold uppercase tracking-[0.2em] text-[#063D30]/65">
-                {card.num} — {card.title}
-              </span>
-              <p className="mt-2.5 text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.04em] text-[#063D30] leading-relaxed max-w-[34ch]">
-                {card.desc}
-              </p>
-            </div>
-          ))}
+          ].map((card) => {
+            const Icon = card.icon;
+            return (
+              <div
+                key={card.num}
+                className="group tlb-card-ivory px-7 sm:px-9 py-7 flex items-start gap-4"
+              >
+                <div className="tlb-icon-box">
+                  <Icon className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
+                </div>
+                <div className="space-y-1.5">
+                  <span className="inline-flex items-center gap-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.18em] text-[#063D30]/75">
+                    <span className="font-mono text-[#063D30]">{card.num}</span>
+                    <span>·</span>
+                    <span>{card.title}</span>
+                  </span>
+                  <p className="text-[13px] font-medium text-[#063D30] leading-relaxed">
+                    {card.desc}
+                  </p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
       {/* ====================================================================
           BAND 3 — EDITORIAL BRAND STORY (Midnight #001F19)
           ==================================================================== */}
-      <section className="w-full bg-[#001F19] text-[#F5F4DC] py-24 sm:py-32 lg:py-36 px-6">
+      <section className="w-full bg-[#001F19] tlb-bg-grid-dark text-[#F5F4DC] py-24 sm:py-32 lg:py-36 px-6">
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-3xl mx-auto text-center space-y-8 sm:space-y-10"
+          className="max-w-3xl mx-auto text-center space-y-8 sm:space-y-9"
         >
-          <p className="font-heading text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.24em] text-[#C8F34A]">
+          <span className="tlb-eyebrow-dark">
+            <Award className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
             The Last Bench Manifesto
-          </p>
+          </span>
 
           <h2
-            className="font-serif font-medium text-[#FFFFFF] leading-[1.14] tracking-[-0.02em]"
-            style={{ fontSize: 'clamp(2rem, 4.4vw, 3.6rem)' }}
+            className="font-serif font-medium text-[#FFFFFF] leading-[1.1] tracking-[-0.03em]"
+            style={{ fontSize: 'clamp(2.1rem, 4.6vw, 3.85rem)' }}
           >
             School ends. The memories{' '}
-            <span className="font-editorial-italic text-[#C8F34A] text-[1.12em]">
+            <span className="font-editorial-italic text-[#C8F34A] text-[1.15em]">
               don&rsquo;t.
             </span>
           </h2>
 
-          <p className="font-serif text-lg sm:text-2xl text-[#F5F4DC]/90 leading-[1.6] font-normal max-w-2xl mx-auto">
+          <p className="font-serif text-lg sm:text-2xl text-[#F5F4DC]/90 leading-[1.58] font-normal max-w-2xl mx-auto">
             Long after the last bell rings and corridors fall quiet, the friendships forged on the
             back bench stay with you. Every batch deserves something real to hold onto — not a
             forgettable print, but a piece worth wearing years later.
@@ -485,6 +527,28 @@ export const HomePage: React.FC<HomePageProps> = ({
             carefully crafted hoodies, varsity jackets, and everyday essentials students actually
             love to wear.
           </p>
+
+          <div className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+            {[
+              { icon: Shirt, label: 'Heavyweight Fabrics' },
+              { icon: Scissors, label: 'Custom Embroidery' },
+              { icon: ShieldCheck, label: 'Inspected Quality' },
+              { icon: Truck, label: 'All Bangladesh' },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.label}
+                  className="tlb-card-dark px-4 py-3.5 flex items-center gap-2.5"
+                >
+                  <Icon className="w-4 h-4 text-[#C8F34A] shrink-0" strokeWidth={1.85} aria-hidden="true" />
+                  <span className="text-[11px] font-heading font-semibold uppercase tracking-[0.08em] text-[#F5F4DC]">
+                    {item.label}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </motion.div>
       </section>
 
@@ -653,14 +717,15 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           {/* Below-Wheel Editorial Title & Dynamic Active Slice Details */}
           <div className="mt-10 sm:mt-12 text-center max-w-2xl mx-auto">
-            <p className="font-heading text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-[#063D30]">
+            <span className="tlb-eyebrow-light">
+              <Compass className="w-3.5 h-3.5 text-[#063D30]" strokeWidth={2} aria-hidden="true" />
               {activeSlice.eyebrow}
-            </p>
+            </span>
             <h2
-              className="font-serif font-medium text-[#001F19] leading-[1.08] tracking-[-0.02em] mt-2"
-              style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.4rem)' }}
+              className="font-serif font-medium text-[#001F19] leading-[1.06] tracking-[-0.03em] mt-3"
+              style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.5rem)' }}
             >
-              Every batch. Its own identity.
+              Every batch. <span className="font-editorial-italic text-[#063D30]">Its own identity.</span>
             </h2>
 
             <AnimatePresence mode="wait">
@@ -679,12 +744,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <button
                     type="button"
                     onClick={() => onOrderCategory(activeSlice.categoryQuery)}
-                    className="inline-flex items-center gap-2 px-6 py-3 tlb-btn-dark text-[11px] uppercase rounded-[3px] cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 tlb-btn-dark text-[11px] uppercase cursor-pointer"
                   >
-                    Explore {activeSlice.label}
+                    <Shirt className="w-3.5 h-3.5 text-[#C8F34A]" aria-hidden="true" />
+                    <span>Explore {activeSlice.label}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
-                  <span className="text-[11px] font-heading font-medium uppercase tracking-[0.12em] text-[#063D30]/75">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F5F4DC] border border-[#D9DFCE] text-[11px] font-heading font-semibold uppercase tracking-[0.11em] text-[#063D30]">
+                    <Ruler className="w-3.5 h-3.5 text-[#39B96B]" aria-hidden="true" />
                     {activeSlice.spec}
                   </span>
                 </div>
@@ -697,8 +764,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ====================================================================
           BAND 5 — COMMUNITY / STUDENT SEGMENT STRIP (Deep Forest #063D30)
           ==================================================================== */}
-      <section className="w-full bg-[#063D30] py-12 sm:py-14 overflow-hidden">
-        <p className="text-center font-heading text-[10px] font-semibold uppercase tracking-[0.24em] text-[#C8F34A] mb-7 px-4">
+      <section className="w-full bg-[#063D30] tlb-bg-grid-dark py-12 sm:py-14 overflow-hidden">
+        <p className="flex items-center justify-center gap-2 text-center font-heading text-[10px] font-bold uppercase tracking-[0.24em] text-[#C8F34A] mb-7 px-4">
+          <Users className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
           Behind every batch is a community that wears it together
         </p>
         <div className="tlb-marquee-wrap w-full overflow-hidden">
@@ -706,14 +774,23 @@ export const HomePage: React.FC<HomePageProps> = ({
             {[...INSTITUTION_SEGMENTS, ...INSTITUTION_SEGMENTS].map((seg, i) => (
               <div
                 key={`${seg.name}-${i}`}
-                className="w-[210px] sm:w-[240px] h-[86px] shrink-0 bg-[#FFFFFF] text-[#063D30] flex flex-col items-center justify-center px-5 text-center border border-[#D9DFCE]/40"
+                className="w-[228px] sm:w-[260px] h-[94px] shrink-0 tlb-card px-5 flex items-center gap-3.5 text-left"
               >
-                <span className="font-serif font-semibold text-base sm:text-lg tracking-[0.02em] leading-none">
-                  {seg.name}
-                </span>
-                <span className="font-heading text-[10px] font-medium uppercase tracking-[0.14em] text-[#43544B] mt-2">
-                  {seg.subtitle}
-                </span>
+                <div className="tlb-icon-box-sm">
+                  {i % 2 === 0 ? (
+                    <GraduationCap className="w-4 h-4" strokeWidth={1.85} aria-hidden="true" />
+                  ) : (
+                    <Building2 className="w-4 h-4" strokeWidth={1.85} aria-hidden="true" />
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <span className="block font-serif font-medium text-base text-[#001F19] leading-tight truncate">
+                    {seg.name}
+                  </span>
+                  <span className="block font-heading text-[10px] font-semibold uppercase tracking-[0.12em] text-[#43544B] mt-1 truncate">
+                    {seg.subtitle}
+                  </span>
+                </div>
               </div>
             ))}
           </div>
@@ -730,7 +807,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       >
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* Left 7 Columns — Large Authentic Lifestyle Photograph */}
-          <div className="lg:col-span-7 relative min-h-[360px] sm:min-h-[480px] lg:min-h-[560px] overflow-hidden bg-[#022C23]">
+          <div className="lg:col-span-7 relative min-h-[360px] sm:min-h-[480px] lg:min-h-[560px] rounded-[22px] overflow-hidden bg-[#022C23] border border-[#A5C99A]/18 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.75)]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeSlide.id}
@@ -745,25 +822,35 @@ export const HomePage: React.FC<HomePageProps> = ({
                   alt={activeSlide.eyebrow}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#001F19]/55 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#001F19]/65 via-transparent to-transparent" />
               </motion.div>
             </AnimatePresence>
             <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4">
-              <span className="font-heading text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F5F4DC] bg-[#001F19]/75 backdrop-blur-sm px-3.5 py-1.5">
+              <span className="inline-flex items-center gap-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.18em] text-[#C8F34A] bg-[#001F19]/82 border border-[#C8F34A]/30 rounded-full backdrop-blur-md px-3.5 py-1.5">
+                <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
                 {activeSlide.tag}
               </span>
-              <span className="font-serif-editorial text-sm text-[#F5F4DC]/90 hidden sm:inline">
+              <span className="hidden sm:inline-flex items-center gap-1.5 font-serif-editorial text-sm text-[#F5F4DC]/95">
+                <MapPin className="w-3.5 h-3.5 text-[#C8F34A]" aria-hidden="true" />
                 {activeSlide.meta}
               </span>
             </div>
           </div>
 
           {/* Right 5 Columns — Contrasting Warm Ivory Editorial Panel */}
-          <div className="lg:col-span-5 bg-[#F5F4DC] text-[#063D30] p-8 sm:p-12 lg:p-14 flex flex-col justify-between min-h-[360px] lg:min-h-[560px]">
+          <div className="lg:col-span-5 tlb-card-ivory text-[#063D30] p-8 sm:p-12 lg:p-14 flex flex-col justify-between min-h-[360px] lg:min-h-[560px]">
             <div className="space-y-6">
-              <p className="font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-[#063D30]/70">
-                {activeSlide.eyebrow}
-              </p>
+              <div className="flex items-center justify-between gap-3">
+                <span className="inline-flex items-center gap-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.2em] text-[#063D30]">
+                  <Quote className="w-3.5 h-3.5 text-[#39B96B]" aria-hidden="true" />
+                  {activeSlide.eyebrow}
+                </span>
+                <div className="flex items-center gap-0.5 text-[#063D30]" aria-hidden="true">
+                  {[1, 2, 3, 4, 5].map((s) => (
+                    <Star key={s} className="w-3.5 h-3.5 fill-[#063D30] text-[#063D30]" />
+                  ))}
+                </div>
+              </div>
 
               <AnimatePresence mode="wait">
                 <motion.div
@@ -774,18 +861,18 @@ export const HomePage: React.FC<HomePageProps> = ({
                   transition={{ duration: 0.35 }}
                   className="space-y-5"
                 >
-                  <blockquote className="font-serif font-medium text-2xl sm:text-[30px] leading-[1.3] text-[#001F19]">
+                  <blockquote className="font-serif font-medium text-2xl sm:text-[30px] leading-[1.28] text-[#001F19]">
                     &ldquo;{activeSlide.quote}&rdquo;
                   </blockquote>
-                  <p className="font-heading text-xs font-semibold uppercase tracking-[0.14em] text-[#063D30]">
-                    — {activeSlide.author}
+                  <p className="inline-flex items-center gap-2 font-heading text-xs font-bold uppercase tracking-[0.14em] text-[#063D30]">
+                    <GraduationCap className="w-4 h-4 text-[#39B96B]" aria-hidden="true" />
+                    <span>{activeSlide.author}</span>
                   </p>
                 </motion.div>
               </AnimatePresence>
             </div>
 
-            <div className="pt-10 flex items-center justify-between gap-4 border-t border-[#063D30]/15 mt-8">
-              {/* Minimal dot indicators */}
+            <div className="pt-8 flex items-center justify-between gap-4 border-t border-[#063D30]/15 mt-8">
               <div className="flex items-center gap-2">
                 {spotlightSlides.map((s, idx) => (
                   <button
@@ -795,7 +882,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     aria-label={`Show story ${idx + 1}`}
                     className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                       idx === slideIdx % spotlightSlides.length
-                        ? 'w-7 bg-[#063D30]'
+                        ? 'w-8 bg-[#063D30]'
                         : 'w-2 bg-[#063D30]/25 hover:bg-[#063D30]/55'
                     }`}
                   />
@@ -809,7 +896,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     setSlideIdx((prev) => (prev - 1 + spotlightSlides.length) % spotlightSlides.length)
                   }
                   aria-label="Previous story"
-                  className="w-9 h-9 rounded-full border border-[#063D30]/25 flex items-center justify-center text-[#063D30] hover:bg-[#063D30] hover:text-[#F5F4DC] transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-[10px] border border-[#063D30]/25 bg-[#FFFFFF] flex items-center justify-center text-[#063D30] hover:bg-[#063D30] hover:text-[#C8F34A] transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                 </button>
@@ -817,16 +904,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                   type="button"
                   onClick={() => setSlideIdx((prev) => (prev + 1) % spotlightSlides.length)}
                   aria-label="Next story"
-                  className="w-9 h-9 rounded-full border border-[#063D30]/25 flex items-center justify-center text-[#063D30] hover:bg-[#063D30] hover:text-[#F5F4DC] transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-[10px] border border-[#063D30]/25 bg-[#FFFFFF] flex items-center justify-center text-[#063D30] hover:bg-[#063D30] hover:text-[#C8F34A] transition-colors cursor-pointer"
                 >
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setReviewFormOpen((v) => !v)}
-                  className="ml-2 text-[10px] font-heading font-semibold uppercase tracking-[0.14em] text-[#063D30] underline underline-offset-4 hover:text-[#39B96B] transition-colors cursor-pointer"
+                  className="ml-1 inline-flex items-center gap-1.5 px-3 py-2 tlb-btn-secondary text-[10px] uppercase cursor-pointer"
                 >
-                  {reviewFormOpen ? 'Close' : 'Share Story'}
+                  <Sparkles className="w-3 h-3" aria-hidden="true" />
+                  <span>{reviewFormOpen ? 'Close' : 'Share'}</span>
                 </button>
               </div>
             </div>
@@ -877,19 +965,22 @@ export const HomePage: React.FC<HomePageProps> = ({
                         />
                         <div className="flex items-center justify-between gap-3">
                           <div className="flex items-center gap-1 text-xs text-[#063D30]">
-                            <span>Rating:</span>
+                            <span className="mr-1 font-semibold">Rating:</span>
                             {[1, 2, 3, 4, 5].map((n) => (
                               <button
                                 key={n}
                                 type="button"
                                 onClick={() => setRating(n)}
-                                className={`w-6 h-6 rounded-full text-[11px] font-bold cursor-pointer ${
-                                  rating >= n
-                                    ? 'bg-[#063D30] text-[#C8F34A]'
-                                    : 'bg-[#D9DFCE] text-[#202823]'
-                                }`}
+                                aria-label={`Rate ${n} stars`}
+                                className="p-0.5 cursor-pointer"
                               >
-                                {n}
+                                <Star
+                                  className={`w-4 h-4 transition-colors ${
+                                    rating >= n
+                                      ? 'fill-[#063D30] text-[#063D30]'
+                                      : 'text-[#063D30]/30'
+                                  }`}
+                                />
                               </button>
                             ))}
                           </div>
@@ -897,7 +988,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                             type="submit"
                             loading={reviewBusy}
                             loadingLabel="Sending..."
-                            className="px-4 py-2 tlb-btn-dark text-[11px] uppercase rounded-[3px] cursor-pointer"
+                            className="px-4 py-2 tlb-btn-dark text-[11px] uppercase cursor-pointer"
                           >
                             Submit
                           </ProgressSubmitButton>
@@ -917,51 +1008,54 @@ export const HomePage: React.FC<HomePageProps> = ({
           ==================================================================== */}
       <section className="w-full grid grid-cols-1 lg:grid-cols-2">
         {/* Left: Warm Ivory Editorial Narrative */}
-        <div className="bg-[#F5F4DC] text-[#001F19] px-8 sm:px-14 lg:px-20 py-20 sm:py-28 flex flex-col justify-center">
+        <div className="bg-[#F5F4DC] tlb-bg-dot-ivory text-[#001F19] px-8 sm:px-14 lg:px-20 py-20 sm:py-28 flex flex-col justify-center">
           <div className="max-w-lg space-y-6">
-            <p className="font-heading text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#063D30]">
+            <span className="tlb-eyebrow-light">
+              <Sparkles className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
               From concept to batch handover
-            </p>
+            </span>
             <h2
-              className="font-serif font-medium text-[#001F19] leading-[1.08] tracking-[-0.02em]"
-              style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.4rem)' }}
+              className="font-serif font-medium text-[#001F19] leading-[1.06] tracking-[-0.03em]"
+              style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.45rem)' }}
             >
-              From low-key ideas to your own batch identity.
+              From low-key ideas to your own <span className="font-editorial-italic text-[#063D30]">batch identity.</span>
             </h2>
-            <p className="text-sm sm:text-base text-[#202823]/80 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#202823]/82 leading-relaxed">
               Most batch orders get stuck chasing scattered printers, inconsistent sizing, and
               watered-down mockups. THE LAST BENCH brings design direction, fabric sourcing,
               embroidery, and milestone tracking into one thoughtful workflow.
             </p>
             <p className="text-sm text-[#43544B] leading-relaxed">
-              Every rupee of your batch budget goes into apparel students feel proud wearing on
+              Every taka of your batch budget goes into apparel students feel proud wearing on
               campus — and keeping long after graduation.
             </p>
             <div className="pt-2 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => onNavigate('custom-order')}
-                className="inline-flex items-center gap-2 px-6 py-3 tlb-btn-dark text-[11px] uppercase rounded-[3px] cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 tlb-btn-dark text-[11px] uppercase cursor-pointer"
               >
-                Start Custom Batch
+                <Scissors className="w-3.5 h-3.5 text-[#C8F34A]" aria-hidden="true" />
+                <span>Start Custom Batch</span>
                 <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('shop')}
-                className="inline-flex items-center gap-2 px-6 py-3 tlb-btn-secondary text-[11px] font-heading font-semibold uppercase tracking-[0.1em] rounded-[3px] cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 tlb-btn-secondary text-[11px] uppercase cursor-pointer"
               >
-                Browse Silhouettes
+                <Shirt className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Browse Silhouettes</span>
               </button>
             </div>
           </div>
         </div>
 
         {/* Right: Midnight Visual Stage Contrasting Standard vs TLB Fresh Lime Pillar */}
-        <div className="bg-[#001F19] px-6 sm:px-12 lg:px-16 py-20 sm:py-24 flex items-end justify-center gap-5 sm:gap-8">
+        <div className="bg-[#001F19] tlb-bg-grid-dark px-6 sm:px-12 lg:px-16 py-20 sm:py-24 flex items-end justify-center gap-5 sm:gap-8">
           {/* Muted Traditional Printer Box */}
           <div className="w-36 sm:w-44 pb-3 flex flex-col items-center">
-            <div className="w-full bg-[#3A433E]/60 border border-[#A5C99A]/15 px-4 py-7 text-center text-[#F5F4DC]/75">
+            <div className="w-full rounded-[16px] bg-[#3A433E]/55 border border-[#A5C99A]/15 px-4 py-7 text-center text-[#F5F4DC]/75">
               <Minus className="w-4 h-4 mx-auto mb-3 opacity-60" aria-hidden="true" />
               <p className="font-heading text-[10px] font-semibold uppercase tracking-[0.14em] leading-relaxed">
                 Generic bulk prints with zero design direction
@@ -973,33 +1067,36 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Towering Fresh Lime THE LAST BENCH Column */}
-          <div className="w-52 sm:w-64 flex flex-col items-center">
-            <div className="w-full bg-[#C8F34A] text-[#001F19] p-6 sm:p-7 shadow-[0_24px_60px_-20px_rgba(200,243,74,0.45)] space-y-5">
-              <p className="font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-center border-b border-[#001F19]/20 pb-3">
+          <div className="w-56 sm:w-72 flex flex-col items-center">
+            <div className="w-full rounded-[22px] bg-gradient-to-b from-[#D9FA70] to-[#C2EF3E] text-[#001F19] p-6 sm:p-7 shadow-[0_26px_64px_-18px_rgba(200,243,74,0.5),inset_0_1px_0_rgba(255,255,255,0.75)] space-y-4">
+              <p className="flex items-center justify-center gap-2 font-heading text-[10px] font-extrabold uppercase tracking-[0.16em] border-b border-[#001F19]/20 pb-3">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 Included With Every Batch
               </p>
-              <ul className="space-y-2.5 text-[11px] font-heading font-semibold uppercase tracking-[0.06em]">
+              <ul className="space-y-2.5 text-[11px] font-heading font-bold uppercase tracking-[0.05em]">
                 {[
-                  'Custom Hoodies & Fleece',
-                  'Varsity & Outerwear',
-                  'Oversized Campus Tees',
-                  'Free Design on 150+ Hoodies',
-                  'Digital Mockup Approval',
-                  'Individual Names & Rolls',
-                  'High-Density Embroidery',
-                  'Full Quality Inspection',
-                  'Live Order Tracking',
-                  'Nationwide BD Delivery',
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-2 leading-tight">
-                    <Check className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#063D30]" aria-hidden="true" />
-                    <span>{item}</span>
+                  { icon: Shirt, label: 'Custom Hoodies & Fleece' },
+                  { icon: Award, label: 'Varsity & Outerwear' },
+                  { icon: Layers, label: 'Oversized Campus Tees' },
+                  { icon: Sparkles, label: 'Free Design on 150+ Hoodies' },
+                  { icon: Eye, label: 'Digital Mockup Approval' },
+                  { icon: Tag, label: 'Individual Names & Rolls' },
+                  { icon: Scissors, label: 'High-Density Embroidery' },
+                  { icon: ShieldCheck, label: 'Full Quality Inspection' },
+                  { icon: PackageCheck, label: 'Live Order Tracking' },
+                  { icon: Truck, label: 'Nationwide BD Delivery' },
+                ].map(({ icon: Icon, label }) => (
+                  <li key={label} className="flex items-center gap-2.5 leading-tight">
+                    <span className="w-5 h-5 rounded-[6px] bg-[#001F19]/10 flex items-center justify-center shrink-0">
+                      <Icon className="w-3 h-3 text-[#063D30]" strokeWidth={2.2} aria-hidden="true" />
+                    </span>
+                    <span>{label}</span>
                   </li>
                 ))}
               </ul>
             </div>
             <div className="mt-6 flex items-center justify-center">
-              <TlbDeskLockupSvg variant="dark" layout="wordmark" className="w-36 sm:w-44 h-auto" />
+              <TlbDeskLockupSvg variant="dark" layout="wordmark" className="w-40 sm:w-48 h-auto" />
             </div>
           </div>
         </div>
@@ -1026,33 +1123,35 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="rounded-[16px] bg-[#FFFFFF] text-[#202823] overflow-hidden">
                 {/* Browser-style minimalist header */}
                 <div className="bg-[#F5F4DC] border-b border-[#D9DFCE] px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-[#063D30]/25" />
                     <span className="w-2.5 h-2.5 rounded-full bg-[#063D30]/25" />
                     <span className="w-2.5 h-2.5 rounded-full bg-[#39B96B]" />
-                    <span className="ml-2 font-heading text-[10px] font-semibold uppercase tracking-[0.14em] text-[#063D30]">
+                    <span className="ml-2 inline-flex items-center gap-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.14em] text-[#063D30]">
+                      <Sparkles className="w-3 h-3 text-[#39B96B]" aria-hidden="true" />
                       THE LAST BENCH · Batch Studio
                     </span>
                   </div>
                   <div className="flex items-center gap-1 bg-[#FFFFFF] p-1 rounded-full border border-[#D9DFCE]">
                     {(
                       [
-                        ['estimator', 'Estimator'],
-                        ['tracker', 'Tracker'],
-                        ['fit', 'Fit Matrix'],
+                        ['estimator', 'Estimator', Calculator],
+                        ['tracker', 'Tracker', PackageCheck],
+                        ['fit', 'Fit Matrix', Ruler],
                       ] as const
-                    ).map(([id, label]) => (
+                    ).map(([id, label, Icon]) => (
                       <button
                         key={id}
                         type="button"
                         onClick={() => setConsoleTab(id)}
-                        className={`px-3 py-1 rounded-full text-[10px] font-heading font-semibold uppercase tracking-[0.1em] transition-colors cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-heading font-bold uppercase tracking-[0.1em] transition-all cursor-pointer ${
                           consoleTab === id
-                            ? 'bg-[#063D30] text-[#C8F34A]'
+                            ? 'bg-[#063D30] text-[#C8F34A] shadow-sm'
                             : 'text-[#43544B] hover:text-[#063D30]'
                         }`}
                       >
-                        {label}
+                        <Icon className="w-3 h-3" aria-hidden="true" />
+                        <span>{label}</span>
                       </button>
                     ))}
                   </div>
@@ -1107,8 +1206,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                           </div>
                         </div>
                       </div>
-                      <div className="md:col-span-5 bg-[#F5F4DC] border border-[#D9DFCE] p-5 space-y-3">
-                        <p className="font-heading text-[10px] font-semibold uppercase tracking-[0.16em] text-[#063D30]/70">
+                      <div className="md:col-span-5 tlb-card-ivory p-5 space-y-3">
+                        <p className="inline-flex items-center gap-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-[#063D30]/75">
+                          <BadgeCheck className="w-3.5 h-3.5 text-[#39B96B]" aria-hidden="true" />
                           Batch Eligibility
                         </p>
                         <p className="font-serif text-2xl font-medium text-[#001F19]">
@@ -1122,9 +1222,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                         <button
                           type="button"
                           onClick={() => onNavigate('custom-order')}
-                          className="w-full py-2.5 tlb-btn-dark text-[10px] uppercase rounded-[3px] cursor-pointer"
+                          className="w-full inline-flex items-center justify-center gap-2 py-2.5 tlb-btn-dark text-[10px] uppercase cursor-pointer"
                         >
-                          Request Exact Quote
+                          <Sparkles className="w-3 h-3 text-[#C8F34A]" aria-hidden="true" />
+                          <span>Request Exact Quote</span>
+                          <ArrowRight className="w-3 h-3" aria-hidden="true" />
                         </button>
                       </div>
                     </div>
@@ -1221,15 +1323,16 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="w-full bg-[#FFFFFF] py-20 sm:py-24 px-4 sm:px-6 lg:px-10">
         <div className="max-w-[1360px] mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#D9DFCE] pb-6">
-            <div>
-              <p className="font-heading text-[10px] font-semibold uppercase tracking-[0.2em] text-[#063D30]">
+            <div className="space-y-2.5">
+              <span className="tlb-eyebrow-light">
+                <Layers className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
                 The Collection
-              </p>
+              </span>
               <h2
-                className="font-serif font-medium text-[#001F19] leading-[1.08] mt-1.5"
-                style={{ fontSize: 'clamp(1.9rem, 3.5vw, 2.9rem)' }}
+                className="font-serif font-medium text-[#001F19] leading-[1.06]"
+                style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)' }}
               >
-                Pieces made to keep.
+                Pieces made to <span className="font-editorial-italic text-[#063D30]">keep.</span>
               </h2>
             </div>
 
@@ -1241,13 +1344,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                       key={cat}
                       type="button"
                       onClick={() => setActiveCategory(cat)}
-                      className={`px-3.5 py-1.5 text-[11px] font-heading font-semibold uppercase tracking-[0.1em] border transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11px] font-heading font-bold uppercase tracking-[0.09em] border transition-all cursor-pointer ${
                         activeCategory === cat
-                          ? 'bg-[#063D30] text-[#F5F4DC] border-[#063D30]'
-                          : 'bg-transparent text-[#063D30] border-[#D9DFCE] hover:border-[#063D30]'
+                          ? 'bg-[#063D30] text-[#C8F34A] border-[#063D30] shadow-sm'
+                          : 'bg-[#FFFFFF] text-[#063D30] border-[#D9DFCE] hover:border-[#063D30]'
                       }`}
                     >
-                      {cat}
+                      <Tag className="w-3 h-3" aria-hidden="true" />
+                      <span>{cat}</span>
                     </button>
                   ))}
                 </LayoutGroup>
@@ -1255,9 +1359,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('shop')}
-                className="ml-2 inline-flex items-center gap-1.5 text-[11px] font-heading font-semibold uppercase tracking-[0.12em] text-[#063D30] underline underline-offset-4 hover:text-[#39B96B] cursor-pointer"
+                className="ml-1 inline-flex items-center gap-1.5 px-4 py-2 tlb-btn-secondary text-[11px] uppercase cursor-pointer"
               >
-                View All
+                <span>View All</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -1270,7 +1374,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               {filteredProducts.map((product) => (
                 <article
                   key={product.id}
-                  className="group flex flex-col bg-[#FFFFFF] border border-[#D9DFCE] hover:border-[#063D30] transition-colors"
+                  className="group flex flex-col tlb-card-lux overflow-hidden"
                 >
                   <div className="relative aspect-[4/5] overflow-hidden bg-[#F5F4DC]">
                     <button
@@ -1295,8 +1399,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
                   <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                     <div>
-                      <div className="flex items-center justify-between gap-2 text-[10px] font-heading font-semibold uppercase tracking-[0.14em] text-[#43544B]">
-                        <span>{product.category}</span>
+                      <div className="flex items-center justify-between gap-2 text-[10px] font-heading font-bold uppercase tracking-[0.13em] text-[#43544B]">
+                        <span className="inline-flex items-center gap-1">
+                          <Shirt className="w-3 h-3 text-[#39B96B]" aria-hidden="true" />
+                          {product.category}
+                        </span>
                         <div className="flex items-center gap-1">
                           {product.colors.slice(0, 3).map((c) => (
                             <span
@@ -1317,11 +1424,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                       </button>
                     </div>
                     <div className="flex items-center justify-between pt-3 border-t border-[#D9DFCE]">
-                      <span className="text-sm font-semibold tabular-nums text-[#063D30]">
+                      <span className="font-mono text-sm font-bold text-[#063D30]">
                         ৳{product.basePriceBdt.toLocaleString()}
                       </span>
-                      <span className="text-[10px] font-heading uppercase tracking-[0.12em] text-[#43544B]">
-                        MOQ {product.moq} pcs
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F5F4DC] text-[10px] font-heading font-bold uppercase tracking-[0.1em] text-[#063D30]">
+                        <Layers className="w-3 h-3 text-[#39B96B]" aria-hidden="true" />
+                        MOQ {product.moq}
                       </span>
                     </div>
                   </div>
@@ -1354,7 +1462,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   key={item.title}
                   type="button"
                   onClick={() => onOrderCategory(item.cat)}
-                  className="group text-left border border-[#D9DFCE] hover:border-[#063D30] transition-colors cursor-pointer bg-[#FFFFFF]"
+                  className="group text-left tlb-card-lux overflow-hidden cursor-pointer"
                 >
                   <div className="aspect-[4/5] overflow-hidden bg-[#F5F4DC]">
                     <ResilientImage
@@ -1368,7 +1476,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <h3 className="font-serif text-xl font-medium text-[#001F19]">{item.title}</h3>
                       <p className="text-xs text-[#43544B] mt-1">{item.sub}</p>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-[#063D30] shrink-0" />
+                    <span className="tlb-icon-box-sm">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </span>
                   </div>
                 </button>
               ))}
@@ -1380,16 +1490,17 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ====================================================================
           BAND 9.5 — EDITORIAL LOOKBOOK GALLERY (Warm Ivory #F5F4DC)
           ==================================================================== */}
-      <section className="w-full bg-[#F5F4DC] py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-[#D9DFCE]">
+      <section className="w-full bg-[#F5F4DC] tlb-bg-dot-ivory py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-[#D9DFCE]">
         <div className="max-w-[1440px] mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <p className="font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-[#063D30]">
+            <div className="space-y-2.5">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#063D30] text-[#C8F34A] font-heading text-[10px] font-bold uppercase tracking-[0.2em]">
+                <Camera className="w-3.5 h-3.5" aria-hidden="true" />
                 Visual Journal · Authentic Moments
-              </p>
+              </span>
               <h2
-                className="font-serif font-medium text-[#001F19] leading-[1.08] mt-2"
-                style={{ fontSize: 'clamp(2rem, 3.8vw, 3.1rem)' }}
+                className="font-serif font-medium text-[#001F19] leading-[1.06]"
+                style={{ fontSize: 'clamp(2rem, 3.8vw, 3.2rem)' }}
               >
                 Worn on campus.{' '}
                 <span className="font-editorial-italic text-[#063D30]">Kept for life.</span>
@@ -1401,11 +1512,11 @@ export const HomePage: React.FC<HomePageProps> = ({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {LOOKBOOK_GALLERY.map((item, idx) => (
               <figure
                 key={item.src}
-                className={`group relative overflow-hidden bg-[#001F19] ${
+                className={`group relative overflow-hidden rounded-[18px] bg-[#001F19] border border-[#063D30]/12 shadow-[0_14px_34px_-20px_rgba(0,31,25,0.4)] ${
                   idx === 0 || idx === 5
                     ? 'col-span-2 aspect-[16/10]'
                     : 'aspect-[4/5]'
@@ -1416,10 +1527,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                   alt={item.alt}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#001F19]/80 via-[#001F19]/10 to-transparent opacity-90 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#001F19]/82 via-[#001F19]/12 to-transparent opacity-92 group-hover:opacity-100 transition-opacity" />
                 <figcaption className="absolute bottom-0 inset-x-0 p-4 sm:p-5 text-[#F5F4DC]">
-                  <span className="block font-heading text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C8F34A]">
-                    {String(idx + 1).padStart(2, '0')} · {item.label}
+                  <span className="inline-flex items-center gap-1.5 font-heading text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.18em] text-[#C8F34A]">
+                    <Camera className="w-3 h-3" aria-hidden="true" />
+                    <span className="font-mono">{String(idx + 1).padStart(2, '0')}</span>
+                    <span>· {item.label}</span>
                   </span>
                   <span className="block font-serif text-base sm:text-lg leading-snug mt-1">
                     {item.caption}
@@ -1486,24 +1599,37 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         {/* Uncluttered Central Arch CTA */}
         <div className="relative z-10 max-w-2xl mx-auto text-center px-6 pt-28 sm:pt-44 pb-16 space-y-6">
+          <span className="tlb-eyebrow-dark">
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+            Ready to Begin?
+          </span>
           <h2
-            className="font-serif font-medium text-[#C8F34A] leading-[1.08] tracking-[-0.02em]"
-            style={{ fontSize: 'clamp(2.2rem, 4.8vw, 4rem)' }}
+            className="font-serif font-medium text-[#C8F34A] leading-[1.06] tracking-[-0.03em]"
+            style={{ fontSize: 'clamp(2.2rem, 4.8vw, 4.1rem)' }}
           >
-            Make your last days last forever.
+            Make your last days <span className="font-editorial-italic text-[#FFFFFF]">last forever.</span>
           </h2>
           <p className="text-sm sm:text-base text-[#F5F4DC]/85 leading-relaxed max-w-lg mx-auto">
             Turn your batch memories into something you can wear, share, and keep. We collaborate
             with your committee from first sketch to final campus handover.
           </p>
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => onNavigate('custom-order')}
-              className="inline-flex items-center gap-2 px-7 py-3.5 tlb-btn-primary text-xs rounded-[3px] cursor-pointer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 tlb-btn-primary text-xs cursor-pointer"
             >
-              Start Your Batch Collection
+              <Scissors className="w-4 h-4" aria-hidden="true" />
+              <span>Start Your Batch Collection</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('track')}
+              className="inline-flex items-center gap-2 px-6 py-3.5 tlb-btn-ghost-dark text-xs uppercase cursor-pointer"
+            >
+              <PackageCheck className="w-4 h-4 text-[#C8F34A]" aria-hidden="true" />
+              <span>Track an Order</span>
             </button>
           </div>
         </div>

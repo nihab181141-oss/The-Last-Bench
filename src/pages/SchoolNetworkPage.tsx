@@ -1,5 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { Building2, CheckCircle2, Layers, ShieldCheck, Users } from 'lucide-react';
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  GraduationCap,
+  Layers,
+  Mail,
+  MapPin,
+  Phone,
+  ShieldCheck,
+  Sparkles,
+  Truck,
+  User,
+  Users,
+} from 'lucide-react';
 import { motion } from 'motion/react';
 import {
   CatalogSkeletonGrid,
@@ -75,12 +89,13 @@ export const SchoolNetworkPage: React.FC = () => {
         />
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <TlbDeskLockupSvg variant="dark" className="w-24 sm:w-28 h-auto" />
-            <div className="font-heading text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8F34A]">
+            <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-32 h-auto" />
+            <span className="tlb-eyebrow-dark">
+              <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
               The Last Bench · Institutional Network
-            </div>
+            </span>
             <h1
-              className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.02em] text-balance"
+              className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.03em] text-balance"
               style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.75rem)' }}
             >
               Custom merch for{' '}
@@ -94,10 +109,11 @@ export const SchoolNetworkPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="lg:col-span-5 rounded-[6px] bg-[#063D30]/92 backdrop-blur-sm border border-[#C8F34A]/25 p-7 sm:p-9 space-y-5">
+          <div className="lg:col-span-5 tlb-card-dark p-7 sm:p-9 space-y-5">
             <TlbDeskLockupSvg variant="dark" layout="wordmark" className="w-48 sm:w-56 h-auto" />
             <div className="space-y-2 border-t border-[#FFFFFF]/15 pt-4">
-              <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C8F34A]">
+              <div className="inline-flex items-center gap-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.2em] text-[#C8F34A]">
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
                 Free Designer Offer · 150+ Hoodies
               </div>
               <p className="text-sm text-[#D6E7DE] leading-relaxed">
@@ -143,11 +159,11 @@ export const SchoolNetworkPage: React.FC = () => {
             return (
               <div
                 key={item.title}
-                className="rounded-[6px] border border-[#D9DFCE] bg-[#FAF9EC] p-6 sm:p-7 space-y-3.5"
+                className="group tlb-card-ivory p-6 sm:p-7 space-y-4"
               >
                 <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-[4px] bg-[#001F19] flex items-center justify-center">
-                    <Icon className="w-4.5 h-4.5 text-[#C8F34A]" aria-hidden="true" />
+                  <div className="tlb-icon-box-dark">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <span className="font-mono text-xs font-bold text-[#063D30]">{item.num}</span>
                 </div>
@@ -217,13 +233,18 @@ export const SchoolNetworkPage: React.FC = () => {
               {schools.map((sch) => (
                 <div
                   key={sch.id}
-                  className="p-6 rounded-[6px] border border-[#D9DFCE] bg-[#FFFFFF] space-y-1.5"
+                  className="group tlb-card-lux p-6 space-y-2"
                 >
-                  <div className="font-heading text-[10px] font-semibold text-[#063D30] uppercase tracking-[0.18em]">
-                    {sch.institutionType}
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-heading text-[10px] font-bold text-[#063D30] uppercase tracking-[0.15em]">
+                      <Building2 className="w-3.5 h-3.5 text-[#39B96B]" aria-hidden="true" />
+                      {sch.institutionType}
+                    </span>
+                    <CheckCircle2 className="w-4 h-4 text-[#39B96B]" aria-hidden="true" />
                   </div>
                   <div className="font-serif font-medium text-2xl text-[#001F19]">{sch.name}</div>
-                  <div className="text-xs text-[#43544B]">
+                  <div className="inline-flex items-center gap-1.5 text-xs text-[#43544B]">
+                    <MapPin className="w-3.5 h-3.5 text-[#063D30]/60" aria-hidden="true" />
                     {sch.city}, {sch.district}
                   </div>
                 </div>
@@ -248,12 +269,21 @@ export const SchoolNetworkPage: React.FC = () => {
               Whether you are a school administrator, faculty advisor, club president, or senior
               batch committee, tell us about your institution and upcoming events.
             </p>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#43544B] pt-2 border-t border-[#D9DFCE]">
-              <li className="pt-2">• Minimum cohort size: 20 units per product style</li>
-              <li>• Delivery coverage across Bangladesh</li>
-              <li>• Dedicated coordinator assigned upon review</li>
+            <ul className="space-y-2.5 text-xs sm:text-sm text-[#43544B] pt-3 border-t border-[#D9DFCE]">
+              <li className="flex items-center gap-2 pt-1">
+                <Layers className="w-4 h-4 text-[#39B96B] shrink-0" aria-hidden="true" />
+                <span>Minimum cohort size: 20 units per product style</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <Truck className="w-4 h-4 text-[#39B96B] shrink-0" aria-hidden="true" />
+                <span>Delivery coverage across Bangladesh</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <User className="w-4 h-4 text-[#39B96B] shrink-0" aria-hidden="true" />
+                <span>Dedicated coordinator assigned upon review</span>
+              </li>
             </ul>
-            <div className="aspect-[16/10] rounded-[6px] overflow-hidden border border-[#D9DFCE] mt-4">
+            <div className="aspect-[16/10] rounded-[18px] overflow-hidden border border-[#D9DFCE] mt-4 shadow-sm">
               <ResilientImage
                 src={BRAND_IMAGES.communityLife}
                 alt="Student community wearing custom batch merchandise"
@@ -262,7 +292,7 @@ export const SchoolNetworkPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-[6px] border border-[#D9DFCE] bg-[#FAF9EC] p-7 sm:p-10">
+          <div className="lg:col-span-7 tlb-card-ivory p-7 sm:p-10">
             {submitted ? (
               <div className="space-y-4 py-4">
                 <div className="flex items-center gap-2.5 text-[#063D30] font-serif font-medium text-3xl">
@@ -361,9 +391,11 @@ export const SchoolNetworkPage: React.FC = () => {
                   type="submit"
                   loading={submitting}
                   loadingLabel="Submitting Inquiry..."
-                  className="w-full min-h-[50px] py-3.5 rounded-[3px] tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer"
+                  className="w-full min-h-[52px] inline-flex items-center justify-center gap-2 py-3.5 tlb-btn-primary text-[11px] cursor-pointer"
                 >
-                  Submit School Partnership Inquiry
+                  <Mail className="w-4 h-4" aria-hidden="true" />
+                  <span>Submit School Partnership Inquiry</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </ProgressSubmitButton>
               </form>
             )}

@@ -1,5 +1,21 @@
 import React, { useEffect, useState } from 'react';
-import { Award, Check, Copy, Send, ShieldCheck } from 'lucide-react';
+import {
+  Award,
+  BadgePercent,
+  Check,
+  Copy,
+  Crown,
+  Megaphone,
+  Medal,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  TrendingUp,
+  Trophy,
+  User,
+  Users,
+  Wallet,
+} from 'lucide-react';
 import { ProgressSubmitButton } from '../components/motion/PremiumInteractions';
 import { ResilientImage } from '../components/ResilientImage';
 import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
@@ -150,12 +166,13 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
         />
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <TlbDeskLockupSvg variant="dark" className="w-24 sm:w-28 h-auto" />
-            <div className="font-heading text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8F34A]">
+            <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-32 h-auto" />
+            <span className="tlb-eyebrow-dark">
+              <Award className="w-3.5 h-3.5" aria-hidden="true" />
               The Last Bench · Campus Distribution Network
-            </div>
+            </span>
             <h1
-              className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.02em] text-balance"
+              className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.03em] text-balance"
               style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.75rem)' }}
             >
               Represent{' '}
@@ -169,32 +186,35 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
           </div>
 
           <div className="lg:col-span-5 grid grid-cols-3 gap-3">
-            <div className="rounded-[6px] bg-[#063D30]/92 border border-[#FFFFFF]/15 p-5">
-              <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A5C99A]">
+            <div className="tlb-card-dark p-5 space-y-2">
+              <BadgePercent className="w-4 h-4 text-[#A5C99A]" aria-hidden="true" />
+              <div className="font-heading text-[10px] font-bold uppercase tracking-[0.14em] text-[#A5C99A]">
                 Starter
               </div>
-              <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#FFFFFF] mt-1.5">
+              <div className="text-2xl sm:text-3xl font-bold font-mono text-[#FFFFFF]">
                 {settings.starterCommissionRate}%
               </div>
-              <div className="text-[11px] text-[#C6DCD0] mt-1">Initial tier</div>
+              <div className="text-[11px] text-[#C6DCD0]">Initial tier</div>
             </div>
-            <div className="rounded-[6px] bg-[#F5F4DC] border border-[#D9DFCE] p-5">
-              <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.16em] text-[#063D30]">
+            <div className="tlb-card-ivory p-5 space-y-2">
+              <TrendingUp className="w-4 h-4 text-[#063D30]" aria-hidden="true" />
+              <div className="font-heading text-[10px] font-bold uppercase tracking-[0.14em] text-[#063D30]">
                 Active
               </div>
-              <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#001F19] mt-1.5">
+              <div className="text-2xl sm:text-3xl font-bold font-mono text-[#001F19]">
                 {settings.activeCommissionRate}%
               </div>
-              <div className="text-[11px] text-[#43544B] mt-1">Batch leads</div>
+              <div className="text-[11px] text-[#43544B]">Batch leads</div>
             </div>
-            <div className="rounded-[6px] bg-[#C8F34A] border border-[#C8F34A] p-5 text-[#001F19]">
-              <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.16em] text-[#001F19]/80">
+            <div className="rounded-[18px] bg-gradient-to-b from-[#D9FA70] to-[#C2EF3E] border border-[#B5E131] p-5 text-[#001F19] shadow-[0_14px_30px_-14px_rgba(200,243,74,0.65)] space-y-2">
+              <Crown className="w-4 h-4 text-[#063D30]" aria-hidden="true" />
+              <div className="font-heading text-[10px] font-bold uppercase tracking-[0.14em] text-[#001F19]/80">
                 Top Tier
               </div>
-              <div className="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums text-[#001F19] mt-1.5">
+              <div className="text-2xl sm:text-3xl font-extrabold font-mono text-[#001F19]">
                 {settings.topPerformerCommissionRate}%
               </div>
-              <div className="text-[11px] text-[#001F19]/75 mt-1">Multi-batch</div>
+              <div className="text-[11px] text-[#001F19]/75">Multi-batch</div>
             </div>
           </div>
         </div>
@@ -211,32 +231,40 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
               {[
                 {
                   num: '01',
+                  icon: User,
                   title: 'Sign in & apply',
                   desc: 'Submit your campus details and batch/club role using your Google account.',
                 },
                 {
                   num: '02',
+                  icon: ShieldCheck,
                   title: 'Get approved & code',
                   desc: 'Receive your personal Ambassador ID and shareable referral code.',
                 },
                 {
                   num: '03',
+                  icon: Wallet,
                   title: 'Refer & earn',
                   desc: 'Log batch leads in your portal and earn commissions on verified paid orders.',
                 },
-              ].map((step) => (
+              ].map(({ num, icon: Icon, title, desc }) => (
                 <div
-                  key={step.num}
-                  className="rounded-[6px] border border-[#D9DFCE] bg-[#FAF9EC] p-7 space-y-2.5"
+                  key={num}
+                  className="group tlb-card-ivory p-7 space-y-3"
                 >
-                  <div className="font-mono text-xs font-bold text-[#063D30]">{step.num}</div>
-                  <div className="font-serif font-medium text-2xl text-[#001F19]">{step.title}</div>
-                  <p className="text-xs sm:text-sm text-[#43544B] leading-relaxed">{step.desc}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="tlb-icon-box-dark">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                    <span className="font-mono text-xs font-bold text-[#063D30]">{num}</span>
+                  </div>
+                  <div className="font-serif font-medium text-2xl text-[#001F19]">{title}</div>
+                  <p className="text-xs sm:text-sm text-[#43544B] leading-relaxed">{desc}</p>
                 </div>
               ))}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 rounded-[6px] overflow-hidden border border-[#D9DFCE] bg-[#F5F4DC]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 rounded-[22px] overflow-hidden border border-[#D9DFCE] bg-[#F5F4DC] shadow-sm">
               <div className="lg:col-span-5 relative min-h-[260px]">
                 <ResilientImage
                   src={BRAND_IMAGES.teamCollab}
@@ -245,9 +273,10 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                 />
               </div>
               <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center space-y-5">
-                <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.2em] text-[#063D30]">
+                <span className="tlb-eyebrow-light w-fit">
+                  <Sparkles className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
                   Ambassador Access
-                </div>
+                </span>
                 <h2 className="font-serif font-medium text-3xl sm:text-4xl text-[#001F19] leading-[1.08]">
                   Sign in to apply or open your{' '}
                   <span className="font-editorial-italic text-[#063D30]">dashboard.</span>
@@ -260,9 +289,10 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                   <button
                     type="button"
                     onClick={() => void signInWithGoogle()}
-                    className="min-h-[48px] px-7 py-3 rounded-[3px] tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer"
+                    className="min-h-[48px] inline-flex items-center gap-2 px-7 py-3 tlb-btn-primary text-[11px] cursor-pointer"
                   >
-                    Sign In With Google
+                    <User className="w-4 h-4" aria-hidden="true" />
+                    <span>Sign In With Google</span>
                   </button>
                 </div>
               </div>
@@ -422,35 +452,39 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                 </div>
               ) : (
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-6">
-                  <div className="rounded-[4px] border border-[#D9DFCE] bg-[#FFFFFF] p-5">
-                    <div className="font-heading text-[10px] uppercase tracking-[0.14em] font-semibold text-[#43544B]">
+                  <div className="tlb-card-lux p-5 space-y-2">
+                    <span className="tlb-icon-box-sm"><TrendingUp className="w-4 h-4" aria-hidden="true" /></span>
+                    <div className="font-heading text-[10px] uppercase tracking-[0.14em] font-bold text-[#43544B]">
                       Verified Eligible Sales
                     </div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-[#001F19] mt-1.5">
+                    <div className="text-xl sm:text-2xl font-bold font-mono text-[#001F19]">
                       ৳{ambassadorProfile.verifiedSalesBdt.toLocaleString()}
                     </div>
                   </div>
-                  <div className="rounded-[4px] border border-[#063D30] bg-[#001F19] p-5 text-[#FFFFFF]">
-                    <div className="font-heading text-[10px] uppercase tracking-[0.14em] font-semibold text-[#C8F34A]">
+                  <div className="tlb-card-dark p-5 text-[#FFFFFF] space-y-2">
+                    <span className="tlb-icon-box-lime w-8 h-8 rounded-[9px]"><Wallet className="w-4 h-4" aria-hidden="true" /></span>
+                    <div className="font-heading text-[10px] uppercase tracking-[0.14em] font-bold text-[#C8F34A]">
                       Commission Balance
                     </div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-[#C8F34A] mt-1.5">
+                    <div className="text-xl sm:text-2xl font-bold font-mono text-[#C8F34A]">
                       ৳{ambassadorProfile.commissionBalanceBdt.toLocaleString()}
                     </div>
                   </div>
-                  <div className="rounded-[4px] border border-[#D9DFCE] bg-[#FFFFFF] p-5">
-                    <div className="font-heading text-[10px] uppercase tracking-[0.14em] font-semibold text-[#43544B]">
+                  <div className="tlb-card-lux p-5 space-y-2">
+                    <span className="tlb-icon-box-sm"><Check className="w-4 h-4" aria-hidden="true" /></span>
+                    <div className="font-heading text-[10px] uppercase tracking-[0.14em] font-bold text-[#43544B]">
                       Paid Out
                     </div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-[#001F19] mt-1.5">
+                    <div className="text-xl sm:text-2xl font-bold font-mono text-[#001F19]">
                       ৳{ambassadorProfile.paidCommissionBdt.toLocaleString()}
                     </div>
                   </div>
-                  <div className="rounded-[4px] border border-[#D9DFCE] bg-[#FFFFFF] p-5">
-                    <div className="font-heading text-[10px] uppercase tracking-[0.14em] font-semibold text-[#43544B]">
+                  <div className="tlb-card-lux p-5 space-y-2">
+                    <span className="tlb-icon-box-sm"><Users className="w-4 h-4" aria-hidden="true" /></span>
+                    <div className="font-heading text-[10px] uppercase tracking-[0.14em] font-bold text-[#43544B]">
                       Submitted Leads
                     </div>
-                    <div className="text-xl sm:text-2xl font-bold font-mono tabular-nums text-[#001F19] mt-1.5">
+                    <div className="text-xl sm:text-2xl font-bold font-mono text-[#001F19]">
                       {referrals.length}
                     </div>
                   </div>
@@ -537,10 +571,13 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                 </div>
 
                 <div className="lg:col-span-7 space-y-6">
-                  <div className="rounded-[6px] border border-[#D9DFCE] bg-[#FFFFFF] p-7">
-                    <h3 className="font-serif font-medium text-2xl text-[#001F19] mb-4">
-                      Ambassador announcements
-                    </h3>
+                  <div className="tlb-card-lux p-7">
+                    <div className="flex items-center gap-2.5 mb-4">
+                      <span className="tlb-icon-box-sm"><Megaphone className="w-4 h-4" aria-hidden="true" /></span>
+                      <h3 className="font-serif font-medium text-2xl text-[#001F19]">
+                        Ambassador announcements
+                      </h3>
+                    </div>
                     {announcements.length === 0 ? (
                       <p className="text-xs text-[#43544B]">No announcements posted yet.</p>
                     ) : (
@@ -548,7 +585,7 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                         {announcements.map((a) => (
                           <div
                             key={a.id}
-                            className="rounded-[4px] border border-[#D9DFCE] p-4 bg-[#FAF9EC]"
+                            className="rounded-[12px] border border-[#D9DFCE] p-4 bg-[#FAF9EC]"
                           >
                             <div className="flex items-center justify-between text-xs">
                               <span className="font-semibold text-[#001F19]">{a.title}</span>
@@ -561,10 +598,13 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                     )}
                   </div>
 
-                  <div className="rounded-[6px] border border-[#D9DFCE] bg-[#FFFFFF] p-7">
-                    <h3 className="font-serif font-medium text-2xl text-[#001F19] mb-4">
-                      Referral &amp; lead history
-                    </h3>
+                  <div className="tlb-card-lux p-7">
+                    <div className="flex items-center gap-2.5 mb-4">
+                      <span className="tlb-icon-box-sm"><Users className="w-4 h-4" aria-hidden="true" /></span>
+                      <h3 className="font-serif font-medium text-2xl text-[#001F19]">
+                        Referral &amp; lead history
+                      </h3>
+                    </div>
                     {loadingPortal ? (
                       <div className="space-y-2.5 py-2" aria-busy="true">
                         <div className="h-4 w-full rounded-[2px] tlb-shimmer-bar" />
@@ -611,10 +651,13 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                     )}
                   </div>
 
-                  <div className="rounded-[6px] border border-[#D9DFCE] bg-[#FFFFFF] p-7">
-                    <h3 className="font-serif font-medium text-2xl text-[#001F19] mb-4">
-                      Admin-verified commission ledger
-                    </h3>
+                  <div className="tlb-card-lux p-7">
+                    <div className="flex items-center gap-2.5 mb-4">
+                      <span className="tlb-icon-box-sm"><Wallet className="w-4 h-4" aria-hidden="true" /></span>
+                      <h3 className="font-serif font-medium text-2xl text-[#001F19]">
+                        Admin-verified commission ledger
+                      </h3>
+                    </div>
                     {commissions.length === 0 ? (
                       <p className="text-xs text-[#43544B]">
                         Commissions appear once referred orders are paid and verified by an admin.
@@ -655,9 +698,11 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                     )}
                   </div>
 
-                  <div className="rounded-[6px] border border-[#D9DFCE] bg-[#FFFFFF] p-7">
-                    <div className="flex items-center gap-2 mb-4">
-                      <Award className="w-4.5 h-4.5 text-[#063D30]" aria-hidden="true" />
+                  <div className="tlb-card-lux p-7">
+                    <div className="flex items-center gap-2.5 mb-4">
+                      <span className="tlb-icon-box-lime w-8 h-8 rounded-[9px]">
+                        <Trophy className="w-4 h-4" aria-hidden="true" />
+                      </span>
                       <h3 className="font-serif font-medium text-2xl text-[#001F19]">
                         Ambassador performance leaderboard
                       </h3>
@@ -671,11 +716,17 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                         {leaderboard.map((entry, idx) => (
                           <div
                             key={entry.uid}
-                            className="flex items-center justify-between text-xs py-3 px-4 rounded-[4px] border border-[#D9DFCE] bg-[#FAF9EC]"
+                            className="flex items-center justify-between text-xs py-3 px-4 rounded-[12px] border border-[#D9DFCE] bg-[#FAF9EC]"
                           >
                             <div className="flex items-center gap-3">
-                              <span className="font-mono text-[#063D30] font-bold w-6 tabular-nums">
-                                #{idx + 1}
+                              <span className="w-7 h-7 rounded-[8px] bg-[#001F19] text-[#C8F34A] flex items-center justify-center shrink-0">
+                                {idx === 0 ? (
+                                  <Crown className="w-3.5 h-3.5" aria-hidden="true" />
+                                ) : idx === 1 ? (
+                                  <Medal className="w-3.5 h-3.5" aria-hidden="true" />
+                                ) : (
+                                  <Award className="w-3.5 h-3.5" aria-hidden="true" />
+                                )}
                               </span>
                               <div>
                                 <div className="font-semibold text-[#001F19]">
@@ -686,7 +737,7 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                                 </div>
                               </div>
                             </div>
-                            <div className="font-mono tabular-nums font-bold text-[#063D30]">
+                            <div className="font-mono font-bold text-[#063D30]">
                               ৳{entry.verifiedSalesBdt.toLocaleString()}
                             </div>
                           </div>

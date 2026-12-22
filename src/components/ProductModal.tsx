@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Ruler, Upload, X } from 'lucide-react';
+import { Check, Layers, Package, Palette, Ruler, ShoppingBag, Sparkles, Tag, Upload, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useSavedProducts } from '../hooks/useSavedProducts';
 import { CartItem, Product, SiteSettings } from '../types/domain';
@@ -127,19 +127,21 @@ export const ProductModal: React.FC<ProductModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97, y: 8 }}
         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-        className="rounded-[6px] bg-[#FFFFFF] border border-[#D9DFCE] shadow-[0_28px_70px_-15px_rgba(0,31,25,0.55)] max-w-5xl w-full max-h-[92dvh] flex flex-col overflow-hidden"
+        className="rounded-[24px] bg-[#FFFFFF] border border-[#D9DFCE] shadow-[0_28px_70px_-15px_rgba(0,31,25,0.55)] max-w-5xl w-full max-h-[92dvh] flex flex-col overflow-hidden"
       >
         {/* Top Bar */}
-        <div className="bg-[#001F19] text-[#FFFFFF] px-5 sm:px-7 py-4 flex items-center justify-between border-b border-[#C8F34A]/18">
+        <div className="bg-[#001F19] tlb-bg-grid-dark text-[#FFFFFF] px-5 sm:px-7 py-4 flex items-center justify-between border-b border-[#C8F34A]/18">
           <div className="flex items-center gap-3.5 font-heading text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] min-w-0">
-            <TlbStackedCrestSvg className="w-11 h-11 shrink-0" />
-            <div className="truncate">
-              <span>{product.category}</span>
-              <span className="mx-2 text-[#C8F34A]/50" aria-hidden="true">
-                ·
+            <TlbStackedCrestSvg className="w-12 h-12 shrink-0" />
+            <div className="truncate flex items-center gap-2">
+              <span className="inline-flex items-center gap-1.5">
+                <Tag className="w-3.5 h-3.5 text-[#C8F34A]" aria-hidden="true" />
+                {product.category}
               </span>
-              <span className="text-[#C8F34A]">
-                MOQ {product.moq} units for bulk tiers
+              <span className="text-[#C8F34A]/50" aria-hidden="true">·</span>
+              <span className="text-[#C8F34A] inline-flex items-center gap-1 font-mono">
+                <Package className="w-3.5 h-3.5" aria-hidden="true" />
+                MOQ {product.moq} pcs
               </span>
             </div>
           </div>
@@ -153,7 +155,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close product details"
-              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[3px] border border-[#FFFFFF]/22 text-[#FFFFFF] hover:border-[#C8F34A] hover:text-[#C8F34A] transition-colors cursor-pointer shrink-0"
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[12px] border border-[#FFFFFF]/22 bg-[#FFFFFF]/6 text-[#FFFFFF] hover:border-[#C8F34A] hover:text-[#C8F34A] transition-colors cursor-pointer shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
@@ -174,8 +176,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             </div>
 
             <div>
-              <h4 className="font-sugo text-xs font-bold uppercase tracking-[0.14em] text-[#43544B] mb-2.5">
-                Bulk Quantity Tiers
+              <h4 className="inline-flex items-center gap-1.5 font-heading text-[10px] font-semibold uppercase tracking-[0.16em] text-[#43544B] mb-2.5">
+                <Layers className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
+                <span>Bulk Quantity Tiers</span>
               </h4>
               <div className="grid grid-cols-3 gap-2.5">
                 {product.bulkTiers.map((tier) => (
@@ -283,8 +286,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             </div>
 
             <div>
-              <label className="block font-sugo text-xs font-bold uppercase tracking-wider text-[#001F19] mb-1.5">
-                Colorway
+              <label className="inline-flex items-center gap-1.5 font-heading text-[10px] font-semibold uppercase tracking-[0.14em] text-[#001F19] mb-1.5">
+                <Palette className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
+                <span>Colorway</span>
               </label>
               <div className="flex flex-wrap gap-2">
                 {product.colors.map((c) => (
@@ -307,8 +311,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             {/* Customization */}
             <div className="pt-4 border-t border-[#D9DFCE] space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="font-sugo text-sm font-bold uppercase tracking-[0.08em] text-[#001F19]">
-                  Customization Specs
+                <h3 className="inline-flex items-center gap-1.5 font-heading text-xs font-semibold uppercase tracking-[0.12em] text-[#001F19]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
+                  <span>Customization Specs</span>
                 </h3>
                 <span className="text-[11px] font-mono text-[#43544B]">
                   Name/Roll: +৳{settings.personalizationFeeBdt}
@@ -412,9 +417,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               <button
                 type="button"
                 onClick={handleAdd}
-                className="flex-1 py-3.5 px-6 rounded-[3px] tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-6 tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer"
               >
-                Add to Bag — ৳{(unitPriceBdt * quantity).toLocaleString()}
+                <ShoppingBag className="w-4 h-4" aria-hidden="true" />
+                <span>Add to Bag — ৳{(unitPriceBdt * quantity).toLocaleString()}</span>
               </button>
               <button
                 type="button"
@@ -422,9 +428,10 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   onClose();
                   onRequestBulkQuote(product);
                 }}
-                className="py-3.5 px-6 rounded-[3px] tlb-btn-secondary font-heading text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 py-3.5 px-6 tlb-btn-secondary font-heading text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer"
               >
-                Bulk Quote
+                <Package className="w-4 h-4" aria-hidden="true" />
+                <span>Bulk Quote</span>
               </button>
             </div>
           </div>

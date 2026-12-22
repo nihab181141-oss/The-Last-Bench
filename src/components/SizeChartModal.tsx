@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Ruler, X } from 'lucide-react';
+import { CheckCircle2, Info, Ruler, Shirt, X } from 'lucide-react';
 import { LayoutGroup, motion } from 'motion/react';
 import { TlbStackedCrestSvg } from './TlbStackedCrestSvg';
 
@@ -171,15 +171,16 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 8 }}
         transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-        className="w-full max-w-3xl max-h-[90dvh] flex flex-col rounded-[6px] bg-[#FFFFFF] border border-[#D9DFCE] shadow-[0_28px_70px_-15px_rgba(0,31,25,0.55)] overflow-hidden"
+        className="w-full max-w-3xl max-h-[90dvh] flex flex-col rounded-[24px] bg-[#FFFFFF] border border-[#D9DFCE] shadow-[0_28px_70px_-15px_rgba(0,31,25,0.55)] overflow-hidden"
       >
         {/* Header */}
-        <div className="bg-[#001F19] text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0 border-b border-[#C8F34A]/18">
+        <div className="bg-[#001F19] tlb-bg-grid-dark text-[#FFFFFF] px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0 border-b border-[#C8F34A]/18">
           <div className="flex items-center gap-3.5 min-w-0">
-            <TlbStackedCrestSvg className="w-11 h-11 shrink-0" />
+            <TlbStackedCrestSvg className="w-12 h-12 shrink-0" />
             <div className="min-w-0">
-              <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C8F34A]">
-                Garment Fit Guide
+              <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C8F34A] inline-flex items-center gap-1.5">
+                <Ruler className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Garment Fit Guide</span>
               </div>
               <h2
                 id="tlb-size-chart-title"
@@ -193,7 +194,7 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close size chart"
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[3px] border border-[#FFFFFF]/22 text-[#FFFFFF] hover:border-[#C8F34A] hover:text-[#C8F34A] transition-colors cursor-pointer shrink-0"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[12px] border border-[#FFFFFF]/22 bg-[#FFFFFF]/6 text-[#FFFFFF] hover:border-[#C8F34A] hover:text-[#C8F34A] transition-colors cursor-pointer shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -211,13 +212,14 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
                     key={chart.id}
                     type="button"
                     onClick={() => setSelected(chart.id)}
-                    className={`min-h-[38px] px-3.5 py-1.5 rounded-[3px] font-heading text-[10px] font-semibold uppercase tracking-[0.12em] border transition-colors cursor-pointer ${
+                    className={`min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-heading text-[10px] font-semibold uppercase tracking-[0.12em] border transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#001F19] text-[#C8F34A] border-[#001F19]'
+                        ? 'bg-[#001F19] text-[#C8F34A] border-[#001F19] shadow-[0_6px_16px_-8px_rgba(0,31,25,0.5)]'
                         : 'bg-[#FFFFFF] text-[#001F19] border-[#D9DFCE] hover:bg-[#F5F4DC]'
                     }`}
                   >
-                    {chart.label}
+                    <Shirt className="w-3 h-3" aria-hidden="true" />
+                    <span>{chart.label}</span>
                   </button>
                 );
               })}
@@ -225,7 +227,7 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
 
             <LayoutGroup id="tlb-size-unit-toggle">
               <div
-                className="inline-flex self-start sm:self-auto items-center rounded-[3px] bg-[#F5F4DC] border border-[#D9DFCE] p-1 shrink-0"
+                className="inline-flex self-start sm:self-auto items-center rounded-full bg-[#F5F4DC] border border-[#D9DFCE] p-1 shrink-0"
                 role="group"
                 aria-label="Measurement unit"
               >
@@ -236,7 +238,7 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
                       key={u}
                       type="button"
                       onClick={() => setUnit(u)}
-                      className={`relative min-w-[54px] min-h-[32px] px-3 py-1 rounded-[2px] font-mono text-xs font-bold uppercase transition-colors cursor-pointer ${
+                      className={`relative min-w-[58px] min-h-[32px] px-3.5 py-1 rounded-full font-mono text-xs font-bold uppercase transition-colors cursor-pointer ${
                         active ? 'text-[#C8F34A]' : 'text-[#43544B] hover:text-[#001F19]'
                       }`}
                     >
@@ -244,7 +246,7 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
                         <motion.span
                           layoutId="tlb-unit-rect"
                           transition={{ type: 'spring', stiffness: 460, damping: 32 }}
-                          className="absolute inset-0 rounded-[2px] bg-[#001F19]"
+                          className="absolute inset-0 rounded-full bg-[#001F19]"
                           aria-hidden="true"
                         />
                       )}
@@ -337,16 +339,18 @@ export const SizeChartModal: React.FC<SizeChartModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-5 sm:px-6 py-3.5 border-t border-[#D9DFCE] bg-[#FFFFFF] flex flex-wrap items-center justify-between gap-2 shrink-0 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
-          <span className="text-xs text-[#43544B]">
+        <div className="px-5 sm:px-6 py-3.5 border-t border-[#D9DFCE] bg-[#F5F4DC] flex flex-wrap items-center justify-between gap-2 shrink-0 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+          <span className="inline-flex items-center gap-1.5 text-xs text-[#43544B]">
+            <Info className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
             Bulk orders include sample sizing confirmation before cutting.
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] px-5 py-2 rounded-[3px] tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer"
+            className="min-h-[42px] inline-flex items-center gap-1.5 px-5 py-2 tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer"
           >
-            Got It
+            <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Got It</span>
           </button>
         </div>
       </motion.div>

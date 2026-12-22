@@ -1,5 +1,21 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpDown } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpDown,
+  BadgePercent,
+  CheckCircle2,
+  Filter,
+  Flame,
+  Layers,
+  Package,
+  Scissors,
+  ShieldCheck,
+  Shirt,
+  ShoppingBag,
+  Sparkles,
+  Tag,
+  Truck,
+} from 'lucide-react';
 import { LayoutGroup, motion } from 'motion/react';
 import {
   CatalogSkeletonGrid,
@@ -112,12 +128,13 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         />
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="space-y-4 max-w-3xl">
-            <TlbDeskLockupSvg variant="dark" className="w-24 sm:w-28 h-auto" />
-            <div className="font-heading text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8F34A]">
+            <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-32 h-auto" />
+            <span className="tlb-eyebrow-dark">
+              <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
               The Last Bench · Storefront Catalog
-            </div>
+            </span>
             <h1
-              className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.02em] text-balance"
+              className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.03em] text-balance"
               style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.75rem)' }}
             >
               The classics{' '}
@@ -127,6 +144,18 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               Shop student merchandise in Bangladesh: configure single orders or unlock bulk tiers for
               school batch hoodies, custom college jackets, oversized tees, and farewell apparel.
             </p>
+            <div className="flex flex-wrap gap-2.5 pt-2">
+              {[
+                { icon: ShieldCheck, label: 'QC Inspected' },
+                { icon: Sparkles, label: 'Free Design 150+' },
+                { icon: Truck, label: 'All Bangladesh' },
+              ].map(({ icon: Icon, label }) => (
+                <span key={label} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#063D30]/80 border border-[#A5C99A]/25 text-[11px] font-heading font-semibold text-[#F5F4DC]">
+                  <Icon className="w-3.5 h-3.5 text-[#C8F34A]" aria-hidden="true" />
+                  {label}
+                </span>
+              ))}
+            </div>
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full lg:w-auto">
@@ -183,8 +212,9 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                 e.preventDefault();
                 onGoToCustomOrder(selectedCategory !== 'All' ? selectedCategory : undefined);
               }}
-              className="min-h-[44px] px-6 py-2.5 rounded-[3px] font-heading text-[11px] font-semibold uppercase tracking-[0.16em] tlb-btn-primary cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-2"
+              className="min-h-[46px] px-6 py-2.5 text-[11px] tlb-btn-primary cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-2"
             >
+              <Scissors className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Bulk Quote</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
@@ -200,21 +230,27 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               {campaigns.map((camp) => (
                 <div
                   key={camp.id}
-                  className="tlb-surface-green p-7 sm:p-9 rounded-[6px] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="tlb-card-dark p-7 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                 >
-                  <div>
-                    <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C8F34A]">
-                      {camp.season}
+                  <div className="flex items-start gap-4">
+                    <div className="tlb-icon-box-lime">
+                      <Flame className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <div className="font-serif font-medium text-2xl sm:text-3xl mt-1.5 text-[#FFFFFF]">
-                      {camp.title}
+                    <div>
+                      <div className="font-heading text-[10px] font-bold uppercase tracking-[0.2em] text-[#C8F34A]">
+                        {camp.season}
+                      </div>
+                      <div className="font-serif font-medium text-2xl sm:text-3xl mt-1 text-[#FFFFFF]">
+                        {camp.title}
+                      </div>
+                      <p className="text-xs sm:text-sm text-[#D3E5DC] mt-1.5 leading-relaxed">
+                        {camp.description}
+                      </p>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#D3E5DC] mt-1.5 leading-relaxed">
-                      {camp.description}
-                    </p>
                   </div>
                   {camp.discountNote && (
-                    <div className="font-heading text-[11px] font-semibold uppercase tracking-[0.14em] px-4 py-2 rounded-[3px] border border-[#C8F34A]/45 text-[#C8F34A] shrink-0 self-start sm:self-center">
+                    <div className="inline-flex items-center gap-1.5 font-heading text-[11px] font-bold uppercase tracking-[0.14em] px-4 py-2 rounded-full bg-[#C8F34A]/14 border border-[#C8F34A]/45 text-[#C8F34A] shrink-0 self-start sm:self-center">
+                      <BadgePercent className="w-3.5 h-3.5" aria-hidden="true" />
                       {camp.discountNote}
                     </div>
                   )}
@@ -230,12 +266,16 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         {/* Category Filter Tabs */}
         {products.length > 0 && (
           <LayoutGroup id="tlb-shop-tabs">
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#D9DFCE]">
+            <div className="flex items-center gap-2 overflow-x-auto pb-3 border-b border-[#D9DFCE]">
+              <span className="hidden sm:inline-flex items-center gap-1.5 pr-2 font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-[#43544B] shrink-0">
+                <Filter className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
+                Filter
+              </span>
               <button
                 type="button"
                 onClick={() => setSelectedCategory('All')}
                 aria-pressed={selectedCategory === 'All'}
-                className={`relative min-h-[40px] px-4 sm:px-5 py-2 rounded-[3px] font-heading text-[11px] font-semibold uppercase tracking-[0.14em] whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
+                className={`relative min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-heading text-[11px] font-bold uppercase tracking-[0.11em] whitespace-nowrap shrink-0 transition-colors cursor-pointer border inline-flex items-center gap-1.5 ${
                   selectedCategory === 'All'
                     ? 'text-[#C8F34A] border-transparent'
                     : 'bg-[#FFFFFF] text-[#001F19] border-[#D9DFCE] hover:bg-[#F5F4DC]'
@@ -245,10 +285,11 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   <motion.span
                     layoutId="tlb-shop-cat-tab"
                     transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.78 }}
-                    className="absolute inset-0 rounded-[3px] bg-[#001F19]"
+                    className="absolute inset-0 rounded-full bg-[#001F19] shadow-sm"
                     aria-hidden="true"
                   />
                 )}
+                <Layers className="relative z-10 w-3 h-3" aria-hidden="true" />
                 <span className="relative z-10">All ({products.length})</span>
               </button>
               {PRODUCT_CATEGORIES.map((cat) => {
@@ -260,7 +301,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                     type="button"
                     onClick={() => setSelectedCategory(cat)}
                     aria-pressed={isActive}
-                    className={`relative min-h-[40px] px-4 sm:px-5 py-2 rounded-[3px] font-heading text-[11px] font-semibold uppercase tracking-[0.14em] whitespace-nowrap shrink-0 transition-colors cursor-pointer border ${
+                    className={`relative min-h-[40px] px-4 sm:px-5 py-2 rounded-full font-heading text-[11px] font-bold uppercase tracking-[0.11em] whitespace-nowrap shrink-0 transition-colors cursor-pointer border inline-flex items-center gap-1.5 ${
                       isActive
                         ? 'text-[#C8F34A] border-transparent'
                         : 'bg-[#FFFFFF] text-[#001F19] border-[#D9DFCE] hover:bg-[#F5F4DC]'
@@ -270,10 +311,11 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                       <motion.span
                         layoutId="tlb-shop-cat-tab"
                         transition={{ type: 'spring', stiffness: 460, damping: 32, mass: 0.78 }}
-                        className="absolute inset-0 rounded-[3px] bg-[#001F19]"
+                        className="absolute inset-0 rounded-full bg-[#001F19] shadow-sm"
                         aria-hidden="true"
                       />
                     )}
+                    <Tag className="relative z-10 w-3 h-3" aria-hidden="true" />
                     <span className="relative z-10">
                       {cat} ({count})
                     </span>
@@ -417,7 +459,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               return (
                 <article
                   key={product.id}
-                  className="group rounded-[6px] border border-[#D9DFCE] bg-[#FFFFFF] hover:border-[#063D30]/55 transition-colors flex flex-col justify-between overflow-hidden"
+                  className="group tlb-card-lux flex flex-col justify-between overflow-hidden"
                 >
                   <div>
                     <div
@@ -428,8 +470,14 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                         src={product.imageUrl}
                         alt={`${product.name} — ${product.category} by THE LAST BENCH Bangladesh`}
                         priority={idx < 3}
-                        className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700"
+                        className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-700"
                       />
+                      {maxDiscount > 0 && (
+                        <span className="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#001F19]/85 text-[#C8F34A] text-[10px] font-heading font-bold uppercase tracking-[0.12em] backdrop-blur-sm">
+                          <BadgePercent className="w-3 h-3" aria-hidden="true" />
+                          Up to {maxDiscount}% Off
+                        </span>
+                      )}
                       <div className="absolute top-3 right-3 z-10">
                         <LiquidHeartButton
                           saved={saved}
@@ -444,9 +492,9 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
                     <div className="p-6 space-y-2.5">
                       <div className="flex items-center justify-between gap-2 text-[11px] text-[#43544B]">
-                        <span className="font-heading font-semibold uppercase tracking-[0.14em] truncate text-[#063D30]">
+                        <span className="inline-flex items-center gap-1.5 font-heading font-bold uppercase tracking-[0.12em] truncate text-[#063D30]">
+                          <Shirt className="w-3.5 h-3.5 text-[#39B96B] shrink-0" aria-hidden="true" />
                           {product.category}
-                          {maxDiscount > 0 ? ` · Up to ${maxDiscount}% Off` : ''}
                         </span>
                         <div className="flex items-center gap-1.5 shrink-0">
                           {product.colors.slice(0, 3).map((c) => (
@@ -480,15 +528,17 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   </div>
 
                   <div className="px-6 py-4 border-t border-[#D9DFCE] bg-[#FAF9EC] flex items-center justify-between gap-3">
-                    <span className="font-mono text-[11px] font-semibold text-[#43544B] tabular-nums uppercase tracking-[0.06em]">
-                      MOQ {product.moq} pcs
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[#063D30] uppercase tracking-[0.04em]">
+                      <Package className="w-3.5 h-3.5 text-[#39B96B]" aria-hidden="true" />
+                      MOQ {product.moq}
                     </span>
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
-                      className="min-h-[38px] px-5 py-2 rounded-[3px] tlb-btn-dark font-heading text-[10px] font-semibold uppercase tracking-[0.16em] cursor-pointer whitespace-nowrap"
+                      className="min-h-[38px] inline-flex items-center gap-1.5 px-5 py-2 tlb-btn-dark text-[10px] uppercase cursor-pointer whitespace-nowrap"
                     >
-                      Customize &amp; Buy
+                      <ShoppingBag className="w-3.5 h-3.5 text-[#C8F34A]" aria-hidden="true" />
+                      <span>Customize &amp; Buy</span>
                     </button>
                   </div>
                 </article>
@@ -502,10 +552,11 @@ export const ShopPage: React.FC<ShopPageProps> = ({
       <section className="w-full bg-[#063D30] text-[#FFFFFF] border-t border-[#C8F34A]/15">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-4">
-            <div className="font-heading text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C8F34A]">
+            <span className="tlb-eyebrow-dark">
+              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
               Bespoke Batch Production
-            </div>
-            <h2 className="font-serif font-medium text-3xl sm:text-5xl text-[#FFFFFF] leading-[1.06] tracking-[-0.02em]">
+            </span>
+            <h2 className="font-serif font-medium text-3xl sm:text-5xl text-[#FFFFFF] leading-[1.06] tracking-[-0.03em]">
               Need a custom run for your{' '}
               <span className="font-editorial-italic text-[#C8F34A]">entire batch?</span>
             </h2>
@@ -520,8 +571,9 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                   e.preventDefault();
                   onGoToCustomOrder();
                 }}
-                className="min-h-[46px] px-7 py-3 rounded-[3px] tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] inline-flex items-center gap-2"
+                className="min-h-[48px] px-7 py-3 tlb-btn-primary text-[11px] inline-flex items-center gap-2"
               >
+                <Sparkles className="w-4 h-4" aria-hidden="true" />
                 <span>Request Custom Quote</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
