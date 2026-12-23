@@ -8,11 +8,11 @@ import {
   Flame,
   Layers,
   Package,
+  Palette,
   Scissors,
   ShieldCheck,
   Shirt,
   ShoppingBag,
-  Sparkles,
   Tag,
   Truck,
 } from 'lucide-react';
@@ -129,10 +129,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="space-y-4 max-w-3xl">
             <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-32 h-auto" />
-            <span className="tlb-eyebrow-dark">
-              <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
-              The Last Bench · Storefront Catalog
-            </span>
+            <p className="tlb-kicker-dark">The Last Bench · Storefront Catalog</p>
             <h1
               className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.03em] text-balance"
               style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.75rem)' }}
@@ -147,7 +144,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
             <div className="flex flex-wrap gap-2.5 pt-2">
               {[
                 { icon: ShieldCheck, label: 'QC Inspected' },
-                { icon: Sparkles, label: 'Free Design 150+' },
+                { icon: Palette, label: 'Free Design 150+' },
                 { icon: Truck, label: 'All Bangladesh' },
               ].map(({ icon: Icon, label }) => (
                 <span key={label} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#063D30]/80 border border-[#A5C99A]/25 text-[11px] font-heading font-semibold text-[#F5F4DC]">
@@ -459,12 +456,12 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               return (
                 <article
                   key={product.id}
-                  className="group tlb-card-lux flex flex-col justify-between overflow-hidden"
+                  className="group tlb-card-lux wp-card-lift flex flex-col justify-between overflow-hidden"
                 >
                   <div>
                     <div
                       onClick={() => onSelectProduct(product)}
-                      className="relative aspect-[4/3] overflow-hidden bg-[#F5F4DC] cursor-pointer"
+                      className="relative wp-img-zoom aspect-[4/3] overflow-hidden bg-[#F5F4DC] cursor-pointer"
                     >
                       <ResilientImage
                         src={product.imageUrl}
@@ -552,10 +549,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
       <section className="w-full bg-[#063D30] text-[#FFFFFF] border-t border-[#C8F34A]/15">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-4">
-            <span className="tlb-eyebrow-dark">
-              <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-              Bespoke Batch Production
-            </span>
+            <p className="tlb-kicker-dark">Bespoke Batch Production</p>
             <h2 className="font-serif font-medium text-3xl sm:text-5xl text-[#FFFFFF] leading-[1.06] tracking-[-0.03em]">
               Need a custom run for your{' '}
               <span className="font-editorial-italic text-[#C8F34A]">entire batch?</span>
@@ -573,7 +567,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
                 }}
                 className="min-h-[48px] px-7 py-3 tlb-btn-primary text-[11px] inline-flex items-center gap-2"
               >
-                <Sparkles className="w-4 h-4" aria-hidden="true" />
+                <Scissors className="w-4 h-4" aria-hidden="true" />
                 <span>Request Custom Quote</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>

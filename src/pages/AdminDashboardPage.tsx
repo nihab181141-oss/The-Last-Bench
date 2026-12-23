@@ -41,7 +41,6 @@ import {
   ShieldCheck,
   ShoppingCart,
   SlidersHorizontal,
-  Sparkles,
   Star,
   Tag,
   Trash2,
@@ -268,10 +267,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         <div className="relative z-10 w-full max-w-lg rounded-[24px] bg-[#063D30]/92 backdrop-blur-md border border-[#C8F34A]/28 p-9 sm:p-12 text-center space-y-5 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.65)]">
           <TlbDeskLockupSvg variant="dark" className="w-32 sm:w-40 h-auto mx-auto" />
           <div>
-            <span className="tlb-eyebrow-dark">
-              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Operations · Control Center</span>
-            </span>
+            <p className="tlb-kicker-dark">Operations · Control Center</p>
           </div>
           <h1 className="font-serif font-medium text-4xl sm:text-5xl text-[#FFFFFF] leading-[1.04] tracking-[-0.02em]">
             Admin console{' '}
@@ -313,10 +309,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
         <div className="relative z-10 w-full max-w-lg rounded-[24px] bg-[#063D30]/92 backdrop-blur-md border border-[#C8F34A]/28 p-9 sm:p-12 text-center space-y-5 shadow-[0_32px_80px_-24px_rgba(0,0,0,0.65)]">
           <TlbDeskLockupSvg variant="dark" className="w-32 sm:w-36 h-auto mx-auto" />
           <div>
-            <span className="tlb-eyebrow-dark">
-              <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Operations · Restricted</span>
-            </span>
+            <p className="tlb-kicker-dark">Operations · Restricted</p>
           </div>
           <h1 className="font-serif font-medium text-4xl sm:text-5xl text-[#FFFFFF] leading-[1.04]">
             Restricted{' '}
@@ -427,10 +420,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                 className="w-28 sm:w-32 md:w-36 h-auto shrink-0 hidden sm:block"
               />
               <div className="min-w-0 space-y-2.5">
-                <span className="tlb-eyebrow-dark">
-                  <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>The Last Bench · Operations Control Center</span>
-                </span>
+                <p className="tlb-kicker-dark">The Last Bench · Operations Control Center</p>
                 <h1
                   className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.02em]"
                   style={{ fontSize: 'clamp(2.3rem, 4.4vw, 3.8rem)' }}
@@ -454,7 +444,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                   }
                   className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-[11px] font-heading font-semibold uppercase tracking-[0.14em] tlb-btn-primary cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Initialize Founding Catalog</span>
                 </button>
               )}
@@ -610,10 +600,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           Add New Product SKU
                         </h2>
                       </div>
-                      <span className="tlb-eyebrow-light">
-                        <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Live Catalog</span>
-                      </span>
+                      <p className="tlb-kicker-light">Live Catalog</p>
                     </div>
                     <form
                       onSubmit={(e) => {
@@ -756,10 +743,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           Product Pricing &amp; Inventory ({products.length})
                         </h2>
                       </div>
-                      <span className="tlb-eyebrow-light font-mono">
-                        <Boxes className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Inline Edit Enabled</span>
-                      </span>
+                      <p className="tlb-kicker-light font-mono">Inline Edit Enabled</p>
                     </div>
                     <div className="overflow-x-auto rounded-[14px] border border-[#D9DFCE]">
                       <table className="w-full text-xs text-left">
@@ -2045,7 +2029,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({
                           type="submit"
                           className="inline-flex items-center gap-1.5 px-5 py-2.5 tlb-btn-primary text-[11px] font-heading font-semibold uppercase tracking-[0.14em] cursor-pointer"
                         >
-                          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                          <Send className="w-3.5 h-3.5" aria-hidden="true" />
                           <span>Publish</span>
                         </button>
                       </div>

@@ -8,7 +8,6 @@ import {
   Feather,
   Globe,
   GraduationCap,
-  HelpCircle,
   Layers,
   Mail,
   MapPin,
@@ -20,7 +19,6 @@ import {
   Send,
   ShieldCheck,
   Shirt,
-  Sparkles,
   Tag,
   User,
   Users,
@@ -29,6 +27,7 @@ import { AppRoute } from '../components/Layout';
 import { ProgressSubmitButton } from '../components/motion/PremiumInteractions';
 import { ResilientImage } from '../components/ResilientImage';
 import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
+import { WpAccordion } from '../components/WordPressBlocks';
 import { BRAND_IMAGES } from '../data/foundingCatalog';
 import { ABOUT_FAQ_ITEMS, OFFICIAL_SOCIAL_LINKS, routeToPath } from '../lib/seo';
 import { submitContactMessage } from '../services/firestoreService';
@@ -53,10 +52,7 @@ export const AboutPage: React.FC<{ onNavigate?: (route: AppRoute) => void }> = (
         />
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24 space-y-6">
           <TlbDeskLockupSvg variant="dark" className="w-32 sm:w-40 h-auto" />
-          <span className="tlb-eyebrow-dark">
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            Custom Merchandise for Every Institution
-          </span>
+          <p className="tlb-kicker-dark">Custom Merchandise for Every Institution</p>
           <h1
             className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.03em] text-balance max-w-4xl"
             style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.75rem)' }}
@@ -83,10 +79,7 @@ export const AboutPage: React.FC<{ onNavigate?: (route: AppRoute) => void }> = (
       <section className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-7 tlb-card-lux p-7 sm:p-10 space-y-5">
-            <span className="tlb-eyebrow-light">
-              <Layers className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
-              What We Do
-            </span>
+            <p className="tlb-kicker-light">What We Do</p>
             <h2 className="font-serif font-medium text-3xl sm:text-4xl text-[#001F19] leading-[1.08]">
               Custom merchandise built around your{' '}
               <span className="font-editorial-italic text-[#063D30]">idea.</span>
@@ -103,7 +96,7 @@ export const AboutPage: React.FC<{ onNavigate?: (route: AppRoute) => void }> = (
                 { icon: Award, label: 'Varsity Jackets' },
                 { icon: Feather, label: 'Sweatshirts' },
                 { icon: Users, label: 'Batch Merchandise' },
-                { icon: Sparkles, label: 'Farewell T-Shirts' },
+                { icon: Feather, label: 'Farewell T-Shirts' },
                 { icon: GraduationCap, label: 'Graduation Merch' },
                 { icon: Building2, label: 'Dept. Hoodies' },
                 { icon: Compass, label: 'Club & Event Merch' },
@@ -122,10 +115,7 @@ export const AboutPage: React.FC<{ onNavigate?: (route: AppRoute) => void }> = (
 
           <div className="lg:col-span-5 tlb-card-ivory p-7 sm:p-10 flex flex-col justify-between gap-6">
             <div className="space-y-3.5">
-              <span className="tlb-eyebrow-light">
-                <Users className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
-                Who Can Order?
-              </span>
+              <p className="tlb-kicker-light">Who Can Order?</p>
               <h2 className="font-serif font-medium text-3xl sm:text-4xl text-[#001F19] leading-[1.08]">
                 Anyone can approach{' '}
                 <span className="font-editorial-italic text-[#063D30]">The Last Bench.</span>
@@ -138,7 +128,7 @@ export const AboutPage: React.FC<{ onNavigate?: (route: AppRoute) => void }> = (
             </div>
             <div className="tlb-card-dark text-[#FFFFFF] p-6 space-y-2">
               <div className="inline-flex items-center gap-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.2em] text-[#C8F34A]">
-                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                <Palette className="w-3.5 h-3.5" aria-hidden="true" />
                 Free Designer Offer
               </div>
               <p className="text-xs sm:text-sm text-[#F5F4DC]/92 leading-relaxed">
@@ -287,30 +277,22 @@ export const AboutPage: React.FC<{ onNavigate?: (route: AppRoute) => void }> = (
         {/* Frequently Asked Questions */}
         <div className="tlb-card-ivory p-7 sm:p-11 space-y-8">
           <div className="space-y-2">
-            <span className="tlb-eyebrow-light">
-              <HelpCircle className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
-              Frequently Asked Questions
-            </span>
+            <p className="tlb-kicker-light">Frequently Asked Questions</p>
             <h2 className="font-serif font-medium text-3xl sm:text-4xl text-[#001F19] leading-[1.08]">
               Ordering, design &amp; quality{' '}
               <span className="font-editorial-italic text-[#063D30]">answers.</span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {ABOUT_FAQ_ITEMS.map((item) => (
-              <div
-                key={item.question}
-                className="tlb-card-lux p-6 space-y-2"
-              >
-                <h3 className="flex items-start gap-2.5 font-serif font-medium text-xl text-[#001F19]">
-                  <HelpCircle className="w-4 h-4 text-[#39B96B] shrink-0 mt-1.5" aria-hidden="true" />
-                  <span>{item.question}</span>
-                </h3>
-                <p className="text-xs sm:text-sm text-[#43544B] leading-relaxed pl-6">{item.answer}</p>
-              </div>
-            ))}
-          </div>
+          <WpAccordion
+            tone="light"
+            defaultOpenIndex={0}
+            items={ABOUT_FAQ_ITEMS.map((item, idx) => ({
+              id: `about-faq-${idx}`,
+              question: item.question,
+              answer: item.answer,
+            }))}
+          />
 
           {onNavigate && (
             <div className="pt-2 flex flex-wrap gap-3">
@@ -399,10 +381,7 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
         />
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24 space-y-4 max-w-3xl">
           <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-32 h-auto" />
-          <span className="tlb-eyebrow-dark">
-            <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-            The Last Bench · Direct Studio Desk
-          </span>
+          <p className="tlb-kicker-dark">The Last Bench · Direct Studio Desk</p>
           <h1
             className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.03em] text-balance"
             style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.75rem)' }}
@@ -537,7 +516,7 @@ export const ContactPage: React.FC<{ settings: SiteSettings }> = ({ settings }) 
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
                   <div className="inline-flex items-center gap-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.18em] text-[#063D30] mb-2.5">
-                    <Sparkles className="w-3.5 h-3.5 text-[#39B96B]" aria-hidden="true" />
+                    <Tag className="w-3.5 h-3.5 text-[#39B96B]" aria-hidden="true" />
                     Quick Topic Select
                   </div>
                   <div className="flex flex-wrap gap-2">

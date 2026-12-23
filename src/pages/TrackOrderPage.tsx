@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
+  Award,
   CheckCircle2,
   ClipboardCheck,
   FileText,
@@ -8,12 +9,10 @@ import {
   KeyRound,
   PackageCheck,
   Palette,
-  Radar,
   Scissors,
   Search,
   ShieldCheck,
   Shirt,
-  Sparkles,
   Truck,
   User,
 } from 'lucide-react';
@@ -39,7 +38,7 @@ const STAGE_ICONS = [
   ClipboardCheck,
   Scissors,
   Shirt,
-  Sparkles,
+  Award,
   ShieldCheck,
   Truck,
   PackageCheck,
@@ -98,10 +97,7 @@ export const TrackOrderPage: React.FC<{ onNavigate?: (route: AppRoute) => void }
         />
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24 space-y-4 max-w-3xl">
           <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-32 h-auto" />
-          <span className="tlb-eyebrow-dark">
-            <Radar className="w-3.5 h-3.5" aria-hidden="true" />
-            The Last Bench · Live Production Status
-          </span>
+          <p className="tlb-kicker-dark">The Last Bench · Live Production Status</p>
           <h1
             className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.03em] text-balance"
             style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.75rem)' }}

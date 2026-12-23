@@ -14,7 +14,6 @@ import {
   Plus,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
   Tag,
   Trash2,
   Truck,
@@ -311,7 +310,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   }}
                   className="min-h-[46px] inline-flex items-center gap-2 px-7 py-3 tlb-btn-primary font-heading text-[11px] font-semibold uppercase tracking-[0.16em] cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Browse Catalog</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>

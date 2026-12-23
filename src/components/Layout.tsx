@@ -20,7 +20,6 @@ import {
   Scissors,
   Shield,
   ShoppingBag,
-  Sparkles,
   User,
   Users,
   X,
@@ -33,6 +32,11 @@ import { OFFICIAL_SOCIAL_LINKS, routeToPath, SeoRouteId } from '../lib/seo';
 import { SiteSettings } from '../types/domain';
 import { MagneticButton, OriginDropdown, OriginDropdownItem } from './motion/PremiumInteractions';
 import { TlbDeskLockupSvg } from './TlbDeskLockupSvg';
+import {
+  BackToTopProgressButton,
+  FloatingWhatsAppButton,
+  ScrollReadingProgress,
+} from './WordPressBlocks';
 
 export type AppRoute =
   | 'home'
@@ -180,11 +184,13 @@ export const Layout: React.FC<LayoutProps> = ({
 
   return (
     <div className="min-h-screen w-full flex flex-col bg-[#001F19] text-[#202823] overflow-x-clip">
+      <ScrollReadingProgress />
+
       {/* Announcement Strip */}
       {settings.announcementEnabled && settings.announcementText && (
         <div className="w-full bg-gradient-to-r from-[#B8E735] via-[#C8F34A] to-[#B8E735] text-[#001F19] px-4 py-2 text-center text-[11px] font-heading font-bold uppercase tracking-[0.14em] border-b border-[#063D30]/15">
           <div className="max-w-[1440px] mx-auto flex items-center justify-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+            <Award className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>{settings.announcementText}</span>
             <ArrowRight className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
           </div>
@@ -350,7 +356,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 />
                 <div className="border-l border-[#C8F34A]/25 pl-5 hidden sm:block space-y-1">
                   <p className="inline-flex items-center gap-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.2em] text-[#C8F34A]">
-                    <Sparkles className="w-3 h-3" strokeWidth={2} aria-hidden="true" />
+                    <Award className="w-3 h-3" strokeWidth={2} aria-hidden="true" />
                     Made for Every Memory
                   </p>
                   <p className="font-editorial-italic text-xl text-[#F5F4DC]/90 flex items-center gap-1.5">
@@ -411,7 +417,7 @@ export const Layout: React.FC<LayoutProps> = ({
                           e.preventDefault();
                           handleNav(id);
                         }}
-                        className="group inline-flex items-center gap-2 hover:text-[#C8F34A] transition-colors"
+                        className="group wp-link-underline gap-2 hover:text-[#C8F34A] transition-colors"
                       >
                         <Icon className="w-3.5 h-3.5 text-[#A5C99A]/70 group-hover:text-[#C8F34A] transition-colors" strokeWidth={1.75} aria-hidden="true" />
                         <span>{label}</span>
@@ -446,7 +452,7 @@ export const Layout: React.FC<LayoutProps> = ({
                           e.preventDefault();
                           handleNav(id);
                         }}
-                        className="group inline-flex items-center gap-2 hover:text-[#C8F34A] transition-colors"
+                        className="group wp-link-underline gap-2 hover:text-[#C8F34A] transition-colors"
                       >
                         <Icon className="w-3.5 h-3.5 text-[#A5C99A]/70 group-hover:text-[#C8F34A] transition-colors" strokeWidth={1.75} aria-hidden="true" />
                         <span>{label}</span>
@@ -487,7 +493,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   onClick={() => handleNav('custom-order')}
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 tlb-btn-primary text-[11px] cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Scissors className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Request Batch Quote</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -585,7 +591,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   onClick={() => handleNav('custom-order')}
                   className="w-full inline-flex items-center justify-center gap-2 py-3 tlb-btn-primary text-xs cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Scissors className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Start Your Batch Collection</span>
                 </button>
                 {user ? (
@@ -618,6 +624,12 @@ export const Layout: React.FC<LayoutProps> = ({
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* WordPress-style Global Floating Helpers */}
+      {route !== 'admin' && (
+        <FloatingWhatsAppButton whatsappNumber={settings.whatsappNumber} />
+      )}
+      <BackToTopProgressButton />
     </div>
   );
 };

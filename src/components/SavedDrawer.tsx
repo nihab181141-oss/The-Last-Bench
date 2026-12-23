@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowRight, Heart, ShoppingBag, Sparkles, Tag, Trash2, X } from 'lucide-react';
+import { ArrowRight, Heart, Scissors, ShoppingBag, Tag, Trash2, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Product } from '../types/domain';
 import { HoldToConfirmButton } from './motion/PremiumInteractions';
@@ -199,7 +199,7 @@ export const SavedDrawer: React.FC<SavedDrawerProps> = ({
                           }}
                           className="min-h-[36px] inline-flex items-center gap-1.5 px-4 py-1.5 tlb-btn-primary font-heading text-[10px] font-semibold uppercase tracking-[0.14em] cursor-pointer whitespace-nowrap"
                         >
-                          <Sparkles className="w-3 h-3" aria-hidden="true" />
+                          <Scissors className="w-3 h-3" aria-hidden="true" />
                           <span>Customize</span>
                         </button>
                       </div>

@@ -16,7 +16,6 @@ import {
   Receipt,
   RotateCcw,
   ShoppingBag,
-  Sparkles,
   TrendingUp,
   Trophy,
   Users,
@@ -161,10 +160,7 @@ export const AdminAnalyticsPanel: React.FC<AdminAnalyticsPanelProps> = ({
     <div className="space-y-7">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#D9DFCE]">
         <div className="space-y-2">
-          <span className="tlb-eyebrow-light">
-            <Sparkles className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
-            <span>Live Operations Ledger</span>
-          </span>
+          <p className="tlb-kicker-light">Live Operations Ledger</p>
           <h2 className="font-serif font-medium text-3xl sm:text-4xl text-[#001F19] leading-[1.06] tracking-[-0.02em]">
             Business &amp; profit{' '}
             <span className="font-editorial-italic text-[#063D30]">analytics.</span>
@@ -237,10 +233,7 @@ export const AdminAnalyticsPanel: React.FC<AdminAnalyticsPanelProps> = ({
               Unit economics &amp; profit breakdown
             </h3>
           </div>
-          <span className="tlb-eyebrow-light">
-            <Coins className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>BDT Waterfall</span>
-          </span>
+          <p className="tlb-kicker-light">BDT Waterfall</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="tlb-card-lux p-5">
@@ -325,9 +318,9 @@ export const AdminAnalyticsPanel: React.FC<AdminAnalyticsPanelProps> = ({
                 Monthly sales trend
               </h3>
             </div>
-            <span className="tlb-eyebrow-dark font-mono tabular-nums">
+            <p className="tlb-kicker-dark font-mono tabular-nums">
               {monthlySeries.length} {monthlySeries.length === 1 ? 'month' : 'months'}
-            </span>
+            </p>
           </div>
           {monthlySeries.length === 0 ? (
             <div className="py-12 px-4 text-center border border-dashed border-[#FFFFFF]/20 rounded-[14px] space-y-2">
@@ -445,10 +438,7 @@ export const AdminAnalyticsPanel: React.FC<AdminAnalyticsPanelProps> = ({
               Catalog unit margin overview
             </h3>
           </div>
-          <span className="tlb-eyebrow-light font-mono">
-            <Boxes className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{products.length} SKUs</span>
-          </span>
+          <p className="tlb-kicker-light font-mono">{products.length} SKUs</p>
         </div>
         {products.length === 0 ? (
           <div className="py-8 text-center text-[#43544B] space-y-2">

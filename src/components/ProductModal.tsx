@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Layers, Package, Palette, Ruler, ShoppingBag, Sparkles, Tag, Upload, X } from 'lucide-react';
+import { Check, Layers, Package, Palette, Ruler, Scissors, ShoppingBag, Tag, Upload, X } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useSavedProducts } from '../hooks/useSavedProducts';
 import { CartItem, Product, SiteSettings } from '../types/domain';
@@ -312,7 +312,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             <div className="pt-4 border-t border-[#D9DFCE] space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="inline-flex items-center gap-1.5 font-heading text-xs font-semibold uppercase tracking-[0.12em] text-[#001F19]">
-                  <Sparkles className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
+                  <Scissors className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
                   <span>Customization Specs</span>
                 </h3>
                 <span className="text-[11px] font-mono text-[#43544B]">

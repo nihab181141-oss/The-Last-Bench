@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, RefreshCw } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { TlbStackedCrestSvg } from './TlbStackedCrestSvg';
 
 interface ErrorBoundaryState {
@@ -44,10 +44,7 @@ export class ErrorBoundary extends React.Component<
           <div className="max-w-lg w-full tlb-card-dark p-8 sm:p-10 shadow-2xl space-y-5">
             <TlbStackedCrestSvg className="w-20 h-20" />
             <div>
-              <span className="tlb-eyebrow-dark">
-                <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>System Notice</span>
-              </span>
+              <p className="tlb-kicker-dark">System Notice</p>
             </div>
             <h1 className="font-serif font-medium text-3xl sm:text-4xl text-[#FFFFFF] leading-tight">
               Unable to complete this{' '}

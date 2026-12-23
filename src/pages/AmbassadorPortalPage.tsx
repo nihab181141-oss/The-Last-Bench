@@ -9,7 +9,6 @@ import {
   Medal,
   Send,
   ShieldCheck,
-  Sparkles,
   TrendingUp,
   Trophy,
   User,
@@ -167,10 +166,7 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-4">
             <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-32 h-auto" />
-            <span className="tlb-eyebrow-dark">
-              <Award className="w-3.5 h-3.5" aria-hidden="true" />
-              The Last Bench · Campus Distribution Network
-            </span>
+            <p className="tlb-kicker-dark">The Last Bench · Campus Distribution Network</p>
             <h1
               className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.03em] text-balance"
               style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.75rem)' }}
@@ -273,10 +269,7 @@ export const AmbassadorPortalPage: React.FC<AmbassadorPortalPageProps> = ({ sett
                 />
               </div>
               <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center space-y-5">
-                <span className="tlb-eyebrow-light w-fit">
-                  <Sparkles className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
-                  Ambassador Access
-                </span>
+                <p className="tlb-kicker-light">Ambassador Access</p>
                 <h2 className="font-serif font-medium text-3xl sm:text-4xl text-[#001F19] leading-[1.08]">
                   Sign in to apply or open your{' '}
                   <span className="font-editorial-italic text-[#063D30]">dashboard.</span>

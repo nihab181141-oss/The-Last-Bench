@@ -9,9 +9,9 @@ import {
   Calculator,
   Camera,
   CheckCircle2,
-  Compass,
   Eye,
   GraduationCap,
+  HelpCircle,
   Layers,
   MapPin,
   Minus,
@@ -22,7 +22,6 @@ import {
   Scissors,
   ShieldCheck,
   Shirt,
-  Sparkles,
   Star,
   Tag,
   Truck,
@@ -44,6 +43,7 @@ import {
 } from '../components/motion/PremiumInteractions';
 import { ResilientImage } from '../components/ResilientImage';
 import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
+import { WpAccordion, WpDivider, WpReveal, type WpAccordionItem } from '../components/WordPressBlocks';
 import {
   APPAREL_WHEEL_SLICES,
   BRAND_IMAGES,
@@ -120,12 +120,12 @@ interface HeroWedge {
   rOut: number;
   kind: 'photo' | 'lime' | 'leaf';
   photoIdx?: number;
-  icon?: 'sparkles' | 'scissors' | 'layers' | 'cap';
+  icon?: 'award' | 'scissors' | 'layers' | 'cap';
 }
 
 const HERO_RING_OUTER: HeroWedge[] = [
   { id: 'w1', start: 6, end: 36, rIn: 270, rOut: 470, kind: 'photo', photoIdx: 1 },
-  { id: 'w2', start: 40, end: 68, rIn: 270, rOut: 470, kind: 'lime', icon: 'sparkles' },
+  { id: 'w2', start: 40, end: 68, rIn: 270, rOut: 470, kind: 'lime', icon: 'award' },
   { id: 'w3', start: 72, end: 108, rIn: 270, rOut: 470, kind: 'photo', photoIdx: 0 },
   { id: 'w4', start: 112, end: 140, rIn: 270, rOut: 470, kind: 'leaf', icon: 'scissors' },
   { id: 'w5', start: 144, end: 174, rIn: 270, rOut: 470, kind: 'photo', photoIdx: 2 },
@@ -263,7 +263,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const renderWedgeIcon = (icon: HeroWedge['icon'], cx: number, cy: number, color: string) => {
     const props = { x: cx - 18, y: cy - 18, width: 36, height: 36, stroke: color, strokeWidth: 1.75 };
-    if (icon === 'sparkles') return <Sparkles {...props} />;
+    if (icon === 'award') return <Award {...props} />;
     if (icon === 'scissors') return <Scissors {...props} />;
     if (icon === 'layers') return <Layers {...props} />;
     if (icon === 'cap') return <GraduationCap {...props} />;
@@ -397,11 +397,6 @@ export const HomePage: React.FC<HomePageProps> = ({
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="relative z-10 w-[332px] h-[332px] sm:w-[476px] sm:h-[476px] lg:w-[548px] lg:h-[548px] rounded-full bg-[#022C23]/96 border border-[#C8F34A]/28 shadow-[0_36px_100px_-14px_rgba(0,0,0,0.86),inset_0_1px_0_rgba(200,243,74,0.28)] flex flex-col items-center justify-center text-center px-7 sm:px-12"
         >
-          <span className="tlb-eyebrow-dark mb-2 sm:mb-3 hidden sm:inline-flex">
-            <Sparkles className="w-3 h-3" strokeWidth={2} aria-hidden="true" />
-            Student Lifestyle · Bangladesh
-          </span>
-
           <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-40 lg:w-48 h-auto mb-2.5 sm:mb-4" />
 
           <h1
@@ -464,27 +459,26 @@ export const HomePage: React.FC<HomePageProps> = ({
               title: 'Quality that lasts',
               desc: 'Thoughtful fabric selection, durable detailing, and quality-focused inspection.',
             },
-          ].map((card) => {
+          ].map((card, idx) => {
             const Icon = card.icon;
             return (
-              <div
-                key={card.num}
-                className="group tlb-card-ivory px-7 sm:px-9 py-7 flex items-start gap-4"
-              >
-                <div className="tlb-icon-box">
-                  <Icon className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
+              <WpReveal key={card.num} variant="fade-up" delay={idx * 0.08}>
+                <div className="group tlb-card-ivory wp-card-lift h-full px-7 sm:px-9 py-7 flex items-start gap-4">
+                  <div className="tlb-icon-box">
+                    <Icon className="w-5 h-5" strokeWidth={1.8} aria-hidden="true" />
+                  </div>
+                  <div className="space-y-1.5">
+                    <p className="inline-flex items-center gap-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.18em] text-[#063D30]/75">
+                      <span className="font-mono text-[#063D30]">{card.num}</span>
+                      <span>·</span>
+                      <span>{card.title}</span>
+                    </p>
+                    <p className="text-[13px] font-medium text-[#063D30] leading-relaxed">
+                      {card.desc}
+                    </p>
+                  </div>
                 </div>
-                <div className="space-y-1.5">
-                  <span className="inline-flex items-center gap-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.18em] text-[#063D30]/75">
-                    <span className="font-mono text-[#063D30]">{card.num}</span>
-                    <span>·</span>
-                    <span>{card.title}</span>
-                  </span>
-                  <p className="text-[13px] font-medium text-[#063D30] leading-relaxed">
-                    {card.desc}
-                  </p>
-                </div>
-              </div>
+              </WpReveal>
             );
           })}
         </div>
@@ -501,10 +495,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-3xl mx-auto text-center space-y-8 sm:space-y-9"
         >
-          <span className="tlb-eyebrow-dark">
-            <Award className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-            The Last Bench Manifesto
-          </span>
+          <p className="tlb-kicker-dark">The Last Bench Manifesto</p>
 
           <h2
             className="font-serif font-medium text-[#FFFFFF] leading-[1.1] tracking-[-0.03em]"
@@ -716,11 +707,8 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Below-Wheel Editorial Title & Dynamic Active Slice Details */}
-          <div className="mt-10 sm:mt-12 text-center max-w-2xl mx-auto">
-            <span className="tlb-eyebrow-light">
-              <Compass className="w-3.5 h-3.5 text-[#063D30]" strokeWidth={2} aria-hidden="true" />
-              {activeSlice.eyebrow}
-            </span>
+          <WpReveal variant="fade-up" className="mt-10 sm:mt-12 text-center max-w-2xl mx-auto">
+            <p className="tlb-kicker-light">{activeSlice.eyebrow}</p>
             <h2
               className="font-serif font-medium text-[#001F19] leading-[1.06] tracking-[-0.03em] mt-3"
               style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.5rem)' }}
@@ -757,7 +745,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
               </motion.div>
             </AnimatePresence>
-          </div>
+          </WpReveal>
         </div>
       </section>
 
@@ -913,7 +901,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={() => setReviewFormOpen((v) => !v)}
                   className="ml-1 inline-flex items-center gap-1.5 px-3 py-2 tlb-btn-secondary text-[10px] uppercase cursor-pointer"
                 >
-                  <Sparkles className="w-3 h-3" aria-hidden="true" />
+                  <Quote className="w-3 h-3" aria-hidden="true" />
                   <span>{reviewFormOpen ? 'Close' : 'Share'}</span>
                 </button>
               </div>
@@ -1009,11 +997,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="w-full grid grid-cols-1 lg:grid-cols-2">
         {/* Left: Warm Ivory Editorial Narrative */}
         <div className="bg-[#F5F4DC] tlb-bg-dot-ivory text-[#001F19] px-8 sm:px-14 lg:px-20 py-20 sm:py-28 flex flex-col justify-center">
-          <div className="max-w-lg space-y-6">
-            <span className="tlb-eyebrow-light">
-              <Sparkles className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
-              From concept to batch handover
-            </span>
+          <WpReveal variant="fade-left" className="max-w-lg space-y-6">
+            <p className="tlb-kicker-light">From concept to batch handover</p>
+            <WpDivider tone="light" />
             <h2
               className="font-serif font-medium text-[#001F19] leading-[1.06] tracking-[-0.03em]"
               style={{ fontSize: 'clamp(2.1rem, 3.8vw, 3.45rem)' }}
@@ -1048,7 +1034,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span>Browse Silhouettes</span>
               </button>
             </div>
-          </div>
+          </WpReveal>
         </div>
 
         {/* Right: Midnight Visual Stage Contrasting Standard vs TLB Fresh Lime Pillar */}
@@ -1070,7 +1056,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="w-56 sm:w-72 flex flex-col items-center">
             <div className="w-full rounded-[22px] bg-gradient-to-b from-[#D9FA70] to-[#C2EF3E] text-[#001F19] p-6 sm:p-7 shadow-[0_26px_64px_-18px_rgba(200,243,74,0.5),inset_0_1px_0_rgba(255,255,255,0.75)] space-y-4">
               <p className="flex items-center justify-center gap-2 font-heading text-[10px] font-extrabold uppercase tracking-[0.16em] border-b border-[#001F19]/20 pb-3">
-                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                 Included With Every Batch
               </p>
               <ul className="space-y-2.5 text-[11px] font-heading font-bold uppercase tracking-[0.05em]">
@@ -1078,7 +1064,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   { icon: Shirt, label: 'Custom Hoodies & Fleece' },
                   { icon: Award, label: 'Varsity & Outerwear' },
                   { icon: Layers, label: 'Oversized Campus Tees' },
-                  { icon: Sparkles, label: 'Free Design on 150+ Hoodies' },
+                  { icon: Palette, label: 'Free Design on 150+ Hoodies' },
                   { icon: Eye, label: 'Digital Mockup Approval' },
                   { icon: Tag, label: 'Individual Names & Rolls' },
                   { icon: Scissors, label: 'High-Density Embroidery' },
@@ -1128,7 +1114,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <span className="w-2.5 h-2.5 rounded-full bg-[#063D30]/25" />
                     <span className="w-2.5 h-2.5 rounded-full bg-[#39B96B]" />
                     <span className="ml-2 inline-flex items-center gap-1.5 font-heading text-[10px] font-bold uppercase tracking-[0.14em] text-[#063D30]">
-                      <Sparkles className="w-3 h-3 text-[#39B96B]" aria-hidden="true" />
+                      <Scissors className="w-3 h-3 text-[#39B96B]" aria-hidden="true" />
                       THE LAST BENCH · Batch Studio
                     </span>
                   </div>
@@ -1224,7 +1210,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                           onClick={() => onNavigate('custom-order')}
                           className="w-full inline-flex items-center justify-center gap-2 py-2.5 tlb-btn-dark text-[10px] uppercase cursor-pointer"
                         >
-                          <Sparkles className="w-3 h-3 text-[#C8F34A]" aria-hidden="true" />
+                          <Calculator className="w-3 h-3 text-[#C8F34A]" aria-hidden="true" />
                           <span>Request Exact Quote</span>
                           <ArrowRight className="w-3 h-3" aria-hidden="true" />
                         </button>
@@ -1324,10 +1310,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="max-w-[1360px] mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#D9DFCE] pb-6">
             <div className="space-y-2.5">
-              <span className="tlb-eyebrow-light">
-                <Layers className="w-3.5 h-3.5 text-[#063D30]" aria-hidden="true" />
-                The Collection
-              </span>
+              <p className="tlb-kicker-light">The Collection</p>
               <h2
                 className="font-serif font-medium text-[#001F19] leading-[1.06]"
                 style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)' }}
@@ -1374,9 +1357,9 @@ export const HomePage: React.FC<HomePageProps> = ({
               {filteredProducts.map((product) => (
                 <article
                   key={product.id}
-                  className="group flex flex-col tlb-card-lux overflow-hidden"
+                  className="group flex flex-col tlb-card-lux wp-card-lift overflow-hidden"
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden bg-[#F5F4DC]">
+                  <div className="relative wp-img-zoom aspect-[4/5] overflow-hidden bg-[#F5F4DC]">
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
@@ -1494,10 +1477,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="max-w-[1440px] mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2.5">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#063D30] text-[#C8F34A] font-heading text-[10px] font-bold uppercase tracking-[0.2em]">
-                <Camera className="w-3.5 h-3.5" aria-hidden="true" />
-                Visual Journal · Authentic Moments
-              </span>
+              <p className="tlb-kicker-light">Visual Journal · Authentic Moments</p>
               <h2
                 className="font-serif font-medium text-[#001F19] leading-[1.06]"
                 style={{ fontSize: 'clamp(2rem, 3.8vw, 3.2rem)' }}
@@ -1516,7 +1496,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             {LOOKBOOK_GALLERY.map((item, idx) => (
               <figure
                 key={item.src}
-                className={`group relative overflow-hidden rounded-[18px] bg-[#001F19] border border-[#063D30]/12 shadow-[0_14px_34px_-20px_rgba(0,31,25,0.4)] ${
+                className={`group wp-img-zoom wp-card-lift relative overflow-hidden rounded-[18px] bg-[#001F19] border border-[#063D30]/12 shadow-[0_14px_34px_-20px_rgba(0,31,25,0.4)] ${
                   idx === 0 || idx === 5
                     ? 'col-span-2 aspect-[16/10]'
                     : 'aspect-[4/5]'
@@ -1525,7 +1505,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <ResilientImage
                   src={item.src}
                   alt={item.alt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#001F19]/82 via-[#001F19]/12 to-transparent opacity-92 group-hover:opacity-100 transition-opacity" />
                 <figcaption className="absolute bottom-0 inset-x-0 p-4 sm:p-5 text-[#F5F4DC]">
@@ -1541,6 +1521,100 @@ export const HomePage: React.FC<HomePageProps> = ({
               </figure>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ====================================================================
+          BAND 9.8 — WORDPRESS-STYLE INTERACTIVE FAQ ACCORDION (#FFFFFF)
+          ==================================================================== */}
+      <section className="w-full bg-[#FFFFFF] py-20 sm:py-28 px-4 sm:px-6 lg:px-10 border-t border-[#D9DFCE]">
+        <div className="max-w-[1160px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <WpReveal variant="fade-left" className="lg:col-span-5 space-y-5 lg:sticky lg:top-28">
+            <p className="tlb-kicker-light">Questions &amp; Answers</p>
+            <h2
+              className="font-serif font-medium text-[#001F19] leading-[1.06] tracking-[-0.03em]"
+              style={{ fontSize: 'clamp(2rem, 3.6vw, 3rem)' }}
+            >
+              Clear details before your batch{' '}
+              <span className="font-editorial-italic text-[#063D30]">begins.</span>
+            </h2>
+            <WpDivider tone="light" />
+            <p className="text-sm sm:text-[15px] text-[#43544B] leading-relaxed">
+              Straightforward answers on minimums, design support, sizing, individual names, and
+              nationwide delivery from our Dhaka studio.
+            </p>
+            <div className="pt-2 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('custom-order')}
+                className="inline-flex items-center gap-2 px-6 py-3 tlb-btn-dark text-[11px] uppercase cursor-pointer"
+              >
+                <HelpCircle className="w-3.5 h-3.5 text-[#C8F34A]" aria-hidden="true" />
+                <span>Ask Our Team</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('contact')}
+                className="inline-flex items-center gap-2 px-6 py-3 tlb-btn-secondary text-[11px] uppercase cursor-pointer"
+              >
+                <span>Contact Studio</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </WpReveal>
+
+          <WpReveal variant="fade-right" delay={0.1} className="lg:col-span-7">
+            <WpAccordion
+              tone="light"
+              defaultOpenIndex={0}
+              items={
+                [
+                  {
+                    id: 'faq-moq',
+                    tag: 'Minimum Order',
+                    question: 'What is the minimum order quantity for custom batch merch?',
+                    answer:
+                      'Minimums vary by silhouette — typically starting from lower batch sizes for tees and scaling smoothly for custom hoodies and varsity jackets. Every product card displays its exact MOQ, and you can also request a tailored batch quote.',
+                  },
+                  {
+                    id: 'faq-design',
+                    tag: 'Design Service',
+                    question: 'Do you help design our batch crest and mockups?',
+                    answer:
+                      'Yes. You can send your own sketch, logo, or batch theme and our Dhaka studio will prepare clean digital mockups before production starts. Confirmed custom hoodie batches over 150 pieces unlock complimentary design service.',
+                  },
+                  {
+                    id: 'faq-names',
+                    tag: 'Personalization',
+                    question: 'Can each classmate add their own name, nickname, or roll number?',
+                    answer:
+                      'Yes. We support individual student names, roll numbers, house tags, and custom sleeve or back embroidery across batch orders. Any personalization fee is shown transparently when you customize.',
+                  },
+                  {
+                    id: 'faq-sizing',
+                    tag: 'Fit & Sizes',
+                    question: 'Which sizes are available across your silhouettes?',
+                    answer:
+                      'We offer consistent relaxed unisex campus sizing from XS to XXL across hoodies, varsity jackets, and oversized tees, so batch committees can collect sizes confidently using our Size Chart.',
+                  },
+                  {
+                    id: 'faq-payment',
+                    tag: 'Payment & Delivery',
+                    question: 'How do payments and nationwide delivery work?',
+                    answer:
+                      'You can submit an order reservation or custom quote online, then confirm payment via bKash, Nagad, Bank Transfer, or Cash on Delivery options as noted on your invoice. We track every milestone live and deliver across Bangladesh.',
+                  },
+                  {
+                    id: 'faq-track',
+                    tag: 'Order Tracking',
+                    question: 'How can our batch committee follow production progress?',
+                    answer:
+                      'Every confirmed order receives a reference code and 4-digit tracking PIN so your committee can check live stages — from mockup approval and cutting to quality inspection and dispatch — inside the Track Order page.',
+                  },
+                ] as WpAccordionItem[]
+              }
+            />
+          </WpReveal>
         </div>
       </section>
 
@@ -1598,11 +1672,8 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* Uncluttered Central Arch CTA */}
-        <div className="relative z-10 max-w-2xl mx-auto text-center px-6 pt-28 sm:pt-44 pb-16 space-y-6">
-          <span className="tlb-eyebrow-dark">
-            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-            Ready to Begin?
-          </span>
+        <WpReveal variant="zoom-in" className="relative z-10 max-w-2xl mx-auto text-center px-6 pt-28 sm:pt-44 pb-16 space-y-6">
+          <p className="tlb-kicker-dark">Ready to Begin?</p>
           <h2
             className="font-serif font-medium text-[#C8F34A] leading-[1.06] tracking-[-0.03em]"
             style={{ fontSize: 'clamp(2.2rem, 4.8vw, 4.1rem)' }}
@@ -1632,7 +1703,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span>Track an Order</span>
             </button>
           </div>
-        </div>
+        </WpReveal>
 
         {/* Quiet Oversized Brand Wordmark Across the Bottom Edge */}
         <div

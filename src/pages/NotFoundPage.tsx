@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ArrowUpRight, Compass, ShoppingBag } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, ShoppingBag } from 'lucide-react';
 import { AppRoute } from '../components/Layout';
 import { ResilientImage } from '../components/ResilientImage';
 import { TlbDeskLockupSvg } from '../components/TlbDeskLockupSvg';
@@ -28,10 +28,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate }) => {
       <div className="relative z-10 max-w-2xl mx-auto text-center space-y-6">
         <TlbDeskLockupSvg variant="dark" className="w-36 sm:w-44 h-auto mx-auto" />
 
-        <span className="tlb-eyebrow-dark">
-          <Compass className="w-3.5 h-3.5" aria-hidden="true" />
-          Error 404 · Page Not Found
-        </span>
+        <p className="tlb-kicker-dark">Error 404 · Page Not Found</p>
 
         <h1
           className="font-serif font-medium text-[#FFFFFF] leading-[1.05] tracking-[-0.03em]"

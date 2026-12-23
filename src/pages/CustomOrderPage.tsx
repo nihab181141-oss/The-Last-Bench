@@ -11,7 +11,6 @@ import {
   Send,
   ShieldCheck,
   Shirt,
-  Sparkles,
   Truck,
   Upload,
 } from 'lucide-react';
@@ -260,10 +259,7 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20 space-y-8">
           <div className="space-y-4 max-w-3xl">
             <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-32 h-auto" />
-            <span className="tlb-eyebrow-dark">
-              <Scissors className="w-3.5 h-3.5" aria-hidden="true" />
-              The Last Bench · Custom Merchandise Studio
-            </span>
+            <p className="tlb-kicker-dark">The Last Bench · Custom Merchandise Studio</p>
             <h1
               className="font-serif font-medium text-[#FFFFFF] leading-[1.03] tracking-[-0.03em] text-balance"
               style={{ fontSize: 'clamp(2.5rem, 5.2vw, 4.75rem)' }}
@@ -559,7 +555,7 @@ export const CustomOrderPage: React.FC<CustomOrderPageProps> = ({
                       },
                       {
                         id: 'hire-designer' as const,
-                        icon: Sparkles,
+                        icon: Palette,
                         title: 'Hire TLB Designers',
                         desc: qualifiesFreeDesigner
                           ? 'Free for 150+ hoodie orders'

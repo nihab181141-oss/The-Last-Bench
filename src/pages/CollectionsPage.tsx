@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ArrowUpRight, Layers, Scissors, Shirt, ShoppingBag, Sparkles, Tag } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Scissors, Shirt, ShoppingBag, Tag } from 'lucide-react';
 import { motion } from 'motion/react';
 import { DirectorySkeletonList } from '../components/motion/PremiumInteractions';
 import { ResilientImage } from '../components/ResilientImage';
@@ -69,10 +69,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16 sm:py-24 flex flex-col lg:flex-row lg:items-end justify-between gap-10">
           <div className="max-w-2xl space-y-5">
             <TlbDeskLockupSvg variant="dark" className="w-28 sm:w-32 h-auto" />
-            <span className="tlb-eyebrow-dark">
-              <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-              Merchandise Editions · Directory
-            </span>
+            <p className="tlb-kicker-dark">Merchandise Editions · Directory</p>
             <h1
               className="font-serif font-medium text-[#FFFFFF] leading-[1.04] tracking-[-0.03em]"
               style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)' }}
@@ -118,9 +115,9 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
               return (
                 <article
                   key={cat.id}
-                  className="group tlb-card-lux flex flex-col overflow-hidden"
+                  className="group tlb-card-lux wp-card-lift flex flex-col overflow-hidden"
                 >
-                  <div className="relative aspect-[16/11] overflow-hidden bg-[#F5F4DC]">
+                  <div className="relative wp-img-zoom aspect-[16/11] overflow-hidden bg-[#F5F4DC]">
                     <ResilientImage
                       src={imgSrc}
                       alt={cat.name}
@@ -184,10 +181,7 @@ export const CollectionsPage: React.FC<CollectionsPageProps> = ({
       <section className="w-full bg-[#F5F4DC] tlb-bg-dot-ivory border-t border-[#D9DFCE] py-16 sm:py-20 px-4 sm:px-6 lg:px-10">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#063D30] text-[#C8F34A] font-heading text-[10px] font-bold uppercase tracking-[0.2em]">
-              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-              150+ Hoodie Design Perk
-            </span>
+            <p className="tlb-kicker-light">150+ Hoodie Design Perk</p>
             <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#001F19] leading-tight">
               Need help creating your{' '}
               <span className="font-editorial-italic text-[#063D30]">batch artwork?</span>
